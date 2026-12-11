@@ -20,6 +20,9 @@ BIN_DIR="$REPO_ROOT/workloads/build/m5-fs"
 GUEST_DIR=/opt/tiered-memory
 DEB_DIR="$REPO_ROOT/third_party/debs"
 GUEST_PACKAGES=(libnuma1 numactl)
+# Optional build tree for a custom guest kernel and its matching gem5 bridge module.
+KERNEL_BUILD="${TM_KERNEL_BUILD:-}"
+BRIDGE_MODULE="$REPO_ROOT/third_party/gem5/util/gem5_bridge/gem5_bridge.ko"
 
 log() { printf '\n==> %s\n' "$*"; }
 die() {
@@ -28,6 +31,13 @@ die() {
 }
 
 [ -f "$RES_JSON" ] || die "$RES_JSON missing; run scripts/setup.sh resources"
+if [ -n "$KERNEL_BUILD" ]; then
+    [ -f "$KERNEL_BUILD/include/config/kernel.release" ] || die "TM_KERNEL_BUILD must name the built guest kernel tree"
+    [ -f "$BRIDGE_MODULE" ] || die "build $BRIDGE_MODULE against TM_KERNEL_BUILD first"
+    KERNEL_RELEASE="$(cat "$KERNEL_BUILD/include/config/kernel.release")"
+    BRIDGE_VERMAGIC="$(modinfo -F vermagic "$BRIDGE_MODULE")"
+    [ "${BRIDGE_VERMAGIC%% *}" = "$KERNEL_RELEASE" ] || die "gem5_bridge module does not match guest kernel $KERNEL_RELEASE"
+fi
 read_json() { python3 -c "import json,sys; v=json.load(open(sys.argv[1]))[sys.argv[2]]; print('' if v is None else v)" "$RES_JSON" "$1"; }
 BASE="$(read_json base_disk)"
 PART="$(read_json root_partition)"
@@ -93,6 +103,16 @@ else
 fi
 [ "$ROOT_PART" = "$PART" ] || echo "note: root filesystem is on partition '${ROOT_PART:-none}', not '$PART' as gem5-resources says; recording that for the boot"
 sudo mount "$DEV" "$MNT"
+
+if [ -n "$KERNEL_BUILD" ]; then
+    log "Installing gem5_bridge for guest kernel $KERNEL_RELEASE"
+    sudo install -D -m 644 "$BRIDGE_MODULE" "$MNT/lib/modules/$KERNEL_RELEASE/extra/gem5_bridge.ko"
+    sudo mkdir -p "$MNT/etc/modules-load.d" "$MNT/etc/modprobe.d"
+    printf '%s\n' gem5_bridge | sudo tee "$MNT/etc/modules-load.d/tiered-memory-bridge.conf" >/dev/null
+    printf '%s\n' 'options gem5_bridge gem5_bridge_baseaddr=0xffff0000 gem5_bridge_rangesize=0x10000' |
+        sudo tee "$MNT/etc/modprobe.d/tiered-memory-bridge.conf" >/dev/null
+    sudo depmod -b "$MNT" "$KERNEL_RELEASE"
+fi
 
 log "Installing workloads and tiered_memory/ into $GUEST_DIR"
 sudo rm -rf "$MNT$GUEST_DIR"

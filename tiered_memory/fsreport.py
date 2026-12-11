@@ -27,6 +27,7 @@ Inputs in the run directory:
 """
 
 import argparse
+import atexit
 import contextlib
 import fcntl
 import json
@@ -153,6 +154,27 @@ def claim_outdir(outdir, overwrite=False):
     outdir.mkdir(parents=True, exist_ok=True)
     pid_file.write_text(f"{os.getpid()}\n")
     return None
+
+
+def parse_and_claim(parser, outdir, validate):
+    """Finish all argument validation before claiming or overwriting any results."""
+    args = parser.parse_args()
+    try:
+        validate(args)
+    except ValueError as exc:
+        parser.error(str(exc))
+    error = claim_outdir(outdir, args.overwrite)
+    if error:
+        parser.error(error)
+    atexit.register(release_owned_outdir, outdir)
+    return args
+
+
+def release_owned_outdir(outdir):
+    """Exit cleanup must not remove a claim acquired later by another process."""
+    with contextlib.suppress(OSError, ValueError):
+        if int((Path(outdir) / PID_FILE).read_text()) == os.getpid():
+            release_outdir(outdir)
 
 
 def release_outdir(outdir):

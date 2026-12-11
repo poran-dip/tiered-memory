@@ -4,6 +4,8 @@ import argparse
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 SCRIPT = Path(__file__).resolve().parents[1] / "configs/run_all_working_sets.py"
 spec = importlib.util.spec_from_file_location("run_all_working_sets", SCRIPT)
 ra = importlib.util.module_from_spec(spec)
@@ -111,8 +113,38 @@ def test_capped_runs_are_ordered_after_their_references():
 
 
 def test_bad_variant_is_an_error():
-    import pytest
-
     for bad in ("gen9x9", "gen4x16:warp", "gen4x16:pcie:sometimes", "a:b:c:d"):
         with pytest.raises(ValueError):
             ra.parse_variant(bad)
+
+
+def test_d_waits_for_inflight_reference_even_with_old_csv_row(monkeypatch):
+    a = args(cap_d_x_b=5, cap_d_insts_x_c=100, cap_b_x_c=20)
+    refs = ra.reference_names(a, "d", "chase", "over")
+
+    # Waiting must be checked before consulting potentially stale completed rows.
+    def unexpected_read():
+        pytest.fail("read CSV before waiting for an in-flight overwrite")
+
+    monkeypatch.setattr(ra, "csv_rows", unexpected_read)
+    with pytest.raises(ra.caps.MissingReference, match="queued/running"):
+        ra.run_caps(a, "d", "chase", "over", [], pending=[refs[-1]])
+
+
+def test_reference_rows_exclude_wrong_hmat_and_commit(monkeypatch):
+    identity = {"repo_commit": "app", "gem5_commit": "sim", "kernel_sha256": "kernel"}
+    c = {"run": "c-chase-over-448", **identity}
+    b = {"run": "b-chase-over-448", "hmat": "True", **identity}
+    monkeypatch.setattr(
+        ra,
+        "csv_rows",
+        lambda: [
+            c,
+            b,
+            {**b, "hmat": "False"},
+            {**c, "repo_commit": "docs-only-new-commit"},
+            {**c, "gem5_commit": "other-simulator"},
+            {**c, "kernel_sha256": "other-kernel"},
+        ],
+    )
+    assert ra.reference_rows(args(hmat=True, reference_identity=identity)) == [c, b]

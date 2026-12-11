@@ -1,8 +1,12 @@
 """Full-system report built from a run directory, without gem5."""
 
+import argparse
 import csv
 import json
 import os
+import sys
+
+import pytest
 
 from tiered_memory import fsreport
 from tiered_memory.fsreport import (
@@ -37,12 +41,91 @@ GUEST = (
 )
 
 
+@pytest.mark.parametrize("message", ["TIERING SETUP FAILED", "SWAP SETUP FAILED"])
+def test_setup_failure_is_never_an_accepted_run(tmp_path, message):
+    (tmp_path / GUEST_OUTPUT).write_text(message + '\nGUEST_EXIT {"returncode": 1}\n')
+    assert collect(tmp_path)["outcome"] == "setup_failed"
+    assert not fsreport.accepted_report(tmp_path)
+
+
+@pytest.mark.parametrize(
+    "config, expected, kills, outcome",
+    [
+        ("A", True, 1, "expected_oom"),
+        ("A", True, 0, "failed"),
+        ("A", False, 1, "failed"),
+        ("B", True, 1, "failed"),
+    ],
+)
+def test_expected_oom_requires_config_flag_and_counter(tmp_path, config, expected, kills, outcome):
+    (tmp_path / RUN_INFO).write_text(
+        json.dumps({"config": config, "settings": {"expect_oom": expected}})
+    )
+    (tmp_path / GUEST_OUTPUT).write_text(
+        "LINUXSTATS " + json.dumps({"returncode": -9, "oom_kills": kills})
+    )
+    assert collect(tmp_path)["outcome"] == outcome
+    assert fsreport.accepted_report(tmp_path) is (outcome == "expected_oom")
+
+
+def test_nonzero_guest_exit_rejects_even_a_completed_workload(tmp_path):
+    (tmp_path / ROI_MARKER).touch()
+    (tmp_path / GUEST_OUTPUT).write_text(GUEST + 'GUEST_EXIT {"returncode": 1}\n')
+    assert collect(tmp_path)["outcome"] == "failed"
+    assert not fsreport.accepted_report(tmp_path)
+
+
+def test_legacy_resume_requires_completed_success(tmp_path):
+    assert not fsreport.accepted_report(tmp_path)
+    report = {"roi_completed": True, "returncode": 0, "checksum": "7"}
+    (tmp_path / FS_RESULT).write_text(json.dumps(report))
+    assert fsreport.accepted_report(tmp_path)
+    report["returncode"] = 1
+    (tmp_path / FS_RESULT).write_text(json.dumps(report))
+    assert not fsreport.accepted_report(tmp_path)
+
+
+@pytest.mark.parametrize("overwrite", [False, True])
+def test_invalid_config_cannot_claim_or_erase_results(tmp_path, monkeypatch, overwrite):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--overwrite", action="store_true")
+    monkeypatch.setattr(sys, "argv", ["config"] + (["--overwrite"] if overwrite else []))
+    artifact = tmp_path / FS_RESULT
+    artifact.write_text("previous result")
+
+    def reject(args):
+        raise ValueError("invalid config B options")
+
+    with pytest.raises(SystemExit) as exc:
+        fsreport.parse_and_claim(parser, tmp_path, reject)
+    assert exc.value.code == 2
+    assert not (tmp_path / PID_FILE).exists()
+    assert artifact.read_text() == "previous result"
+
+
+def test_successful_claim_registers_cleanup_without_removing_other_owner(tmp_path, monkeypatch):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--overwrite", action="store_true")
+    monkeypatch.setattr(sys, "argv", ["config"])
+    callbacks = []
+    monkeypatch.setattr(fsreport.atexit, "register", lambda *args: callbacks.append(args))
+    fsreport.parse_and_claim(parser, tmp_path, lambda args: None)
+    cleanup, outdir = callbacks[0]
+    cleanup(outdir)
+    assert not (tmp_path / PID_FILE).exists()
+    (tmp_path / PID_FILE).write_text(str(os.getpid() + 1))
+    cleanup(outdir)
+    assert (tmp_path / PID_FILE).exists()
+
+
 def test_completed_run_reports_roi_guest_and_linux_columns(tmp_path):
     (tmp_path / "stats.txt").write_text(STATS)
     (tmp_path / ROI_MARKER).touch()
     (tmp_path / GUEST_OUTPUT).write_text(GUEST)
     row = collect(tmp_path, "chase")
     assert row["roi_completed"] is True
+    assert row["outcome"] == "completed"
+    assert fsreport.accepted_report(tmp_path)
     assert row["checksum"] == "7"
     assert row["insts"] == 1000000
     assert row["ns_per_work"] == 0.1 * 1e9 / 1000
@@ -212,6 +295,8 @@ def test_capped_run_is_incomplete_and_reports_how_far_it_got(tmp_path):
     row = collect(out, "chase")
     assert row["roi_completed"] is False
     assert row["censored_by"] == "sim-time" and row["censored_work_pct"] == 40
+    assert row["outcome"] == "censored"
+    assert fsreport.accepted_report(out)
     assert row["est_roi_sec_linear"] == 30.0  # 12 s for 40% of the work
     assert "sim_sec" in row  # the partial ROI's own stats are kept
 

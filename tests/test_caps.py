@@ -1,5 +1,7 @@
 """ROI caps derived from finished runs (no gem5 needed)."""
 
+import json
+
 import pytest
 
 from tiered_memory import caps
@@ -73,3 +75,32 @@ def test_d_waits_for_b_and_c():
 )
 def test_every_b_run_name_is_matched(run):
     assert caps.b_rows([row(run, 1.0)], "hotcold", "over")
+
+
+@pytest.mark.parametrize(
+    "changed", ["workload_args", "kernel_sha256", "repo_commit", "gem5_commit"]
+)
+def test_incompatible_reference_is_rejected(changed):
+    identity = {"kernel_sha256": "kernel", "repo_commit": "app", "gem5_commit": "sim"}
+    ref = {**row("c-hotcold-over-448", 3), **identity, "workload_args": "-s 448 -i 1"}
+    ref[changed] = "different"
+    with pytest.raises(caps.MissingReference):
+        caps.cap_options(
+            "b",
+            "hotcold",
+            "over",
+            [ref],
+            workload_args=["-s", "448", "-i", "1"],
+            reference_names=[ref["run"]],
+            identity=identity,
+        )
+
+
+def test_every_selected_b_must_finish_and_provenance_records_all_references():
+    names = [r["run"] for r in ROWS[:3]]
+    with pytest.raises(caps.MissingReference):
+        caps.cap_options("d", "hotcold", "over", ROWS[:2], reference_names=names)
+    opts = caps.cap_options("d", "hotcold", "over", ROWS, reference_names=names, provenance=True)
+    refs = json.loads(opts[opts.index("--cap-references") + 1])
+    assert {r["run"] for r in refs} == set(names)
+    assert opts[opts.index("--roi-cap-sec") + 1] == "100"

@@ -73,10 +73,10 @@ from tiered_memory.fsreport import (  # noqa: E402
     ROI_PROGRESS,
     RUN_INFO,
     add_to_csv,
-    claim_outdir,
     collect,
     csv_row,
     is_committed_run,
+    parse_and_claim,
     release_outdir,
 )
 from tiered_memory.guest_script import TIERING_MODES, run_script  # noqa: E402
@@ -195,19 +195,20 @@ def add_common_args(p):
     p.add_argument("wl_args", nargs="*", help="workload arguments, after '--'")
 
 
-def parse_args(p):
-    """Parse a config's arguments and claim the -d directory for this run (see claim_outdir)."""
-    args = p.parse_args()
-    for key in ("max_sim_sec", "roi_cap_sec", "roi_cap_insts"):
-        value = getattr(args, key)
-        if value is not None and (not math.isfinite(value) or value <= 0):
-            p.error(f"--{key.replace('_', '-')} must be finite and positive")
-    if not math.isfinite(args.progress_sec) or args.progress_sec < 0:
-        p.error("--progress-sec must be finite and nonnegative")
-    err = claim_outdir(m5.options.outdir, args.overwrite)
-    if err:
-        _die(err)
-    return args
+def parse_args(p, validate=None):
+    """Validate common and config-specific options before claiming the output directory."""
+
+    def check(args):
+        for key in ("max_sim_sec", "roi_cap_sec", "roi_cap_insts"):
+            value = getattr(args, key)
+            if value is not None and (not math.isfinite(value) or value <= 0):
+                raise ValueError(f"--{key.replace('_', '-')} must be finite and positive")
+        if not math.isfinite(args.progress_sec) or args.progress_sec < 0:
+            raise ValueError("--progress-sec must be finite and nonnegative")
+        if validate is not None:
+            validate(args)
+
+    return parse_and_claim(p, m5.options.outdir, check)
 
 
 def _resources():

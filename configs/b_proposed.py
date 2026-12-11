@@ -88,15 +88,17 @@ p.add_argument(
     "--link-credits", type=int, default=pcie.DEFAULT_CREDITS, help="device request buffer entries"
 )
 add_common_args(p)
-args = parse_args(p)
-if args.tiering == "on" and not args.hmat:
-    p.error("--tiering on requires --hmat so the guest can verify separate memory tiers")
 
-regions = layout(args.fast_size, args.slow_size)  # validates sizes; node 1 sits above node 0
-if len(regions) != 2:
-    p.error("--slow-size must be positive (config A is the one without a slow node)")
-try:
-    link_cfg = pcie.link_config(
+
+def validate_config(args):
+    if args.tiering == "on" and not args.hmat:
+        raise ValueError(
+            "--tiering on requires --hmat so the guest can verify separate memory tiers"
+        )
+    args.regions = layout(args.fast_size, args.slow_size)
+    if len(args.regions) != 2:
+        raise ValueError("--slow-size must be positive (config A is the one without a slow node)")
+    args.link_cfg = pcie.link_config(
         args.link,
         args.link_latency,
         rc=args.rc_latency,
@@ -105,8 +107,22 @@ try:
         tags=args.link_tags,
         credits=args.link_credits,
     )
-except ValueError as e:
-    p.error(str(e))
+    if args.hmat and (
+        (args.roi_cpu, args.clk, args.l1d, args.l1i, args.l2)
+        != ("timing", "3GHz", "32KiB", "32KiB", "256KiB")
+        or tuple(format_size(r.size) for r in args.regions) != ("512MiB", "2GiB")
+    ):
+        raise ValueError(
+            "HMAT calibration requires timing CPU, 3GHz, 32KiB L1D/L1I, 256KiB L2, "
+            "512MiB fast and 2GiB slow memory; recalibrate before changing these settings"
+        )
+    args.hmat_settings = (
+        hmat.attributes(args.link_cfg, args.slow_dram) if args.hmat else {"hmat": False}
+    )
+
+
+args = parse_args(p, validate=validate_config)
+regions, link_cfg, hmat_settings = args.regions, args.link_cfg, args.hmat_settings
 
 fast, slow = regions
 slow_dram = SLOW_DRAM[args.slow_dram](size=format_size(slow.size))
@@ -114,10 +130,6 @@ memory = TwoTierMemory(
     fast=SingleChannelDDR4_2400(size=format_size(fast.size)),
     slow=slow_dram if link_cfg is None else LinkedMemory(slow_dram, make_link(link_cfg)),
 )
-try:
-    hmat_settings = hmat.attributes(link_cfg, args.slow_dram) if args.hmat else {"hmat": False}
-except ValueError as e:
-    p.error(str(e))
 board = build_board(args, memory, require_tiers=args.hmat)
 add_srat(board, regions)
 if args.hmat:

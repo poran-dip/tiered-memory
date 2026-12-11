@@ -55,3 +55,25 @@ def test_run_script_passes_tiering_only_when_asked():
     assert "--tiering=on" in run_script("chase", ["-s", "64"], tiering="on")
     with pytest.raises(ValueError):
         run_script("chase", [], tiering="maybe")
+
+
+@pytest.mark.parametrize("mode, balancing, demotion", [("on", "2", "true"), ("off", "0", "false")])
+def test_linux_boolean_readback(mode, balancing, demotion):
+    values = {tiering.NUMA_BALANCING: balancing, tiering.DEMOTION: demotion}
+    assert tiering.apply(mode, write=lambda p, v: None, reader=values.get) == []
+
+
+@pytest.mark.parametrize(
+    "tiers, expected",
+    [
+        ({"4": "0", "8": "1"}, True),
+        ({"4": "0,2-3", "8": "1,4-7"}, True),
+        ({"4": "0-1"}, False),
+        ({"8": "0", "4": "1"}, False),
+        ({"4": "0"}, False),
+        ({"8": "1"}, False),
+        ({}, False),
+    ],
+)
+def test_distinct_tiers_requires_both_nodes_in_the_right_order(tiers, expected):
+    assert tiering.distinct_tiers(tiers) is expected
