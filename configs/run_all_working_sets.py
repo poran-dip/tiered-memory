@@ -33,9 +33,8 @@ results/fs/<run>/gem5.log. "Time left" comes from the reported work at the ROI's
 without it from the instruction estimate at the current speed; the batch total adds the queued
 runs' estimates.
 
-Each run is capped at --max-wall-h hours of host time; a run that hits it is killed, its row is
-recorded with roi_completed=False and exit_cause "wall timeout", and it counts as done. Rerun it
-with a bigger cap and --overwrite --only <run name>.
+D dumps stats and stops at its ROI limits or after 15 host hours. --max-wall-h can shorten
+that deadline. Other configs retain their 6 h default wall cap.
 """
 
 import argparse
@@ -154,6 +153,8 @@ def gem5_cmd(name, cfg, wl, wl_args, a, opts=()):
         cmd.append("--kvm-no-perf")  # WSL2 and most VMs have no hardware perf counters
     if a.overwrite:
         cmd.append("--overwrite")
+    if cfg == "d" and a.max_wall_h is not None:
+        cmd += ["--max-wall-h", str(a.max_wall_h)]
     cmd += list(opts)
     cmd += shlex.split(a.gem5_args)
     return cmd + ["--", *wl_args]
@@ -194,7 +195,7 @@ def print_status(running, watches, todo, n_done, a):
 def _run_all(todo, running, a):
     """Keep up to a.jobs gem5 processes busy until todo is empty; returns names that failed."""
     failed = []
-    cap = a.max_wall_h * 3600
+    wall_caps_h = {}
     watches = {}  # name -> (LogWatch, est. ROI M insts, est. minutes)
     n_done = 0
     last_status = time.monotonic()
@@ -211,19 +212,25 @@ def _run_all(todo, running, a):
                 stderr=subprocess.STDOUT,
                 start_new_session=True,
             )
+            if cfg != "d":  # D handles its wall deadline inside gem5 so stats are flushed.
+                wall_caps_h[name] = 6 if a.max_wall_h is None else a.max_wall_h
             running[name] = (proc, time.monotonic(), log)
             watches[name] = (LogWatch(), estimate_minsts(cfg, wl, tier), est)
             print(f"[{stamp()}] start   {name}  ({len(todo)} queued)", flush=True)
         time.sleep(5)
         for name, (proc, t0, log) in list(running.items()):
             rc = proc.poll()
-            if rc is None and time.monotonic() - t0 > cap:
+            if (
+                rc is None
+                and name in wall_caps_h
+                and time.monotonic() - t0 > wall_caps_h[name] * 3600
+            ):
                 os.killpg(proc.pid, 9)
                 proc.wait()
                 log.close()
-                wall_timeout(name, a.max_wall_h)
+                wall_timeout(name, wall_caps_h[name])
                 failed.append(name)
-                print(f"[{stamp()}] TIMEOUT {name} after {a.max_wall_h:g} h", flush=True)
+                print(f"[{stamp()}] TIMEOUT {name} after {wall_caps_h[name]:g} h", flush=True)
                 del running[name]
                 n_done += 1
             elif rc is not None:
@@ -262,7 +269,11 @@ def main():
         help="config B's link latency presets to run (default %(default)s)",
     )
     p.add_argument("-j", "--jobs", type=int, default=1, help="gem5 processes at once")
-    p.add_argument("--max-wall-h", type=float, default=6, help="kill a run after this many hours")
+    p.add_argument(
+        "--max-wall-h",
+        type=float,
+        help="host hours per run (D maximum/default: 15 h; others default: 6 h)",
+    )
     p.add_argument(
         "--status-sec",
         type=float,

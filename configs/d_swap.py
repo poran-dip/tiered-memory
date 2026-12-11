@@ -16,6 +16,7 @@ Needs a disk built by scripts/setup.sh disk after this change (it allows mkswap/
 """
 
 import argparse
+import math
 import sys
 from pathlib import Path
 
@@ -40,6 +41,7 @@ from tiered_memory.layout import (  # noqa: E402
     layout,
     parse_size,
 )
+from tiered_memory.walltimer import D_MAX_WALL_H  # noqa: E402
 
 SWAP_IMAGE = "swap.img"  # sparse file in the outdir; a fresh one every run
 
@@ -55,8 +57,11 @@ p.add_argument(
     default="80us",
     help="fixed latency per swap-disk request (gem5 IdeDisk.delay); ~NVMe 4 KiB random read",
 )
+p.add_argument("--max-wall-h", type=float, default=D_MAX_WALL_H, help="host hours, capped at 15")
 add_common_args(p)
 args = parse_args(p)
+if not math.isfinite(args.max_wall_h) or args.max_wall_h <= 0:
+    p.error("--max-wall-h must be finite and positive")
 
 (fast,) = layout(args.fast_size)  # validates the size and that it fits below the I/O hole
 swap_bytes = parse_size(args.swap_size)

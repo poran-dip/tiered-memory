@@ -196,3 +196,49 @@ def test_write_csv_rebuilds_from_run_directories(tmp_path):
 def test_only_runs_under_results_fs_are_committed(tmp_path):
     assert fsreport.is_committed_run(fsreport.FS_DIR / "a-chase-64")
     assert not fsreport.is_committed_run(tmp_path / "m5out" / "a-chase-64")
+
+
+def test_partial_roi_survives_clone_reparse_and_overwrite(tmp_path):
+    (tmp_path / RUN_INFO).write_text(json.dumps({"workload": "sort", "roi_stop_reason": "cap"}))
+    (tmp_path / "stats.txt").write_text(
+        STATS.replace("simSeconds", "simTicks 100000000000\nsimSeconds")
+    )
+    row = collect(tmp_path)
+    assert row["roi_completed"] is False and "sim_sec" not in row
+    assert row["partial_roi_insts"] == 1_000_000 and row["partial_roi_ticks"] == 100_000_000_000
+    partial = tmp_path / fsreport.PARTIAL_ROI_STATS
+    assert json.loads(partial.read_text())["board.memory.mem_ctrl.dram.readBursts"] == 50000
+    (tmp_path / "stats.txt").unlink()
+    assert collect(tmp_path) == row
+    assert claim_outdir(tmp_path, overwrite=True) is None and not partial.exists()
+
+
+def test_slowest_b_matches_work_and_settings(tmp_path):
+    settings = {
+        "roi_cpu": "timing",
+        "clk": "3GHz",
+        "l2": "256KiB",
+        "fast_size": "512MiB",
+        "numactl": "none",
+    }
+
+    def add(name, ticks, args="-s 64 -i 1", done=True, **changed):
+        directory = tmp_path / name
+        directory.mkdir()
+        info = {
+            "config": "B",
+            "workload": "sort",
+            "workload_args": args,
+            "settings": {**settings, "link": "gen4x8", **changed},
+        }
+        (directory / RUN_INFO).write_text(json.dumps(info))
+        (directory / FS_RESULT).write_text(json.dumps({"roi_completed": done, "returncode": 0}))
+        (directory / ROI_STATS).write_text(json.dumps({"simTicks": ticks}))
+
+    add("weakest", 115, link="gen3x4")
+    add("default", 120)
+    add("other-size", 200, args="-s 448 -i 1")
+    add("node-check", 300, numactl="--membind=1")
+    add("incomplete", 400, done=False)
+    assert fsreport.slowest_b_roi("sort", "-s 64 -i 1", settings, tmp_path) == (120, "default")
+    assert fsreport.slowest_b_roi("sort", "-s 32 -i 1", settings, tmp_path) is None
