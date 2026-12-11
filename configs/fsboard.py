@@ -26,6 +26,7 @@ third_party/resources.json); the disk actually booted is the copy with our binar
 import json
 import sys
 import time
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -39,6 +40,7 @@ from gem5.components.processors.cpu_types import CPUTypes
 from gem5.components.processors.simple_switchable_processor import SimpleSwitchableProcessor
 from gem5.isas import ISA
 from gem5.resources.resource import DiskImageResource, KernelResource
+from gem5.simulate.exit_event import ExitEvent
 from gem5.simulate.exit_handler import (
     AfterBootExitHandler,
     ExitHandler,
@@ -74,6 +76,7 @@ from tiered_memory.fsreport import (  # noqa: E402
     csv_row,
     is_committed_run,
     release_outdir,
+    slowest_b_roi,
 )
 from tiered_memory.guest_script import run_script  # noqa: E402
 from tiered_memory.hostinfo import GEM5_DIR, git_commit, host_columns  # noqa: E402
@@ -85,6 +88,7 @@ from tiered_memory.pcie import (  # noqa: E402
     TLP_OVERHEAD,
 )
 from tiered_memory.progress import WORK_HYPERCALL, Progress  # noqa: E402
+from tiered_memory.walltimer import D_MAX_WALL_H, WALL_LIMIT_HYPERCALL, wall_timer  # noqa: E402
 from tiered_memory.workloads import NAMES  # noqa: E402
 
 RESOURCES_JSON = REPO / "third_party/resources.json"
@@ -426,8 +430,44 @@ def _sim_sec():
     return m5.curTick() / TICKS_PER_SEC
 
 
-def _install_handlers():
+D_TIME_LIMIT = "5x slowest B ROI"
+D_INST_LIMIT = 15_000_000_000
+
+
+def _install_handlers(info):
     """Override gem5's hypercall handlers: print boot progress, switch CPUs around the ROI."""
+
+    swap = info["config"] == "D"
+    roi_active = False
+    cap_ticks = info["settings"].get("roi_time_limit_ticks")
+
+    def stop_roi(reason):
+        # Called with the timing/O3 CPU still active, before any guest teardown.
+        m5.stats.dump()
+        info["roi_stop_reason"] = reason
+        print(f"Stopping D: {reason}; partial ROI stats dumped", flush=True)
+        return True
+
+    def instruction_limit():
+        return roi_active and stop_roi("ROI exceeded 15B instructions")
+
+    if swap:
+
+        class WallLimit(ExitHandler, hypercall_num=WALL_LIMIT_HYPERCALL):
+            @overrides(ExitHandler)
+            def _process(self, simulator):
+                hours = info["settings"]["max_wall_h"]
+                reason = f"wall timeout ({hours:g} h)"
+                info["wall_stop_reason"] = reason
+                if roi_active:
+                    stop_roi(reason)
+                else:
+                    m5.stats.dump()
+                    print(f"Stopping D: {reason}; stats dumped outside the ROI", flush=True)
+
+            @overrides(ExitHandler)
+            def _exit_simulation(self):
+                return True
 
     class Booted(KernelBootedExitHandler):
         @overrides(KernelBootedExitHandler)
@@ -442,8 +482,15 @@ def _install_handlers():
     class RoiBegin(WorkBeginExitHandler):
         @overrides(WorkBeginExitHandler)
         def _process(self, simulator):
+            nonlocal roi_active
             simulator.switch_processor()
             m5.stats.reset()
+            roi_active = True
+            if swap:
+                # This single-core guest's limit is relative to the just-switched-in ROI CPU.
+                simulator.schedule_max_insts(D_INST_LIMIT + 1)
+                if cap_ticks is not None:
+                    m5.scheduleTickExitAbsolute(m5.curTick() + cap_ticks, D_TIME_LIMIT)
             print(f"[{_sim_sec():.2f}s sim] ROI begin: switched to the ROI CPU, stats reset")
             if _progress is not None:
                 _progress.start(m5.curTick(), _insts(), time.monotonic())
@@ -452,6 +499,8 @@ def _install_handlers():
     class RoiEnd(WorkEndExitHandler):
         @overrides(WorkEndExitHandler)
         def _process(self, simulator):
+            nonlocal roi_active
+            roi_active = False
             if _progress is not None:
                 _progress.stop()
             m5.stats.dump()
@@ -472,12 +521,15 @@ def _install_handlers():
             return False
 
     class ProgressTick(ScheduledExitEventHandler):
-        """Prints a progress line and schedules the next one; never touches the stats."""
+        """Handle the D deadline independently of optional progress sampling."""
 
         _stop = False
 
         @overrides(ScheduledExitEventHandler)
         def _process(self, simulator):
+            if self.justification() == D_TIME_LIMIT:
+                self._stop = roi_active and stop_roi(D_TIME_LIMIT)
+                return
             if _progress is None or not _progress.active:
                 return  # a leftover exit from a finished ROI: ignore it, schedule nothing
             extra = _progress_extra() if _progress_extra else ""
@@ -491,6 +543,8 @@ def _install_handlers():
         @overrides(ScheduledExitEventHandler)
         def _exit_simulation(self):
             return self._stop
+
+    return {ExitEvent.MAX_INSTS: instruction_limit} if swap else None
 
 
 def _write_run_info(outdir, info):
@@ -528,18 +582,39 @@ def run(board, args, config, settings=None, progress_extra=None):
         "host": host_columns(),
         "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+    if config == "D":
+        limits = info["settings"]
+        limits["max_wall_h"] = min(args.max_wall_h, D_MAX_WALL_H)
+        limits["roi_inst_limit"] = D_INST_LIMIT
+        reference = slowest_b_roi(args.workload, info["workload_args"], limits)
+        if reference:
+            ticks, name = reference
+            limits.update(roi_b_reference=name, roi_b_ticks=ticks, roi_time_limit_ticks=5 * ticks)
+        else:
+            print(
+                "No matching completed B ROI; using the D instruction and wall limits", flush=True
+            )
     _write_run_info(outdir, info)
     wall0 = time.monotonic()
     _board, _progress_extra = board, progress_extra
     if args.progress_sec > 0:
-        _progress = Progress(wall_gap=args.progress_sec, max_sim_sec=args.max_sim_sec)
-    _install_handlers()
-    sim = Simulator(board=board)
+        _progress = Progress(
+            wall_gap=args.progress_sec, max_sim_sec=None if config == "D" else args.max_sim_sec
+        )
+    sim = Simulator(board=board, on_exit_event=_install_handlers(info))
     # Window per stretch between exit events, not a total budget: gem5 restarts it at each exit.
     sim.set_max_ticks(int(args.max_sim_sec * TICKS_PER_SEC))
     print(f"Booting; guest console: {outdir / CONSOLE_FILE}")
-    sim.run()
-    cause = sim.get_last_exit_event_cause()
+    timer = nullcontext()
+    if config == "D":
+        timer = wall_timer(wall0 + info["settings"]["max_wall_h"] * 3600, GEM5_DIR)
+    with timer:
+        sim.run()
+    cause = (
+        info.get("wall_stop_reason")
+        or info.get("roi_stop_reason")
+        or sim.get_last_exit_event_cause()
+    )
     print(f"EXIT cause={cause} tick={sim.get_current_tick()} ({_sim_sec():.2f}s sim)")
     info.update(wall_sec=round(time.monotonic() - wall0, 1), exit_cause=str(cause))
     _write_run_info(outdir, info)
@@ -549,7 +624,7 @@ def run(board, args, config, settings=None, progress_extra=None):
             f"The guest probably panicked or hung: tail {outdir / CONSOLE_FILE}"
         )
     row = collect(outdir, args.workload)
-    if "checksum" not in row:
+    if "checksum" not in row and "roi_stop_reason" not in info:
         print(f"WARNING: no RESULT line from the guest; check {outdir / CONSOLE_FILE}")
     print("FS_RESULT " + json.dumps(row, sort_keys=True))
     if is_committed_run(outdir):

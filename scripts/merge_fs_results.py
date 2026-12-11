@@ -34,9 +34,15 @@ def runs_to_add(fs_dir=FS_DIR, csv_path=FS_CSV):
     for d in sorted(Path(fs_dir).iterdir()):
         if not (d / FS_RESULT).is_file():
             continue
-        finished = bool(json.loads((d / FS_RESULT).read_text()).get("roi_completed"))
+        result = json.loads((d / FS_RESULT).read_text())
         old = have.get(d.name)
-        if old is None or (old.get("roi_completed") != "True" and finished):
+        if old is None or (
+            old.get("roi_completed") != "True"
+            and (
+                result.get("roi_completed")
+                or (result.get("roi_stop_reason") and not old.get("roi_stop_reason"))
+            )
+        ):
             out.append(d)
     return out
 

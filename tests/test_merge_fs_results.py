@@ -14,7 +14,7 @@ mfr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mfr)
 
 DONE = "b-graph-over-448"  # committed runs used as fixtures: one finished,
-UNFINISHED = "c-sort-over-448"  # one whose ROI never completed
+UNFINISHED = "d-sort-over-448"  # one whose ROI never completed
 
 
 def setup(tmp_path, runs, in_csv):
@@ -78,3 +78,15 @@ def test_directories_without_a_result_are_skipped(tmp_path):
 def test_committed_results_need_nothing_added():
     assert [d.name for d in mfr.runs_to_add()] == []
     assert json.loads((FS_DIR / DONE / FS_RESULT).read_text())["roi_completed"] is True
+
+
+def test_censored_retry_replaces_previous_timeout_once(tmp_path):
+    fs, csv = setup(tmp_path, {"d-sort": UNFINISHED}, in_csv=["d-sort"])
+    path = fs / "d-sort" / FS_RESULT
+    result = json.loads(path.read_text())
+    result.update(roi_stop_reason="ROI exceeded 15B instructions", partial_roi_insts=15_000_000_001)
+    path.write_text(json.dumps(result))
+    assert mfr.main(["--fs-dir", str(fs), "--csv", str(csv)]) == 0
+    (row,) = mfr.read_rows(csv)
+    assert row["roi_completed"] == "False" and row["partial_roi_insts"] == "15000000001"
+    assert mfr.runs_to_add(fs, csv) == []

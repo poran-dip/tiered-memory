@@ -42,6 +42,7 @@ GUEST_OUTPUT = "guest_output.txt"
 CONSOLE_FILE = "board.pc.com_1.device"
 ROI_MARKER = "roi_done"  # empty file written by the ROI-end handler
 ROI_STATS = "roi_stats.json"
+PARTIAL_ROI_STATS = "partial_roi_stats.json"  # explicitly dumped at a D stopping rule
 FS_RESULT = "fs_result.json"
 RUN_INFO = "run.json"
 PID_FILE = "gem5.pid"  # written while a gem5 process owns the directory
@@ -51,7 +52,7 @@ FS_CSV = RESULTS / "gem5_fs.csv"
 
 # Outputs of an earlier run that would be mistaken for this run's if left in place: a stale
 # roi_done in particular makes an unfinished run look complete.
-STALE_OUTPUTS = (ROI_MARKER, ROI_STATS, FS_RESULT, GUEST_OUTPUT, RUN_INFO)
+STALE_OUTPUTS = (ROI_MARKER, ROI_STATS, PARTIAL_ROI_STATS, FS_RESULT, GUEST_OUTPUT, RUN_INFO)
 
 
 def roi_completed(outdir):
@@ -127,13 +128,43 @@ def roi_stats(outdir):
     return json.loads(p.read_text()) if p.exists() else {}
 
 
+def slowest_b_roi(workload, wl_args, settings, fs_dir=FS_DIR):
+    """Longest completed PCIe B ROI in gem5 ticks for the same work and host model."""
+    slowest = None
+    for path in fs_dir.glob("*/roi_stats.json"):
+        info = read_run_info(path.parent)
+        if (info.get("config"), info.get("workload"), info.get("workload_args")) != (
+            "B",
+            workload,
+            wl_args,
+        ):
+            continue
+        b = info["settings"]
+        if b.get("link", "none") == "none" or any(
+            b.get(k) != settings.get(k) for k in ("roi_cpu", "clk", "l2", "fast_size", "numactl")
+        ):
+            continue
+        # A parallel B run publishes its raw stats before its final report.
+        try:
+            report = json.loads((path.parent / FS_RESULT).read_text())
+            if not report.get("roi_completed") or report.get("returncode") != 0:
+                continue
+            ticks = int(json.loads(path.read_text())["simTicks"])
+        except (FileNotFoundError, json.JSONDecodeError):
+            continue
+        if ticks > 0 and (slowest is None or ticks > slowest[0]):
+            slowest = ticks, path.parent.name
+    return slowest
+
+
 def collect(outdir, workload=None):
     """Report row for one run; also writes roi_stats.json and fs_result.json into outdir."""
     outdir = Path(outdir)
     text = guest_text(outdir)
     res = parse_result(text)
     # A run killed before its RESULT line still names its workload in run.json.
-    workload = workload or res.get("name", "") or read_run_info(outdir).get("workload", "")
+    info = read_run_info(outdir)
+    workload = workload or res.get("name", "") or info.get("workload", "")
     row = {"workload": workload}
     if res.get("checksum"):
         row["checksum"] = res["checksum"]
@@ -147,6 +178,21 @@ def collect(outdir, workload=None):
         if res and row.get("sim_sec"):
             row.update(throughput_cols(workload, res.get("work"), row["sim_sec"]))
             row["roi_sec_guest"] = res.get("roi_sec", "")
+    elif info.get("roi_stop_reason"):
+        # Keep censored stats separate so a fresh clone never treats them as a completed ROI.
+        partial = outdir / PARTIAL_ROI_STATS
+        if sp.exists():
+            st = roi_block(sp)
+            if not st.get("simTicks"):
+                raise ValueError(f"missing partial ROI stats in {sp}")
+            partial.write_text(json.dumps(st, indent=1, sort_keys=True) + "\n")
+        else:
+            st = json.loads(partial.read_text())
+        row.update(
+            roi_stop_reason=info["roi_stop_reason"],
+            partial_roi_ticks=int(st["simTicks"]),
+            partial_roi_insts=int(st["simInsts"]),
+        )
     row["guest"] = parse_tagged(text, "GUESTINFO")
     row.update(parse_tagged(text, "LINUXSTATS"))
     (outdir / FS_RESULT).write_text(json.dumps(row, indent=1, sort_keys=True) + "\n")
