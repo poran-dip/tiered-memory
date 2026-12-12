@@ -7,3 +7,24 @@
 !/*/guest_output.txt
 !/*/run.json
 !/*/partial_roi_stats.json
+
+# Keep simulator and guest console logs for the 14 failed or incomplete v1 runs.
+# Both A and D failed to finish these six workloads.
+!/[ad]-sort-over-448/gem5.log
+!/[ad]-sort-over-448/board.pc.com_1.device
+!/[ad]-chase-over-448/gem5.log
+!/[ad]-chase-over-448/board.pc.com_1.device
+!/[ad]-kvdecode-over-448/gem5.log
+!/[ad]-kvdecode-over-448/board.pc.com_1.device
+!/[ad]-kvstore-over-512/gem5.log
+!/[ad]-kvstore-over-512/board.pc.com_1.device
+!/[ad]-hashjoin-over-448/gem5.log
+!/[ad]-hashjoin-over-448/board.pc.com_1.device
+!/[ad]-hotcold-over-448/gem5.log
+!/[ad]-hotcold-over-448/board.pc.com_1.device
+
+# Only A failed to finish Stream and Graph.
+!/a-stream-over-448/gem5.log
+!/a-stream-over-448/board.pc.com_1.device
+!/a-graph-over-448/gem5.log
+!/a-graph-over-448/board.pc.com_1.device

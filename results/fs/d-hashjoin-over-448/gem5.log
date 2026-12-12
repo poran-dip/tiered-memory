@@ -1,0 +1,1130 @@
+Global frequency set at 1000000000000 ticks per second
+warn: board.workload.acpi_description_table_pointer.rsdt adopting orphan SimObject param 'entries'
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (16384 Mbytes) does not match the address range assigned (512 Mbytes)
+src/sim/kernel_workload.cc:46: info: kernel located at: /home/poran/.cache/gem5/x86-linux-kernel-6.8.0-52-generic-1.0.0
+      0: board.pc.south_bridge.cmos.rtc: Real-time clock set to Sun Jan  1 00:00:00 2012
+board.pc.com_1.device: Listening for connections on port 3458
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/cpu/kvm/base.cc:113: info: Using KVM CPU without perf. The stats related to the number of cycles and instructions executed by the KVM CPU will not be updated. The stats should not be used for performance evaluation.
+src/dev/intel_8254_timer.cc:128: warn: Reading current count from inactive timer.
+board.remote_gdb: Listening for connections on port 7000
+src/cpu/kvm/base.cc:169: info: KVM: Coalesced MMIO disabled by config.
+src/cpu/kvm/base.cc:591: hack: Pretending totalOps is equivalent to totalInsts()
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.1.0.1
+gem5 compiled Nov 16 2026 12:50:48
+gem5 started Dec 12 2026 12:46:35
+gem5 executing on DESKTOP-E8B39II, pid 79676
+command line: /home/poran/tiered-memory/third_party/gem5/build/X86/gem5.opt -d /home/poran/tiered-memory/results/fs/d-hashjoin-over-448 /home/poran/tiered-memory/configs/d_swap.py --workload hashjoin --kvm-no-perf --overwrite -- -s 448 -i 1
+
+Swap disk: /home/poran/tiered-memory/results/fs/d-hashjoin-over-448/swap.img (2GiB, 80us per request)
+Booting; guest console: /home/poran/tiered-memory/results/fs/d-hashjoin-over-448/board.pc.com_1.device
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x3a) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0xe1) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x12) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x11) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d01) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d00) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000000) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000001) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000020) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000021) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000022) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000023) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000100) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000101) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000102) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000103) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000104) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000105) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000003) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000002) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000010) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000080) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000b0) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000073) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000106) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000107) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000108) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000118) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000ff) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f1) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f2) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f3) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f4) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f5) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d02) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d03) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d04) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d06) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d07) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x3b) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x6e0) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x10a) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x345) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x1a0) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4d0) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x9e) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x34) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0xce) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x140) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x1fc) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x8b) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x480) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48d) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48e) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48f) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x490) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x485) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x486) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x488) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48a) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48b) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48c) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x491) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0xc0010015) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d05) unsupported by gem5. Skipping.
+src/dev/x86/pc.cc:117: warn: Don't know what interrupt to clear for console.
+src/arch/x86/interrupts.cc:530: hack: Assuming logical destinations are 1 << id.
+[2.84s sim] kernel booted
+[3.19s sim] guest logged in, starting the run script
+src/sim/power_state.cc:105: warn: PowerState: Already in the requested power state, request ignored
+switching cpus
+[5.75s sim] ROI begin: switched to the ROI CPU, stats reset
+[5.75s sim] ROI +1.00 ms | 2s wall | 1.2M insts (0.60M insts/s) | 488 us sim per wall s | swap file 0 MiB written
+[5.76s sim] ROI +8.32 ms | 17s wall | 11.1M insts (0.62M insts/s) | 459 us sim per wall s | swap file 0 MiB written
+[5.77s sim] ROI +15.21 ms | 32s wall | 20.3M insts (0.63M insts/s) | 469 us sim per wall s | swap file 0 MiB written
+[5.77s sim] ROI +22.25 ms | 47s wall | 29.7M insts (0.62M insts/s) | 464 us sim per wall s | swap file 0 MiB written
+[5.78s sim] ROI +29.20 ms | 1m02s wall | 39.1M insts (0.62M insts/s) | 465 us sim per wall s | swap file 0 MiB written
+[5.79s sim] ROI +36.18 ms | 1m17s wall | 48.4M insts (0.63M insts/s) | 467 us sim per wall s | swap file 0 MiB written
+[5.79s sim] ROI +43.18 ms | 1m32s wall | 57.8M insts (0.62M insts/s) | 464 us sim per wall s | swap file 0 MiB written
+[5.80s sim] ROI +50.15 ms | 1m47s wall | 67.1M insts (0.63M insts/s) | 466 us sim per wall s | swap file 0 MiB written
+[5.81s sim] ROI +57.14 ms | 2m03s wall | 76.6M insts (0.59M insts/s) | 441 us sim per wall s | swap file 0 MiB written
+[5.81s sim] ROI +63.76 ms | 2m18s wall | 85.4M insts (0.58M insts/s) | 435 us sim per wall s | swap file 0 MiB written
+[5.82s sim] ROI +70.28 ms | 2m33s wall | 94.1M insts (0.61M insts/s) | 457 us sim per wall s | swap file 0 MiB written
+[5.83s sim] ROI +77.13 ms | 2m48s wall | 104.9M insts (0.69M insts/s) | 444 us sim per wall s | swap file 0 MiB written
+[5.83s sim] ROI +83.80 ms | 3m05s wall | 117.1M insts (0.73M insts/s) | 400 us sim per wall s | swap file 0 MiB written
+[5.84s sim] ROI +89.81 ms | 3m19s wall | 126.8M insts (0.69M insts/s) | 426 us sim per wall s | swap file 0 MiB written
+[5.85s sim] ROI +96.20 ms | 3m32s wall | 135.2M insts (0.65M insts/s) | 491 us sim per wall s | swap file 0 MiB written
+[5.85s sim] ROI +103.57 ms | 3m47s wall | 145.2M insts (0.66M insts/s) | 488 us sim per wall s | swap file 0 MiB written
+[5.86s sim] ROI +110.88 ms | 4m03s wall | 157.0M insts (0.71M insts/s) | 442 us sim per wall s | swap file 0 MiB written
+[5.87s sim] ROI +117.51 ms | 4m18s wall | 166.4M insts (0.66M insts/s) | 461 us sim per wall s | swap file 0 MiB written
+[5.88s sim] ROI +124.42 ms | 4m32s wall | 175.6M insts (0.64M insts/s) | 480 us sim per wall s | swap file 0 MiB written
+[5.88s sim] ROI +131.62 ms | 4m43s wall | 181.5M insts (0.57M insts/s) | 696 us sim per wall s | swap file 0 MiB written
+[5.89s sim] ROI +142.07 ms | 4m59s wall | 191.1M insts (0.59M insts/s) | 635 us sim per wall s | swap file 0 MiB written
+[5.90s sim] ROI +151.59 ms | 5m19s wall | 204.4M insts (0.65M insts/s) | 467 us sim per wall s | swap file 0 MiB written
+[5.91s sim] ROI +158.60 ms | 5m28s wall | 210.5M insts (0.72M insts/s) | 836 us sim per wall s | swap file 0 MiB written
+[5.92s sim] ROI +171.13 ms | 5m37s wall | 218.9M insts (0.95M insts/s) | 1.41 ms sim per wall s | swap file 1 MiB written
+[5.94s sim] ROI +192.30 ms | 6m04s wall | 248.7M insts (1.08M insts/s) | 767 us sim per wall s | swap file 2 MiB written
+[5.95s sim] ROI +203.81 ms | 6m26s wall | 272.1M insts (1.10M insts/s) | 542 us sim per wall s | swap file 2 MiB written
+[5.96s sim] ROI +211.94 ms | 6m40s wall | 285.9M insts (0.98M insts/s) | 577 us sim per wall s | swap file 2 MiB written
+[5.97s sim] ROI +220.59 ms | 6m55s wall | 302.6M insts (1.11M insts/s) | 578 us sim per wall s | swap file 3 MiB written
+[5.98s sim] ROI +229.27 ms | 7m08s wall | 314.5M insts (0.85M insts/s) | 623 us sim per wall s | swap file 4 MiB written
+[5.99s sim] ROI +238.61 ms | 7m23s wall | 327.1M insts (0.87M insts/s) | 649 us sim per wall s | swap file 5 MiB written
+[6.00s sim] ROI +248.34 ms | 7m42s wall | 342.1M insts (0.79M insts/s) | 510 us sim per wall s | swap file 6 MiB written
+[6.01s sim] ROI +255.98 ms | 7m55s wall | 352.9M insts (0.82M insts/s) | 582 us sim per wall s | swap file 8 MiB written
+[6.02s sim] ROI +264.71 ms | 8m11s wall | 368.0M insts (0.98M insts/s) | 562 us sim per wall s | swap file 8 MiB written
+[6.02s sim] ROI +273.15 ms | 8m26s wall | 385.2M insts (1.13M insts/s) | 555 us sim per wall s | swap file 8 MiB written
+[6.03s sim] ROI +281.48 ms | 8m42s wall | 399.9M insts (0.89M insts/s) | 503 us sim per wall s | swap file 9 MiB written
+[6.04s sim] ROI +289.03 ms | 8m57s wall | 411.7M insts (0.83M insts/s) | 530 us sim per wall s | swap file 10 MiB written
+[6.05s sim] ROI +296.97 ms | 9m11s wall | 427.2M insts (1.10M insts/s) | 566 us sim per wall s | swap file 11 MiB written
+[6.06s sim] ROI +305.46 ms | 9m26s wall | 444.5M insts (1.15M insts/s) | 565 us sim per wall s | swap file 11 MiB written
+[6.06s sim] ROI +313.94 ms | 9m43s wall | 459.1M insts (0.85M insts/s) | 493 us sim per wall s | swap file 12 MiB written
+[6.07s sim] ROI +321.33 ms | 9m56s wall | 472.3M insts (0.97M insts/s) | 547 us sim per wall s | swap file 13 MiB written
+[6.08s sim] ROI +329.53 ms | 10m11s wall | 488.1M insts (1.06M insts/s) | 548 us sim per wall s | swap file 13 MiB written
+[6.09s sim] ROI +337.74 ms | 10m27s wall | 504.3M insts (1.04M insts/s) | 530 us sim per wall s | swap file 13 MiB written
+[6.10s sim] ROI +345.69 ms | 10m42s wall | 517.8M insts (0.90M insts/s) | 526 us sim per wall s | swap file 14 MiB written
+[6.10s sim] ROI +353.59 ms | 10m57s wall | 532.8M insts (1.02M insts/s) | 540 us sim per wall s | swap file 14 MiB written
+[6.11s sim] ROI +361.69 ms | 11m12s wall | 548.6M insts (1.06M insts/s) | 543 us sim per wall s | swap file 14 MiB written
+[6.12s sim] ROI +369.83 ms | 11m27s wall | 562.9M insts (0.93M insts/s) | 531 us sim per wall s | swap file 15 MiB written
+[6.13s sim] ROI +377.79 ms | 11m42s wall | 579.1M insts (1.09M insts/s) | 534 us sim per wall s | swap file 15 MiB written
+[6.14s sim] ROI +385.80 ms | 11m59s wall | 592.2M insts (0.78M insts/s) | 476 us sim per wall s | swap file 16 MiB written
+[6.14s sim] ROI +392.93 ms | 12m13s wall | 604.0M insts (0.81M insts/s) | 489 us sim per wall s | swap file 17 MiB written
+[6.15s sim] ROI +400.26 ms | 12m26s wall | 618.1M insts (1.07M insts/s) | 555 us sim per wall s | swap file 18 MiB written
+[6.16s sim] ROI +408.58 ms | 12m42s wall | 635.0M insts (1.06M insts/s) | 526 us sim per wall s | swap file 18 MiB written
+[6.17s sim] ROI +416.47 ms | 12m58s wall | 649.5M insts (0.94M insts/s) | 511 us sim per wall s | swap file 19 MiB written
+[6.17s sim] ROI +424.13 ms | 13m12s wall | 662.5M insts (0.94M insts/s) | 552 us sim per wall s | swap file 20 MiB written
+[6.18s sim] ROI +432.40 ms | 13m27s wall | 679.3M insts (1.11M insts/s) | 548 us sim per wall s | swap file 20 MiB written
+[6.19s sim] ROI +440.62 ms | 13m43s wall | 694.8M insts (0.95M insts/s) | 502 us sim per wall s | swap file 21 MiB written
+[6.20s sim] ROI +448.15 ms | 13m57s wall | 706.4M insts (0.85M insts/s) | 552 us sim per wall s | swap file 22 MiB written
+[6.21s sim] ROI +456.44 ms | 14m13s wall | 720.5M insts (0.86M insts/s) | 506 us sim per wall s | swap file 23 MiB written
+[6.21s sim] ROI +464.03 ms | 14m28s wall | 733.2M insts (0.83M insts/s) | 493 us sim per wall s | swap file 24 MiB written
+[6.22s sim] ROI +471.42 ms | 14m43s wall | 747.0M insts (0.94M insts/s) | 502 us sim per wall s | swap file 24 MiB written
+[6.23s sim] ROI +478.95 ms | 14m57s wall | 762.4M insts (1.10M insts/s) | 541 us sim per wall s | swap file 24 MiB written
+[6.24s sim] ROI +487.07 ms | 15m13s wall | 777.0M insts (0.93M insts/s) | 515 us sim per wall s | swap file 25 MiB written
+[6.25s sim] ROI +494.79 ms | 15m28s wall | 792.1M insts (1.04M insts/s) | 528 us sim per wall s | swap file 25 MiB written
+[6.25s sim] ROI +502.72 ms | 15m42s wall | 806.2M insts (0.97M insts/s) | 549 us sim per wall s | swap file 26 MiB written
+[6.26s sim] ROI +510.95 ms | 15m58s wall | 819.4M insts (0.80M insts/s) | 499 us sim per wall s | swap file 28 MiB written
+[6.27s sim] ROI +518.44 ms | 16m12s wall | 833.8M insts (1.08M insts/s) | 559 us sim per wall s | swap file 28 MiB written
+[6.28s sim] ROI +526.82 ms | 16m28s wall | 848.5M insts (0.90M insts/s) | 512 us sim per wall s | swap file 29 MiB written
+[6.29s sim] ROI +534.51 ms | 16m44s wall | 861.2M insts (0.81M insts/s) | 487 us sim per wall s | swap file 30 MiB written
+[6.29s sim] ROI +541.81 ms | 16m57s wall | 876.0M insts (1.11M insts/s) | 550 us sim per wall s | swap file 30 MiB written
+[6.30s sim] ROI +550.06 ms | 17m13s wall | 891.3M insts (1.01M insts/s) | 540 us sim per wall s | swap file 31 MiB written
+[6.31s sim] ROI +558.16 ms | 17m28s wall | 907.2M insts (1.03M insts/s) | 528 us sim per wall s | swap file 31 MiB written
+[6.32s sim] ROI +566.07 ms | 17m44s wall | 919.1M insts (0.75M insts/s) | 499 us sim per wall s | swap file 32 MiB written
+[6.32s sim] ROI +573.56 ms | 17m59s wall | 932.5M insts (0.88M insts/s) | 490 us sim per wall s | swap file 33 MiB written
+[6.33s sim] ROI +580.91 ms | 18m13s wall | 947.0M insts (1.06M insts/s) | 537 us sim per wall s | swap file 33 MiB written
+[6.34s sim] ROI +588.97 ms | 18m28s wall | 962.5M insts (1.03M insts/s) | 535 us sim per wall s | swap file 33 MiB written
+[6.35s sim] ROI +597.00 ms | 18m45s wall | 976.3M insts (0.83M insts/s) | 478 us sim per wall s | swap file 34 MiB written
+[6.35s sim] ROI +604.18 ms | 18m56s wall | 985.1M insts (0.80M insts/s) | 654 us sim per wall s | swap file 35 MiB written
+[6.36s sim] ROI +613.98 ms | 19m10s wall | 997.4M insts (0.84M insts/s) | 668 us sim per wall s | swap file 36 MiB written
+[6.37s sim] ROI +624.00 ms | 19m21s wall | 1006.3M insts (0.86M insts/s) | 966 us sim per wall s | swap file 37 MiB written
+[6.39s sim] ROI +638.49 ms | 19m34s wall | 1017.0M insts (0.82M insts/s) | 1.11 ms sim per wall s | swap file 37 MiB written
+[6.41s sim] ROI +655.14 ms | 19m51s wall | 1031.1M insts (0.84M insts/s) | 987 us sim per wall s | swap file 37 MiB written
+[6.42s sim] ROI +669.95 ms | 20m05s wall | 1044.0M insts (0.86M insts/s) | 992 us sim per wall s | swap file 37 MiB written
+[6.44s sim] ROI +684.82 ms | 20m21s wall | 1058.0M insts (0.88M insts/s) | 934 us sim per wall s | swap file 37 MiB written
+[6.45s sim] ROI +698.83 ms | 20m36s wall | 1070.0M insts (0.84M insts/s) | 976 us sim per wall s | work 1% | swap file 37 MiB written
+[6.46s sim] ROI +713.48 ms | 20m51s wall | 1082.7M insts (0.84M insts/s) | 971 us sim per wall s | work 1% | swap file 37 MiB written
+[6.48s sim] ROI +728.05 ms | 21m18s wall | 1109.8M insts (1.01M insts/s) | 543 us sim per wall s | work 1% | swap file 38 MiB written
+[6.49s sim] ROI +736.19 ms | 21m32s wall | 1125.7M insts (1.08M insts/s) | 549 us sim per wall s | work 1% | swap file 38 MiB written
+[6.50s sim] ROI +744.42 ms | 21m47s wall | 1141.7M insts (1.09M insts/s) | 562 us sim per wall s | work 1% | swap file 38 MiB written
+[6.50s sim] ROI +752.85 ms | 22m02s wall | 1158.9M insts (1.14M insts/s) | 559 us sim per wall s | work 1% | swap file 38 MiB written
+[6.51s sim] ROI +761.24 ms | 22m18s wall | 1173.4M insts (0.92M insts/s) | 532 us sim per wall s | work 1% | swap file 40 MiB written
+[6.52s sim] ROI +769.23 ms | 22m30s wall | 1183.5M insts (0.87M insts/s) | 682 us sim per wall s | work 1% | swap file 41 MiB written
+[6.53s sim] ROI +779.46 ms | 22m40s wall | 1192.3M insts (0.88M insts/s) | 1.02 ms sim per wall s | work 1% | swap file 41 MiB written
+[6.55s sim] ROI +794.82 ms | 22m57s wall | 1209.9M insts (1.01M insts/s) | 883 us sim per wall s | work 1% | swap file 41 MiB written
+[6.56s sim] ROI +808.06 ms | 23m14s wall | 1228.5M insts (1.07M insts/s) | 762 us sim per wall s | work 1% | swap file 41 MiB written
+[6.57s sim] ROI +819.50 ms | 23m27s wall | 1241.0M insts (0.99M insts/s) | 907 us sim per wall s | work 1% | swap file 41 MiB written
+[6.58s sim] ROI +833.11 ms | 23m41s wall | 1254.2M insts (0.92M insts/s) | 949 us sim per wall s | work 1% | swap file 41 MiB written
+[6.60s sim] ROI +847.34 ms | 23m56s wall | 1266.6M insts (0.87M insts/s) | 991 us sim per wall s | work 2% | swap file 41 MiB written
+[6.61s sim] ROI +862.21 ms | 24m12s wall | 1280.6M insts (0.88M insts/s) | 940 us sim per wall s | work 2% | swap file 41 MiB written
+[6.63s sim] ROI +876.31 ms | 24m27s wall | 1294.1M insts (0.89M insts/s) | 933 us sim per wall s | work 2% | swap file 41 MiB written
+[6.64s sim] ROI +890.30 ms | 24m48s wall | 1316.0M insts (1.01M insts/s) | 646 us sim per wall s | work 2% | swap file 42 MiB written
+[6.65s sim] ROI +899.99 ms | 25m07s wall | 1335.7M insts (1.05M insts/s) | 519 us sim per wall s | work 2% | swap file 42 MiB written
+[6.66s sim] ROI +907.78 ms | 25m22s wall | 1351.6M insts (1.07M insts/s) | 524 us sim per wall s | work 2% | swap file 42 MiB written
+[6.67s sim] ROI +915.64 ms | 25m36s wall | 1367.5M insts (1.10M insts/s) | 541 us sim per wall s | work 2% | swap file 42 MiB written
+[6.67s sim] ROI +923.76 ms | 25m51s wall | 1380.5M insts (0.87M insts/s) | 543 us sim per wall s | work 2% | swap file 43 MiB written
+[6.68s sim] ROI +931.91 ms | 26m03s wall | 1390.3M insts (0.83M insts/s) | 695 us sim per wall s | work 2% | swap file 44 MiB written
+[6.69s sim] ROI +942.33 ms | 26m19s wall | 1404.1M insts (0.84M insts/s) | 635 us sim per wall s | work 2% | swap file 45 MiB written
+[6.70s sim] ROI +951.86 ms | 26m27s wall | 1410.8M insts (0.85M insts/s) | 1.22 ms sim per wall s | work 2% | swap file 46 MiB written
+[6.72s sim] ROI +970.11 ms | 26m43s wall | 1424.0M insts (0.86M insts/s) | 1.19 ms sim per wall s | work 2% | swap file 46 MiB written
+[6.74s sim] ROI +987.99 ms | 27m02s wall | 1441.0M insts (0.90M insts/s) | 942 us sim per wall s | work 3% | swap file 46 MiB written
+[6.75s sim] ROI +1.00 s | 27m16s wall | 1453.6M insts (0.87M insts/s) | 979 us sim per wall s | work 3% | swap file 46 MiB written
+[6.77s sim] ROI +1.02 s | 27m31s wall | 1466.7M insts (0.89M insts/s) | 997 us sim per wall s | work 3% | swap file 46 MiB written
+[6.78s sim] ROI +1.03 s | 27m46s wall | 1480.6M insts (0.90M insts/s) | 967 us sim per wall s | work 3% | swap file 46 MiB written
+[6.80s sim] ROI +1.05 s | 28m02s wall | 1495.4M insts (0.94M insts/s) | 924 us sim per wall s | work 3% | swap file 46 MiB written
+[6.81s sim] ROI +1.06 s | 28m27s wall | 1521.4M insts (1.02M insts/s) | 542 us sim per wall s | work 3% | swap file 46 MiB written
+[6.82s sim] ROI +1.07 s | 28m43s wall | 1537.6M insts (1.06M insts/s) | 534 us sim per wall s | work 3% | swap file 47 MiB written
+[6.83s sim] ROI +1.08 s | 28m58s wall | 1553.4M insts (1.06M insts/s) | 540 us sim per wall s | work 3% | swap file 47 MiB written
+[6.84s sim] ROI +1.08 s | 29m13s wall | 1569.6M insts (1.06M insts/s) | 529 us sim per wall s | work 3% | swap file 47 MiB written
+[6.84s sim] ROI +1.09 s | 29m26s wall | 1581.7M insts (0.93M insts/s) | 611 us sim per wall s | work 3% | swap file 48 MiB written
+[6.85s sim] ROI +1.10 s | 29m39s wall | 1592.7M insts (0.85M insts/s) | 706 us sim per wall s | work 3% | swap file 49 MiB written
+[6.86s sim] ROI +1.11 s | 29m50s wall | 1602.0M insts (0.85M insts/s) | 978 us sim per wall s | work 3% | swap file 50 MiB written
+[6.88s sim] ROI +1.13 s | 30m00s wall | 1611.9M insts (0.92M insts/s) | 1.36 ms sim per wall s | work 4% | swap file 50 MiB written
+[6.90s sim] ROI +1.15 s | 30m22s wall | 1628.9M insts (0.79M insts/s) | 949 us sim per wall s | work 4% | swap file 50 MiB written
+[6.91s sim] ROI +1.16 s | 30m38s wall | 1641.7M insts (0.78M insts/s) | 865 us sim per wall s | work 4% | swap file 50 MiB written
+[6.92s sim] ROI +1.17 s | 30m52s wall | 1653.4M insts (0.85M insts/s) | 950 us sim per wall s | work 4% | swap file 50 MiB written
+[6.94s sim] ROI +1.19 s | 31m07s wall | 1665.8M insts (0.82M insts/s) | 943 us sim per wall s | work 4% | swap file 50 MiB written
+[6.95s sim] ROI +1.20 s | 31m22s wall | 1678.3M insts (0.83M insts/s) | 948 us sim per wall s | work 5% | swap file 50 MiB written
+[6.97s sim] ROI +1.22 s | 31m36s wall | 1690.9M insts (0.89M insts/s) | 1.00 ms sim per wall s | work 5% | swap file 50 MiB written
+[6.98s sim] ROI +1.23 s | 32m03s wall | 1720.0M insts (1.08M insts/s) | 560 us sim per wall s | work 5% | swap file 50 MiB written
+[6.99s sim] ROI +1.24 s | 32m19s wall | 1736.5M insts (1.02M insts/s) | 522 us sim per wall s | work 5% | swap file 51 MiB written
+[7.00s sim] ROI +1.25 s | 32m33s wall | 1752.1M insts (1.14M insts/s) | 572 us sim per wall s | work 5% | swap file 51 MiB written
+[7.01s sim] ROI +1.26 s | 32m49s wall | 1769.4M insts (1.09M insts/s) | 541 us sim per wall s | work 5% | swap file 51 MiB written
+[7.02s sim] ROI +1.26 s | 33m00s wall | 1778.6M insts (0.83M insts/s) | 726 us sim per wall s | work 5% | swap file 52 MiB written
+[7.03s sim] ROI +1.28 s | 33m13s wall | 1788.7M insts (0.76M insts/s) | 820 us sim per wall s | work 5% | swap file 53 MiB written
+[7.04s sim] ROI +1.29 s | 33m27s wall | 1800.8M insts (0.88M insts/s) | 905 us sim per wall s | work 5% | swap file 54 MiB written
+[7.05s sim] ROI +1.30 s | 33m38s wall | 1811.8M insts (0.95M insts/s) | 1.17 ms sim per wall s | work 5% | swap file 54 MiB written
+[7.07s sim] ROI +1.32 s | 33m55s wall | 1826.4M insts (0.90M insts/s) | 1.08 ms sim per wall s | work 5% | swap file 54 MiB written
+[7.09s sim] ROI +1.34 s | 34m10s wall | 1840.5M insts (0.91M insts/s) | 1.04 ms sim per wall s | work 5% | swap file 54 MiB written
+[7.10s sim] ROI +1.35 s | 34m27s wall | 1855.2M insts (0.87M insts/s) | 927 us sim per wall s | work 6% | swap file 54 MiB written
+[7.12s sim] ROI +1.36 s | 34m41s wall | 1867.3M insts (0.84M insts/s) | 966 us sim per wall s | work 6% | swap file 54 MiB written
+[7.13s sim] ROI +1.38 s | 34m57s wall | 1880.6M insts (0.87M insts/s) | 940 us sim per wall s | work 6% | swap file 54 MiB written
+[7.14s sim] ROI +1.39 s | 35m14s wall | 1894.9M insts (0.82M insts/s) | 816 us sim per wall s | work 6% | swap file 55 MiB written
+[7.16s sim] ROI +1.41 s | 35m31s wall | 1908.9M insts (0.82M insts/s) | 717 us sim per wall s | work 6% | swap file 56 MiB written
+[7.17s sim] ROI +1.42 s | 35m47s wall | 1921.9M insts (0.84M insts/s) | 699 us sim per wall s | work 6% | swap file 57 MiB written
+[7.18s sim] ROI +1.43 s | 36m00s wall | 1932.9M insts (0.83M insts/s) | 794 us sim per wall s | work 6% | swap file 58 MiB written
+[7.19s sim] ROI +1.44 s | 36m10s wall | 1942.4M insts (0.92M insts/s) | 1.15 ms sim per wall s | work 6% | swap file 58 MiB written
+[7.21s sim] ROI +1.46 s | 36m26s wall | 1955.6M insts (0.86M insts/s) | 1.12 ms sim per wall s | work 7% | swap file 58 MiB written
+[7.22s sim] ROI +1.47 s | 36m42s wall | 1969.6M insts (0.87M insts/s) | 1.05 ms sim per wall s | work 7% | swap file 58 MiB written
+[7.24s sim] ROI +1.49 s | 36m57s wall | 1983.8M insts (0.92M insts/s) | 1.02 ms sim per wall s | work 7% | swap file 58 MiB written
+[7.25s sim] ROI +1.50 s | 37m14s wall | 1998.8M insts (0.88M insts/s) | 902 us sim per wall s | work 7% | swap file 58 MiB written
+[7.27s sim] ROI +1.52 s | 37m30s wall | 2015.1M insts (1.01M insts/s) | 843 us sim per wall s | work 7% | swap file 58 MiB written
+[7.28s sim] ROI +1.53 s | 37m46s wall | 2029.8M insts (0.95M insts/s) | 809 us sim per wall s | work 7% | swap file 58 MiB written
+[7.29s sim] ROI +1.54 s | 37m58s wall | 2040.4M insts (0.85M insts/s) | 984 us sim per wall s | work 8% | swap file 58 MiB written
+[7.31s sim] ROI +1.56 s | 38m21s wall | 2059.5M insts (0.84M insts/s) | 648 us sim per wall s | work 8% | swap file 60 MiB written
+[7.32s sim] ROI +1.57 s | 38m34s wall | 2070.7M insts (0.85M insts/s) | 733 us sim per wall s | work 8% | swap file 61 MiB written
+[7.33s sim] ROI +1.58 s | 38m48s wall | 2082.8M insts (0.86M insts/s) | 784 us sim per wall s | work 8% | swap file 62 MiB written
+[7.34s sim] ROI +1.59 s | 38m55s wall | 2089.2M insts (0.86M insts/s) | 1.61 ms sim per wall s | work 8% | swap file 62 MiB written
+[7.36s sim] ROI +1.61 s | 39m16s wall | 2107.1M insts (0.86M insts/s) | 1.16 ms sim per wall s | work 8% | swap file 62 MiB written
+[7.38s sim] ROI +1.63 s | 39m33s wall | 2122.2M insts (0.89M insts/s) | 1.02 ms sim per wall s | work 8% | swap file 62 MiB written
+[7.40s sim] ROI +1.65 s | 39m48s wall | 2135.5M insts (0.91M insts/s) | 1.05 ms sim per wall s | work 9% | swap file 62 MiB written
+[7.41s sim] ROI +1.66 s | 40m11s wall | 2160.8M insts (1.10M insts/s) | 683 us sim per wall s | work 9% | swap file 62 MiB written
+[7.42s sim] ROI +1.67 s | 40m22s wall | 2170.8M insts (0.91M insts/s) | 936 us sim per wall s | work 9% | swap file 62 MiB written
+[7.44s sim] ROI +1.69 s | 40m38s wall | 2186.4M insts (0.94M insts/s) | 845 us sim per wall s | work 9% | swap file 62 MiB written
+[7.45s sim] ROI +1.70 s | 40m54s wall | 2201.8M insts (1.01M insts/s) | 833 us sim per wall s | work 9% | swap file 62 MiB written
+[7.46s sim] ROI +1.71 s | 41m15s wall | 2225.1M insts (1.07M insts/s) | 573 us sim per wall s | work 9% | swap file 63 MiB written
+[7.47s sim] ROI +1.72 s | 41m31s wall | 2241.9M insts (1.11M insts/s) | 565 us sim per wall s | work 9% | swap file 63 MiB written
+[7.48s sim] ROI +1.73 s | 41m46s wall | 2258.7M insts (1.09M insts/s) | 549 us sim per wall s | work 9% | swap file 63 MiB written
+[7.49s sim] ROI +1.74 s | 42m01s wall | 2275.1M insts (1.13M insts/s) | 566 us sim per wall s | work 9% | swap file 64 MiB written
+[7.50s sim] ROI +1.75 s | 42m14s wall | 2287.9M insts (0.97M insts/s) | 644 us sim per wall s | work 9% | swap file 64 MiB written
+[7.51s sim] ROI +1.75 s | 42m32s wall | 2304.0M insts (0.91M insts/s) | 543 us sim per wall s | work 9% | swap file 66 MiB written
+[7.51s sim] ROI +1.76 s | 42m44s wall | 2315.8M insts (0.97M insts/s) | 672 us sim per wall s | work 9% | swap file 66 MiB written
+[7.52s sim] ROI +1.77 s | 42m49s wall | 2320.7M insts (0.90M insts/s) | 1.84 ms sim per wall s | work 9% | swap file 66 MiB written
+[7.55s sim] ROI +1.80 s | 43m15s wall | 2344.6M insts (0.91M insts/s) | 1.05 ms sim per wall s | work 10% | swap file 66 MiB written
+[7.57s sim] ROI +1.82 s | 43m31s wall | 2359.1M insts (0.91M insts/s) | 992 us sim per wall s | work 10% | swap file 66 MiB written
+[7.58s sim] ROI +1.83 s | 43m47s wall | 2372.8M insts (0.91M insts/s) | 985 us sim per wall s | work 10% | swap file 66 MiB written
+[7.60s sim] ROI +1.85 s | 44m10s wall | 2398.5M insts (1.08M insts/s) | 622 us sim per wall s | work 10% | swap file 67 MiB written
+[7.61s sim] ROI +1.86 s | 44m27s wall | 2416.9M insts (1.10M insts/s) | 559 us sim per wall s | work 10% | swap file 67 MiB written
+[7.61s sim] ROI +1.86 s | 44m42s wall | 2431.9M insts (0.98M insts/s) | 544 us sim per wall s | work 10% | swap file 68 MiB written
+[7.62s sim] ROI +1.87 s | 44m57s wall | 2446.2M insts (1.00M insts/s) | 573 us sim per wall s | work 10% | swap file 69 MiB written
+[7.63s sim] ROI +1.88 s | 45m12s wall | 2462.7M insts (1.09M insts/s) | 567 us sim per wall s | work 10% | swap file 69 MiB written
+[7.64s sim] ROI +1.89 s | 45m27s wall | 2479.1M insts (1.08M insts/s) | 559 us sim per wall s | work 10% | swap file 70 MiB written
+[7.65s sim] ROI +1.90 s | 45m42s wall | 2495.7M insts (1.11M insts/s) | 557 us sim per wall s | work 10% | swap file 70 MiB written
+[7.66s sim] ROI +1.91 s | 45m57s wall | 2512.4M insts (1.08M insts/s) | 545 us sim per wall s | work 10% | swap file 70 MiB written
+[7.66s sim] ROI +1.91 s | 46m13s wall | 2525.4M insts (0.86M insts/s) | 536 us sim per wall s | work 10% | swap file 72 MiB written
+[7.67s sim] ROI +1.92 s | 46m24s wall | 2538.0M insts (1.10M insts/s) | 705 us sim per wall s | work 10% | swap file 72 MiB written
+[7.68s sim] ROI +1.93 s | 46m37s wall | 2551.9M insts (1.08M insts/s) | 827 us sim per wall s | work 10% | swap file 72 MiB written
+[7.70s sim] ROI +1.95 s | 46m45s wall | 2559.1M insts (0.91M insts/s) | 1.56 ms sim per wall s | work 10% | swap file 72 MiB written
+[7.72s sim] ROI +1.97 s | 47m15s wall | 2591.7M insts (1.07M insts/s) | 763 us sim per wall s | work 10% | swap file 72 MiB written
+[7.73s sim] ROI +1.98 s | 47m26s wall | 2601.6M insts (0.91M insts/s) | 1.05 ms sim per wall s | work 10% | swap file 72 MiB written
+[7.75s sim] ROI +2.00 s | 47m41s wall | 2615.0M insts (0.90M insts/s) | 1.07 ms sim per wall s | work 11% | swap file 72 MiB written
+[7.76s sim] ROI +2.01 s | 47m56s wall | 2628.8M insts (0.91M insts/s) | 1.05 ms sim per wall s | work 11% | swap file 72 MiB written
+[7.78s sim] ROI +2.03 s | 48m11s wall | 2642.7M insts (0.91M insts/s) | 1.04 ms sim per wall s | work 11% | swap file 72 MiB written
+[7.79s sim] ROI +2.04 s | 48m26s wall | 2655.9M insts (0.90M insts/s) | 1.06 ms sim per wall s | work 11% | swap file 72 MiB written
+[7.81s sim] ROI +2.06 s | 48m49s wall | 2675.4M insts (0.86M insts/s) | 708 us sim per wall s | work 11% | swap file 74 MiB written
+[7.82s sim] ROI +2.07 s | 49m03s wall | 2688.2M insts (0.90M insts/s) | 746 us sim per wall s | work 11% | swap file 75 MiB written
+[7.83s sim] ROI +2.08 s | 49m22s wall | 2706.6M insts (0.98M insts/s) | 599 us sim per wall s | work 11% | swap file 76 MiB written
+[7.84s sim] ROI +2.09 s | 49m35s wall | 2720.9M insts (1.08M insts/s) | 676 us sim per wall s | work 11% | swap file 76 MiB written
+[7.85s sim] ROI +2.10 s | 49m43s wall | 2729.2M insts (0.99M insts/s) | 1.20 ms sim per wall s | work 11% | swap file 76 MiB written
+[7.87s sim] ROI +2.12 s | 50m00s wall | 2746.1M insts (0.99M insts/s) | 1.06 ms sim per wall s | work 12% | swap file 76 MiB written
+[7.88s sim] ROI +2.13 s | 50m21s wall | 2767.8M insts (1.05M insts/s) | 768 us sim per wall s | work 12% | swap file 76 MiB written
+[7.90s sim] ROI +2.15 s | 50m34s wall | 2780.3M insts (0.99M insts/s) | 907 us sim per wall s | work 12% | swap file 76 MiB written
+[7.91s sim] ROI +2.16 s | 50m46s wall | 2791.7M insts (0.90M insts/s) | 1.07 ms sim per wall s | work 12% | swap file 76 MiB written
+[7.93s sim] ROI +2.18 s | 51m02s wall | 2805.6M insts (0.91M insts/s) | 1.05 ms sim per wall s | work 12% | swap file 76 MiB written
+[7.94s sim] ROI +2.19 s | 51m17s wall | 2819.2M insts (0.91M insts/s) | 1.06 ms sim per wall s | work 12% | swap file 76 MiB written
+[7.96s sim] ROI +2.21 s | 51m32s wall | 2832.8M insts (0.91M insts/s) | 1.05 ms sim per wall s | work 13% | swap file 76 MiB written
+[7.97s sim] ROI +2.22 s | 51m57s wall | 2856.4M insts (0.92M insts/s) | 612 us sim per wall s | work 13% | swap file 78 MiB written
+[7.98s sim] ROI +2.23 s | 52m13s wall | 2871.4M insts (0.99M insts/s) | 604 us sim per wall s | work 13% | swap file 79 MiB written
+[7.99s sim] ROI +2.24 s | 52m29s wall | 2886.6M insts (0.95M insts/s) | 564 us sim per wall s | work 13% | swap file 80 MiB written
+[8.00s sim] ROI +2.25 s | 52m38s wall | 2895.9M insts (0.98M insts/s) | 898 us sim per wall s | work 13% | swap file 81 MiB written
+[8.01s sim] ROI +2.26 s | 52m49s wall | 2906.6M insts (0.94M insts/s) | 1.18 ms sim per wall s | work 13% | swap file 81 MiB written
+[8.03s sim] ROI +2.28 s | 53m12s wall | 2930.9M insts (1.06M insts/s) | 777 us sim per wall s | work 13% | swap file 81 MiB written
+[8.04s sim] ROI +2.29 s | 53m23s wall | 2940.4M insts (0.91M insts/s) | 1.10 ms sim per wall s | work 13% | swap file 81 MiB written
+[8.06s sim] ROI +2.31 s | 53m38s wall | 2954.5M insts (0.91M insts/s) | 1.07 ms sim per wall s | work 13% | swap file 81 MiB written
+[8.08s sim] ROI +2.32 s | 53m53s wall | 2968.2M insts (0.91M insts/s) | 1.07 ms sim per wall s | work 14% | swap file 81 MiB written
+[8.09s sim] ROI +2.34 s | 54m08s wall | 2982.0M insts (0.91M insts/s) | 1.06 ms sim per wall s | work 14% | swap file 81 MiB written
+[8.11s sim] ROI +2.36 s | 54m24s wall | 2996.1M insts (0.90M insts/s) | 1.01 ms sim per wall s | work 14% | swap file 81 MiB written
+[8.12s sim] ROI +2.37 s | 54m45s wall | 3014.5M insts (0.87M insts/s) | 714 us sim per wall s | work 14% | swap file 82 MiB written
+[8.13s sim] ROI +2.38 s | 55m00s wall | 3027.3M insts (0.87M insts/s) | 729 us sim per wall s | work 14% | swap file 84 MiB written
+[8.14s sim] ROI +2.39 s | 55m14s wall | 3039.4M insts (0.89M insts/s) | 808 us sim per wall s | work 14% | swap file 85 MiB written
+[8.16s sim] ROI +2.41 s | 55m21s wall | 3046.2M insts (0.91M insts/s) | 1.63 ms sim per wall s | work 14% | swap file 85 MiB written
+[8.18s sim] ROI +2.43 s | 55m42s wall | 3065.5M insts (0.90M insts/s) | 1.15 ms sim per wall s | work 15% | swap file 85 MiB written
+[8.20s sim] ROI +2.45 s | 55m58s wall | 3080.1M insts (0.91M insts/s) | 1.07 ms sim per wall s | work 15% | swap file 85 MiB written
+[8.21s sim] ROI +2.46 s | 56m13s wall | 3093.6M insts (0.90M insts/s) | 1.07 ms sim per wall s | work 15% | swap file 85 MiB written
+[8.23s sim] ROI +2.48 s | 56m29s wall | 3107.6M insts (0.91M insts/s) | 1.05 ms sim per wall s | work 15% | swap file 85 MiB written
+[8.25s sim] ROI +2.49 s | 56m43s wall | 3120.9M insts (0.91M insts/s) | 1.07 ms sim per wall s | work 15% | swap file 85 MiB written
+[8.26s sim] ROI +2.51 s | 57m04s wall | 3139.1M insts (0.87M insts/s) | 767 us sim per wall s | work 16% | swap file 86 MiB written
+[8.27s sim] ROI +2.52 s | 57m21s wall | 3153.8M insts (0.87M insts/s) | 682 us sim per wall s | work 16% | swap file 88 MiB written
+[8.28s sim] ROI +2.53 s | 57m33s wall | 3163.8M insts (0.88M insts/s) | 896 us sim per wall s | work 16% | swap file 88 MiB written
+[8.30s sim] ROI +2.55 s | 57m46s wall | 3175.9M insts (0.90M insts/s) | 992 us sim per wall s | work 16% | swap file 89 MiB written
+[8.31s sim] ROI +2.56 s | 57m58s wall | 3186.9M insts (0.89M insts/s) | 1.21 ms sim per wall s | work 16% | swap file 89 MiB written
+[8.33s sim] ROI +2.58 s | 58m15s wall | 3202.1M insts (0.91M insts/s) | 1.08 ms sim per wall s | work 16% | swap file 89 MiB written
+[8.35s sim] ROI +2.60 s | 58m31s wall | 3216.1M insts (0.91M insts/s) | 1.05 ms sim per wall s | work 16% | swap file 89 MiB written
+[8.36s sim] ROI +2.61 s | 58m46s wall | 3229.9M insts (0.91M insts/s) | 1.04 ms sim per wall s | work 17% | swap file 89 MiB written
+[8.38s sim] ROI +2.63 s | 59m06s wall | 3250.9M insts (1.06M insts/s) | 783 us sim per wall s | work 17% | swap file 89 MiB written
+[8.39s sim] ROI +2.64 s | 59m17s wall | 3260.5M insts (0.89M insts/s) | 1.08 ms sim per wall s | work 17% | swap file 89 MiB written
+[8.41s sim] ROI +2.65 s | 59m37s wall | 3280.4M insts (0.98M insts/s) | 804 us sim per wall s | work 17% | swap file 89 MiB written
+[8.42s sim] ROI +2.67 s | 59m58s wall | 3304.0M insts (1.11M insts/s) | 564 us sim per wall s | work 17% | swap file 90 MiB written
+[8.43s sim] ROI +2.68 s | 1h00m wall | 3319.1M insts (1.02M insts/s) | 577 us sim per wall s | work 17% | swap file 90 MiB written
+[8.43s sim] ROI +2.68 s | 1h00m wall | 3333.1M insts (0.94M insts/s) | 579 us sim per wall s | work 17% | swap file 91 MiB written
+[8.44s sim] ROI +2.69 s | 1h00m wall | 3347.1M insts (0.93M insts/s) | 581 us sim per wall s | work 17% | swap file 92 MiB written
+[8.45s sim] ROI +2.70 s | 1h00m wall | 3356.3M insts (0.90M insts/s) | 855 us sim per wall s | work 17% | swap file 93 MiB written
+[8.46s sim] ROI +2.71 s | 1h01m wall | 3365.0M insts (0.90M insts/s) | 1.32 ms sim per wall s | work 17% | swap file 93 MiB written
+[8.48s sim] ROI +2.73 s | 1h01m wall | 3381.3M insts (0.90M insts/s) | 1.09 ms sim per wall s | work 17% | swap file 93 MiB written
+[8.50s sim] ROI +2.75 s | 1h01m wall | 3395.0M insts (0.89M insts/s) | 1.07 ms sim per wall s | work 18% | swap file 93 MiB written
+[8.52s sim] ROI +2.77 s | 1h01m wall | 3408.9M insts (0.91M insts/s) | 1.05 ms sim per wall s | work 18% | swap file 93 MiB written
+[8.53s sim] ROI +2.78 s | 1h02m wall | 3423.2M insts (0.92M insts/s) | 1.01 ms sim per wall s | work 18% | swap file 93 MiB written
+[8.55s sim] ROI +2.80 s | 1h02m wall | 3436.5M insts (0.91M insts/s) | 1.04 ms sim per wall s | work 18% | swap file 93 MiB written
+[8.56s sim] ROI +2.81 s | 1h02m wall | 3452.2M insts (0.87M insts/s) | 874 us sim per wall s | work 18% | swap file 94 MiB written
+[8.58s sim] ROI +2.83 s | 1h02m wall | 3468.9M insts (0.87M insts/s) | 679 us sim per wall s | work 18% | swap file 95 MiB written
+[8.59s sim] ROI +2.84 s | 1h03m wall | 3482.5M insts (0.87M insts/s) | 651 us sim per wall s | work 18% | swap file 97 MiB written
+[8.60s sim] ROI +2.85 s | 1h03m wall | 3491.0M insts (0.96M insts/s) | 1.10 ms sim per wall s | work 18% | swap file 97 MiB written
+[8.61s sim] ROI +2.86 s | 1h03m wall | 3503.6M insts (0.91M insts/s) | 1.19 ms sim per wall s | work 19% | swap file 97 MiB written
+[8.63s sim] ROI +2.88 s | 1h03m wall | 3527.0M insts (1.05M insts/s) | 806 us sim per wall s | work 19% | swap file 97 MiB written
+[8.64s sim] ROI +2.89 s | 1h04m wall | 3536.7M insts (0.88M insts/s) | 1.10 ms sim per wall s | work 19% | swap file 97 MiB written
+[8.66s sim] ROI +2.91 s | 1h04m wall | 3558.1M insts (1.03M insts/s) | 798 us sim per wall s | work 19% | swap file 97 MiB written
+[8.67s sim] ROI +2.92 s | 1h04m wall | 3568.8M insts (0.90M insts/s) | 1.01 ms sim per wall s | work 19% | swap file 97 MiB written
+[8.69s sim] ROI +2.94 s | 1h04m wall | 3582.2M insts (0.87M insts/s) | 984 us sim per wall s | work 19% | swap file 97 MiB written
+[8.70s sim] ROI +2.95 s | 1h05m wall | 3596.0M insts (0.86M insts/s) | 925 us sim per wall s | work 20% | swap file 97 MiB written
+[8.72s sim] ROI +2.96 s | 1h05m wall | 3617.8M insts (1.01M insts/s) | 638 us sim per wall s | work 20% | swap file 98 MiB written
+[8.72s sim] ROI +2.97 s | 1h05m wall | 3637.2M insts (1.11M insts/s) | 547 us sim per wall s | work 20% | swap file 98 MiB written
+[8.73s sim] ROI +2.98 s | 1h06m wall | 3648.0M insts (0.95M insts/s) | 722 us sim per wall s | work 20% | swap file 98 MiB written
+[8.74s sim] ROI +2.99 s | 1h06m wall | 3658.9M insts (0.85M insts/s) | 846 us sim per wall s | work 20% | swap file 99 MiB written
+[8.76s sim] ROI +3.01 s | 1h06m wall | 3674.3M insts (0.85M insts/s) | 704 us sim per wall s | work 20% | swap file 101 MiB written
+[8.77s sim] ROI +3.02 s | 1h06m wall | 3684.9M insts (0.87M insts/s) | 869 us sim per wall s | work 20% | swap file 101 MiB written
+[8.78s sim] ROI +3.03 s | 1h06m wall | 3691.9M insts (0.90M insts/s) | 1.66 ms sim per wall s | work 20% | swap file 101 MiB written
+[8.81s sim] ROI +3.05 s | 1h07m wall | 3711.5M insts (0.78M insts/s) | 993 us sim per wall s | work 20% | swap file 101 MiB written
+[8.82s sim] ROI +3.07 s | 1h07m wall | 3721.3M insts (0.65M insts/s) | 985 us sim per wall s | work 20% | swap file 101 MiB written
+[8.83s sim] ROI +3.08 s | 1h07m wall | 3734.2M insts (0.90M insts/s) | 1.03 ms sim per wall s | work 20% | swap file 101 MiB written
+[8.85s sim] ROI +3.10 s | 1h08m wall | 3748.1M insts (0.88M insts/s) | 977 us sim per wall s | work 21% | swap file 101 MiB written
+[8.86s sim] ROI +3.11 s | 1h08m wall | 3761.1M insts (0.93M insts/s) | 1.05 ms sim per wall s | work 21% | swap file 101 MiB written
+[8.88s sim] ROI +3.13 s | 1h08m wall | 3774.7M insts (0.94M insts/s) | 1.09 ms sim per wall s | work 21% | swap file 101 MiB written
+[8.90s sim] ROI +3.15 s | 1h08m wall | 3789.4M insts (0.95M insts/s) | 1.06 ms sim per wall s | work 21% | swap file 101 MiB written
+[8.91s sim] ROI +3.16 s | 1h09m wall | 3803.0M insts (0.94M insts/s) | 1.09 ms sim per wall s | work 21% | swap file 101 MiB written
+[8.93s sim] ROI +3.18 s | 1h09m wall | 3824.0M insts (0.84M insts/s) | 651 us sim per wall s | work 22% | swap file 104 MiB written
+[8.94s sim] ROI +3.19 s | 1h09m wall | 3835.1M insts (0.83M insts/s) | 737 us sim per wall s | work 22% | swap file 105 MiB written
+[8.95s sim] ROI +3.20 s | 1h09m wall | 3847.3M insts (0.88M insts/s) | 796 us sim per wall s | work 22% | swap file 105 MiB written
+[8.96s sim] ROI +3.21 s | 1h10m wall | 3855.3M insts (0.92M insts/s) | 1.35 ms sim per wall s | work 22% | swap file 105 MiB written
+[8.98s sim] ROI +3.23 s | 1h10m wall | 3873.7M insts (0.92M insts/s) | 1.02 ms sim per wall s | work 22% | swap file 105 MiB written
+[9.00s sim] ROI +3.25 s | 1h10m wall | 3887.9M insts (0.91M insts/s) | 972 us sim per wall s | work 22% | swap file 105 MiB written
+[9.01s sim] ROI +3.26 s | 1h10m wall | 3901.5M insts (0.89M insts/s) | 958 us sim per wall s | work 22% | swap file 105 MiB written
+[9.03s sim] ROI +3.28 s | 1h11m wall | 3915.0M insts (0.91M insts/s) | 965 us sim per wall s | work 23% | swap file 105 MiB written
+[9.04s sim] ROI +3.29 s | 1h11m wall | 3928.5M insts (0.90M insts/s) | 966 us sim per wall s | work 23% | swap file 105 MiB written
+[9.06s sim] ROI +3.30 s | 1h11m wall | 3952.3M insts (1.02M insts/s) | 622 us sim per wall s | work 23% | swap file 106 MiB written
+[9.06s sim] ROI +3.31 s | 1h12m wall | 3970.1M insts (1.06M insts/s) | 552 us sim per wall s | work 23% | swap file 107 MiB written
+[9.07s sim] ROI +3.32 s | 1h12m wall | 3986.6M insts (1.08M insts/s) | 544 us sim per wall s | work 23% | swap file 107 MiB written
+[9.08s sim] ROI +3.33 s | 1h12m wall | 4003.2M insts (1.14M insts/s) | 559 us sim per wall s | work 23% | swap file 107 MiB written
+[9.09s sim] ROI +3.34 s | 1h12m wall | 4018.8M insts (1.04M insts/s) | 553 us sim per wall s | work 23% | swap file 108 MiB written
+[9.10s sim] ROI +3.35 s | 1h13m wall | 4035.2M insts (1.07M insts/s) | 541 us sim per wall s | work 23% | swap file 108 MiB written
+[9.11s sim] ROI +3.36 s | 1h13m wall | 4051.6M insts (1.10M insts/s) | 547 us sim per wall s | work 23% | swap file 108 MiB written
+[9.11s sim] ROI +3.36 s | 1h13m wall | 4066.7M insts (1.03M insts/s) | 558 us sim per wall s | work 23% | swap file 109 MiB written
+[9.12s sim] ROI +3.37 s | 1h13m wall | 4082.1M insts (1.01M insts/s) | 549 us sim per wall s | work 23% | swap file 109 MiB written
+[9.13s sim] ROI +3.38 s | 1h14m wall | 4098.4M insts (1.12M insts/s) | 567 us sim per wall s | work 23% | swap file 110 MiB written
+[9.14s sim] ROI +3.39 s | 1h14m wall | 4114.1M insts (1.02M insts/s) | 554 us sim per wall s | work 23% | swap file 110 MiB written
+[9.15s sim] ROI +3.40 s | 1h14m wall | 4130.3M insts (1.08M insts/s) | 552 us sim per wall s | work 23% | swap file 111 MiB written
+[9.16s sim] ROI +3.41 s | 1h14m wall | 4142.7M insts (0.98M insts/s) | 654 us sim per wall s | work 23% | swap file 111 MiB written
+[9.17s sim] ROI +3.41 s | 1h15m wall | 4160.8M insts (0.99M insts/s) | 536 us sim per wall s | work 23% | swap file 112 MiB written
+[9.17s sim] ROI +3.42 s | 1h15m wall | 4176.3M insts (1.07M insts/s) | 556 us sim per wall s | work 23% | swap file 113 MiB written
+[9.18s sim] ROI +3.43 s | 1h15m wall | 4187.5M insts (0.93M insts/s) | 693 us sim per wall s | work 23% | swap file 113 MiB written
+[9.19s sim] ROI +3.44 s | 1h15m wall | 4200.8M insts (0.84M insts/s) | 657 us sim per wall s | work 23% | swap file 114 MiB written
+[9.20s sim] ROI +3.45 s | 1h16m wall | 4212.8M insts (0.82M insts/s) | 673 us sim per wall s | work 23% | swap file 116 MiB written
+[9.21s sim] ROI +3.46 s | 1h16m wall | 4224.3M insts (0.85M insts/s) | 748 us sim per wall s | work 23% | swap file 116 MiB written
+[9.22s sim] ROI +3.47 s | 1h16m wall | 4236.8M insts (0.85M insts/s) | 757 us sim per wall s | work 23% | swap file 118 MiB written
+[9.23s sim] ROI +3.48 s | 1h16m wall | 4250.4M insts (0.85M insts/s) | 706 us sim per wall s | work 23% | swap file 119 MiB written
+[9.25s sim] ROI +3.49 s | 1h17m wall | 4263.5M insts (0.85M insts/s) | 685 us sim per wall s | work 23% | swap file 120 MiB written
+[9.26s sim] ROI +3.51 s | 1h17m wall | 4271.0M insts (0.89M insts/s) | 1.23 ms sim per wall s | work 23% | swap file 120 MiB written
+[9.27s sim] ROI +3.52 s | 1h17m wall | 4283.3M insts (0.89M insts/s) | 1.33 ms sim per wall s | work 24% | swap file 120 MiB written
+[9.29s sim] ROI +3.54 s | 1h17m wall | 4300.8M insts (0.91M insts/s) | 1.03 ms sim per wall s | work 24% | swap file 120 MiB written
+[9.31s sim] ROI +3.56 s | 1h18m wall | 4315.1M insts (0.91M insts/s) | 979 us sim per wall s | work 24% | swap file 120 MiB written
+[9.32s sim] ROI +3.57 s | 1h18m wall | 4328.7M insts (0.92M insts/s) | 993 us sim per wall s | work 24% | swap file 120 MiB written
+[9.34s sim] ROI +3.59 s | 1h18m wall | 4342.9M insts (0.94M insts/s) | 991 us sim per wall s | work 24% | swap file 120 MiB written
+[9.35s sim] ROI +3.60 s | 1h18m wall | 4356.6M insts (0.92M insts/s) | 991 us sim per wall s | work 25% | swap file 120 MiB written
+[9.37s sim] ROI +3.62 s | 1h19m wall | 4371.6M insts (0.91M insts/s) | 900 us sim per wall s | work 25% | swap file 120 MiB written
+[9.38s sim] ROI +3.63 s | 1h19m wall | 4385.5M insts (0.96M insts/s) | 931 us sim per wall s | work 25% | swap file 120 MiB written
+[9.40s sim] ROI +3.65 s | 1h19m wall | 4400.0M insts (0.95M insts/s) | 912 us sim per wall s | work 25% | swap file 120 MiB written
+[9.41s sim] ROI +3.66 s | 1h19m wall | 4412.8M insts (0.90M insts/s) | 958 us sim per wall s | work 25% | swap file 120 MiB written
+[9.42s sim] ROI +3.67 s | 1h20m wall | 4426.3M insts (0.92M insts/s) | 977 us sim per wall s | work 26% | swap file 120 MiB written
+[9.44s sim] ROI +3.69 s | 1h20m wall | 4439.9M insts (0.92M insts/s) | 993 us sim per wall s | work 26% | swap file 120 MiB written
+[9.45s sim] ROI +3.70 s | 1h20m wall | 4453.8M insts (0.93M insts/s) | 996 us sim per wall s | work 26% | swap file 120 MiB written
+[9.47s sim] ROI +3.72 s | 1h20m wall | 4467.8M insts (0.93M insts/s) | 996 us sim per wall s | work 26% | swap file 120 MiB written
+[9.48s sim] ROI +3.73 s | 1h21m wall | 4481.9M insts (0.92M insts/s) | 971 us sim per wall s | work 26% | swap file 120 MiB written
+[9.50s sim] ROI +3.75 s | 1h21m wall | 4495.5M insts (0.91M insts/s) | 980 us sim per wall s | work 27% | swap file 120 MiB written
+[9.51s sim] ROI +3.76 s | 1h21m wall | 4509.1M insts (0.93M insts/s) | 1.01 ms sim per wall s | work 27% | swap file 120 MiB written
+[9.53s sim] ROI +3.78 s | 1h21m wall | 4523.3M insts (0.92M insts/s) | 978 us sim per wall s | work 27% | swap file 120 MiB written
+[9.54s sim] ROI +3.79 s | 1h22m wall | 4541.6M insts (0.91M insts/s) | 734 us sim per wall s | work 27% | swap file 121 MiB written
+[9.55s sim] ROI +3.80 s | 1h22m wall | 4554.8M insts (0.86M insts/s) | 714 us sim per wall s | work 27% | swap file 122 MiB written
+[9.56s sim] ROI +3.81 s | 1h22m wall | 4567.2M insts (0.87M insts/s) | 758 us sim per wall s | work 27% | swap file 123 MiB written
+[9.58s sim] ROI +3.83 s | 1h22m wall | 4577.7M insts (0.88M insts/s) | 951 us sim per wall s | work 27% | swap file 124 MiB written
+[9.59s sim] ROI +3.84 s | 1h23m wall | 4588.4M insts (0.92M insts/s) | 1.23 ms sim per wall s | work 27% | swap file 124 MiB written
+[9.61s sim] ROI +3.86 s | 1h23m wall | 4608.5M insts (0.95M insts/s) | 867 us sim per wall s | work 28% | swap file 124 MiB written
+[9.62s sim] ROI +3.87 s | 1h23m wall | 4619.8M insts (0.89M insts/s) | 1.02 ms sim per wall s | work 28% | swap file 124 MiB written
+[9.64s sim] ROI +3.89 s | 1h23m wall | 4634.3M insts (0.89M insts/s) | 947 us sim per wall s | work 28% | swap file 124 MiB written
+[9.65s sim] ROI +3.90 s | 1h24m wall | 4647.5M insts (0.89M insts/s) | 958 us sim per wall s | work 28% | swap file 124 MiB written
+[9.67s sim] ROI +3.91 s | 1h24m wall | 4661.0M insts (0.90M insts/s) | 957 us sim per wall s | work 28% | swap file 124 MiB written
+[9.68s sim] ROI +3.93 s | 1h24m wall | 4686.3M insts (1.04M insts/s) | 590 us sim per wall s | work 28% | swap file 125 MiB written
+[9.69s sim] ROI +3.94 s | 1h25m wall | 4703.0M insts (0.96M insts/s) | 510 us sim per wall s | work 28% | swap file 126 MiB written
+[9.70s sim] ROI +3.95 s | 1h25m wall | 4718.6M insts (1.10M insts/s) | 539 us sim per wall s | work 28% | swap file 126 MiB written
+[9.70s sim] ROI +3.95 s | 1h25m wall | 4734.9M insts (1.15M insts/s) | 567 us sim per wall s | work 28% | swap file 126 MiB written
+[9.71s sim] ROI +3.96 s | 1h25m wall | 4748.0M insts (0.88M insts/s) | 569 us sim per wall s | work 28% | swap file 127 MiB written
+[9.72s sim] ROI +3.97 s | 1h25m wall | 4757.9M insts (0.85M insts/s) | 732 us sim per wall s | work 28% | swap file 128 MiB written
+[9.73s sim] ROI +3.98 s | 1h26m wall | 4770.0M insts (0.85M insts/s) | 767 us sim per wall s | work 29% | swap file 129 MiB written
+[9.74s sim] ROI +3.99 s | 1h26m wall | 4776.2M insts (0.87M insts/s) | 1.62 ms sim per wall s | work 29% | swap file 129 MiB written
+[9.77s sim] ROI +4.02 s | 1h26m wall | 4798.0M insts (0.91M insts/s) | 1.02 ms sim per wall s | work 29% | swap file 129 MiB written
+[9.78s sim] ROI +4.03 s | 1h26m wall | 4812.2M insts (0.91M insts/s) | 971 us sim per wall s | work 29% | swap file 129 MiB written
+[9.80s sim] ROI +4.05 s | 1h27m wall | 4825.8M insts (0.90M insts/s) | 961 us sim per wall s | work 29% | swap file 129 MiB written
+[9.81s sim] ROI +4.06 s | 1h27m wall | 4839.3M insts (0.90M insts/s) | 961 us sim per wall s | work 30% | swap file 129 MiB written
+[9.83s sim] ROI +4.08 s | 1h27m wall | 4852.8M insts (0.90M insts/s) | 964 us sim per wall s | work 30% | swap file 129 MiB written
+[9.84s sim] ROI +4.09 s | 1h28m wall | 4871.7M insts (0.93M insts/s) | 712 us sim per wall s | work 30% | swap file 130 MiB written
+[9.85s sim] ROI +4.10 s | 1h28m wall | 4885.5M insts (0.86M insts/s) | 671 us sim per wall s | work 30% | swap file 131 MiB written
+[9.86s sim] ROI +4.11 s | 1h28m wall | 4897.1M insts (0.85M insts/s) | 742 us sim per wall s | work 30% | swap file 132 MiB written
+[9.87s sim] ROI +4.12 s | 1h28m wall | 4907.0M insts (0.88M insts/s) | 992 us sim per wall s | work 30% | swap file 133 MiB written
+[9.89s sim] ROI +4.14 s | 1h28m wall | 4916.7M insts (0.96M insts/s) | 1.47 ms sim per wall s | work 30% | swap file 133 MiB written
+[9.91s sim] ROI +4.16 s | 1h29m wall | 4945.1M insts (1.04M insts/s) | 809 us sim per wall s | work 30% | swap file 133 MiB written
+[9.92s sim] ROI +4.17 s | 1h29m wall | 4958.5M insts (1.02M insts/s) | 919 us sim per wall s | work 30% | swap file 133 MiB written
+[9.94s sim] ROI +4.19 s | 1h29m wall | 4976.6M insts (0.98M insts/s) | 751 us sim per wall s | work 31% | swap file 133 MiB written
+[9.95s sim] ROI +4.20 s | 1h30m wall | 4988.0M insts (0.96M insts/s) | 943 us sim per wall s | work 31% | swap file 133 MiB written
+[9.96s sim] ROI +4.21 s | 1h30m wall | 5001.9M insts (0.95M insts/s) | 972 us sim per wall s | work 31% | swap file 133 MiB written
+[9.98s sim] ROI +4.23 s | 1h30m wall | 5020.0M insts (0.94M insts/s) | 759 us sim per wall s | work 31% | swap file 133 MiB written
+[9.99s sim] ROI +4.24 s | 1h30m wall | 5033.9M insts (0.87M insts/s) | 707 us sim per wall s | work 31% | swap file 135 MiB written
+[10.00s sim] ROI +4.25 s | 1h31m wall | 5049.1M insts (0.89M insts/s) | 622 us sim per wall s | work 31% | swap file 136 MiB written
+[10.01s sim] ROI +4.26 s | 1h31m wall | 5061.3M insts (0.89M insts/s) | 681 us sim per wall s | work 31% | swap file 137 MiB written
+[10.02s sim] ROI +4.27 s | 1h31m wall | 5069.9M insts (0.90M insts/s) | 1.07 ms sim per wall s | work 31% | swap file 137 MiB written
+[10.03s sim] ROI +4.28 s | 1h31m wall | 5085.3M insts (0.96M insts/s) | 1000 us sim per wall s | work 31% | swap file 137 MiB written
+[10.05s sim] ROI +4.30 s | 1h32m wall | 5103.7M insts (1.02M insts/s) | 829 us sim per wall s | work 31% | swap file 137 MiB written
+[10.06s sim] ROI +4.31 s | 1h32m wall | 5119.5M insts (1.07M insts/s) | 839 us sim per wall s | work 32% | swap file 137 MiB written
+[10.07s sim] ROI +4.32 s | 1h32m wall | 5132.6M insts (1.00M insts/s) | 957 us sim per wall s | work 32% | swap file 137 MiB written
+[10.09s sim] ROI +4.34 s | 1h32m wall | 5149.8M insts (1.05M insts/s) | 876 us sim per wall s | work 32% | swap file 137 MiB written
+[10.10s sim] ROI +4.35 s | 1h33m wall | 5163.2M insts (0.99M insts/s) | 972 us sim per wall s | work 32% | swap file 137 MiB written
+[10.12s sim] ROI +4.36 s | 1h33m wall | 5180.2M insts (1.01M insts/s) | 867 us sim per wall s | work 32% | swap file 137 MiB written
+[10.13s sim] ROI +4.38 s | 1h33m wall | 5192.9M insts (0.91M insts/s) | 928 us sim per wall s | work 32% | swap file 137 MiB written
+[10.14s sim] ROI +4.39 s | 1h34m wall | 5219.1M insts (1.02M insts/s) | 540 us sim per wall s | work 32% | swap file 138 MiB written
+[10.15s sim] ROI +4.40 s | 1h34m wall | 5233.6M insts (0.96M insts/s) | 535 us sim per wall s | work 32% | swap file 139 MiB written
+[10.16s sim] ROI +4.41 s | 1h34m wall | 5244.8M insts (0.87M insts/s) | 623 us sim per wall s | work 32% | swap file 140 MiB written
+[10.17s sim] ROI +4.42 s | 1h34m wall | 5256.5M insts (0.85M insts/s) | 679 us sim per wall s | work 32% | swap file 141 MiB written
+[10.18s sim] ROI +4.43 s | 1h34m wall | 5263.2M insts (0.89M insts/s) | 1.35 ms sim per wall s | work 32% | swap file 141 MiB written
+[10.20s sim] ROI +4.45 s | 1h35m wall | 5278.2M insts (0.90M insts/s) | 1.23 ms sim per wall s | work 33% | swap file 141 MiB written
+[10.22s sim] ROI +4.47 s | 1h35m wall | 5294.4M insts (0.91M insts/s) | 1.03 ms sim per wall s | work 33% | swap file 141 MiB written
+[10.23s sim] ROI +4.48 s | 1h35m wall | 5308.1M insts (0.90M insts/s) | 1.02 ms sim per wall s | work 33% | swap file 141 MiB written
+[10.25s sim] ROI +4.50 s | 1h35m wall | 5321.6M insts (0.92M insts/s) | 1.03 ms sim per wall s | work 33% | swap file 141 MiB written
+[10.26s sim] ROI +4.51 s | 1h36m wall | 5335.2M insts (0.89M insts/s) | 1.00 ms sim per wall s | work 33% | swap file 141 MiB written
+[10.28s sim] ROI +4.53 s | 1h36m wall | 5348.6M insts (0.90M insts/s) | 1.02 ms sim per wall s | work 34% | swap file 141 MiB written
+[10.29s sim] ROI +4.54 s | 1h36m wall | 5362.1M insts (0.90M insts/s) | 1.02 ms sim per wall s | work 34% | swap file 141 MiB written
+[10.31s sim] ROI +4.56 s | 1h37m wall | 5380.1M insts (0.82M insts/s) | 698 us sim per wall s | work 34% | swap file 143 MiB written
+[10.32s sim] ROI +4.57 s | 1h37m wall | 5392.2M insts (0.83M insts/s) | 721 us sim per wall s | work 34% | swap file 144 MiB written
+[10.33s sim] ROI +4.58 s | 1h37m wall | 5404.8M insts (0.85M insts/s) | 727 us sim per wall s | work 34% | swap file 145 MiB written
+[10.34s sim] ROI +4.59 s | 1h37m wall | 5412.7M insts (0.88M insts/s) | 1.23 ms sim per wall s | work 34% | swap file 145 MiB written
+[10.36s sim] ROI +4.61 s | 1h37m wall | 5427.6M insts (0.91M insts/s) | 1.12 ms sim per wall s | work 34% | swap file 145 MiB written
+[10.38s sim] ROI +4.63 s | 1h38m wall | 5443.3M insts (0.90M insts/s) | 960 us sim per wall s | work 35% | swap file 145 MiB written
+[10.39s sim] ROI +4.64 s | 1h38m wall | 5460.4M insts (0.84M insts/s) | 712 us sim per wall s | work 35% | swap file 146 MiB written
+[10.40s sim] ROI +4.65 s | 1h38m wall | 5472.1M insts (0.84M insts/s) | 764 us sim per wall s | work 35% | swap file 147 MiB written
+[10.41s sim] ROI +4.66 s | 1h39m wall | 5486.0M insts (0.85M insts/s) | 697 us sim per wall s | work 35% | swap file 149 MiB written
+[10.42s sim] ROI +4.67 s | 1h39m wall | 5495.6M insts (0.89M insts/s) | 967 us sim per wall s | work 35% | swap file 149 MiB written
+[10.44s sim] ROI +4.69 s | 1h39m wall | 5505.7M insts (0.91M insts/s) | 1.31 ms sim per wall s | work 35% | swap file 149 MiB written
+[10.46s sim] ROI +4.71 s | 1h39m wall | 5522.1M insts (0.91M insts/s) | 1.09 ms sim per wall s | work 35% | swap file 149 MiB written
+[10.47s sim] ROI +4.72 s | 1h40m wall | 5536.8M insts (0.93M insts/s) | 1.03 ms sim per wall s | work 36% | swap file 149 MiB written
+[10.49s sim] ROI +4.74 s | 1h40m wall | 5550.5M insts (0.91M insts/s) | 1.03 ms sim per wall s | work 36% | swap file 149 MiB written
+[10.50s sim] ROI +4.75 s | 1h40m wall | 5565.5M insts (0.91M insts/s) | 939 us sim per wall s | work 36% | swap file 149 MiB written
+[10.52s sim] ROI +4.77 s | 1h40m wall | 5588.2M insts (1.09M insts/s) | 678 us sim per wall s | work 36% | swap file 149 MiB written
+[10.53s sim] ROI +4.78 s | 1h41m wall | 5599.7M insts (0.97M insts/s) | 856 us sim per wall s | work 36% | swap file 149 MiB written
+[10.54s sim] ROI +4.79 s | 1h41m wall | 5620.3M insts (1.04M insts/s) | 650 us sim per wall s | work 36% | swap file 150 MiB written
+[10.55s sim] ROI +4.80 s | 1h41m wall | 5639.9M insts (1.10M insts/s) | 547 us sim per wall s | work 36% | swap file 150 MiB written
+[10.56s sim] ROI +4.81 s | 1h41m wall | 5650.1M insts (0.83M insts/s) | 671 us sim per wall s | work 36% | swap file 151 MiB written
+[10.57s sim] ROI +4.82 s | 1h42m wall | 5661.6M insts (0.86M insts/s) | 749 us sim per wall s | work 36% | swap file 152 MiB written
+[10.58s sim] ROI +4.83 s | 1h42m wall | 5675.1M insts (0.87M insts/s) | 723 us sim per wall s | work 36% | swap file 153 MiB written
+[10.59s sim] ROI +4.84 s | 1h42m wall | 5684.6M insts (0.94M insts/s) | 1.08 ms sim per wall s | work 36% | swap file 153 MiB written
+[10.61s sim] ROI +4.86 s | 1h42m wall | 5704.5M insts (1.03M insts/s) | 839 us sim per wall s | work 36% | swap file 153 MiB written
+[10.62s sim] ROI +4.87 s | 1h43m wall | 5717.8M insts (0.96M insts/s) | 904 us sim per wall s | work 37% | swap file 153 MiB written
+[10.63s sim] ROI +4.88 s | 1h43m wall | 5730.0M insts (0.90M insts/s) | 1.01 ms sim per wall s | work 37% | swap file 153 MiB written
+[10.65s sim] ROI +4.90 s | 1h43m wall | 5743.5M insts (0.89M insts/s) | 996 us sim per wall s | work 37% | swap file 153 MiB written
+[10.66s sim] ROI +4.91 s | 1h43m wall | 5756.5M insts (0.89M insts/s) | 1.02 ms sim per wall s | work 37% | swap file 153 MiB written
+[10.68s sim] ROI +4.93 s | 1h44m wall | 5770.0M insts (0.89M insts/s) | 1.00 ms sim per wall s | work 37% | swap file 153 MiB written
+[10.69s sim] ROI +4.94 s | 1h44m wall | 5785.9M insts (0.90M insts/s) | 853 us sim per wall s | work 37% | swap file 154 MiB written
+[10.71s sim] ROI +4.96 s | 1h44m wall | 5809.7M insts (1.01M insts/s) | 541 us sim per wall s | work 37% | swap file 155 MiB written
+[10.72s sim] ROI +4.96 s | 1h45m wall | 5820.1M insts (0.86M insts/s) | 672 us sim per wall s | work 38% | swap file 156 MiB written
+[10.73s sim] ROI +4.97 s | 1h45m wall | 5832.3M insts (0.85M insts/s) | 701 us sim per wall s | work 38% | swap file 157 MiB written
+[10.74s sim] ROI +4.99 s | 1h45m wall | 5844.9M insts (0.85M insts/s) | 713 us sim per wall s | work 38% | swap file 158 MiB written
+[10.75s sim] ROI +5.00 s | 1h45m wall | 5854.5M insts (0.84M insts/s) | 932 us sim per wall s | work 38% | swap file 158 MiB written
+[10.76s sim] ROI +5.01 s | 1h45m wall | 5865.9M insts (0.92M insts/s) | 1.13 ms sim per wall s | work 38% | swap file 158 MiB written
+[10.78s sim] ROI +5.03 s | 1h46m wall | 5879.5M insts (0.88M insts/s) | 1.09 ms sim per wall s | work 38% | swap file 158 MiB written
+[10.79s sim] ROI +5.04 s | 1h46m wall | 5894.0M insts (0.88M insts/s) | 994 us sim per wall s | work 38% | swap file 158 MiB written
+[10.81s sim] ROI +5.06 s | 1h46m wall | 5907.3M insts (0.90M insts/s) | 1.01 ms sim per wall s | work 38% | swap file 158 MiB written
+[10.82s sim] ROI +5.07 s | 1h46m wall | 5920.8M insts (0.93M insts/s) | 1.04 ms sim per wall s | work 39% | swap file 158 MiB written
+[10.84s sim] ROI +5.09 s | 1h47m wall | 5934.4M insts (0.90M insts/s) | 1.03 ms sim per wall s | work 39% | swap file 158 MiB written
+[10.85s sim] ROI +5.10 s | 1h47m wall | 5953.6M insts (0.96M insts/s) | 776 us sim per wall s | work 39% | swap file 159 MiB written
+[10.87s sim] ROI +5.12 s | 1h47m wall | 5977.2M insts (1.11M insts/s) | 547 us sim per wall s | work 39% | swap file 159 MiB written
+[10.87s sim] ROI +5.12 s | 1h48m wall | 5989.7M insts (0.90M insts/s) | 596 us sim per wall s | work 39% | swap file 159 MiB written
+[10.88s sim] ROI +5.13 s | 1h48m wall | 6001.1M insts (0.84M insts/s) | 657 us sim per wall s | work 39% | swap file 160 MiB written
+[10.89s sim] ROI +5.14 s | 1h48m wall | 6011.3M insts (0.84M insts/s) | 813 us sim per wall s | work 39% | swap file 161 MiB written
+[10.91s sim] ROI +5.16 s | 1h48m wall | 6024.3M insts (0.87M insts/s) | 816 us sim per wall s | work 39% | swap file 162 MiB written
+[10.92s sim] ROI +5.17 s | 1h48m wall | 6033.0M insts (0.88M insts/s) | 1.24 ms sim per wall s | work 39% | swap file 162 MiB written
+[10.94s sim] ROI +5.19 s | 1h49m wall | 6048.8M insts (0.91M insts/s) | 1.07 ms sim per wall s | work 40% | swap file 162 MiB written
+[10.95s sim] ROI +5.20 s | 1h49m wall | 6064.7M insts (0.96M insts/s) | 971 us sim per wall s | work 40% | swap file 162 MiB written
+[10.97s sim] ROI +5.22 s | 1h49m wall | 6081.5M insts (1.02M insts/s) | 881 us sim per wall s | work 40% | swap file 162 MiB written
+[10.98s sim] ROI +5.23 s | 1h49m wall | 6093.9M insts (0.95M insts/s) | 1.01 ms sim per wall s | work 40% | swap file 162 MiB written
+[11.00s sim] ROI +5.25 s | 1h50m wall | 6109.7M insts (0.99M insts/s) | 954 us sim per wall s | work 40% | swap file 162 MiB written
+[11.01s sim] ROI +5.26 s | 1h50m wall | 6124.5M insts (0.96M insts/s) | 925 us sim per wall s | work 40% | swap file 162 MiB written
+[11.02s sim] ROI +5.27 s | 1h50m wall | 6140.2M insts (0.86M insts/s) | 756 us sim per wall s | work 41% | swap file 164 MiB written
+[11.04s sim] ROI +5.28 s | 1h51m wall | 6153.2M insts (0.84M insts/s) | 734 us sim per wall s | work 41% | swap file 165 MiB written
+[11.05s sim] ROI +5.30 s | 1h51m wall | 6165.5M insts (0.83M insts/s) | 736 us sim per wall s | work 41% | swap file 166 MiB written
+[11.06s sim] ROI +5.31 s | 1h51m wall | 6174.4M insts (0.91M insts/s) | 1.14 ms sim per wall s | work 41% | swap file 166 MiB written
+[11.07s sim] ROI +5.32 s | 1h51m wall | 6189.3M insts (0.90M insts/s) | 1.03 ms sim per wall s | work 41% | swap file 166 MiB written
+[11.09s sim] ROI +5.34 s | 1h52m wall | 6203.6M insts (0.88M insts/s) | 944 us sim per wall s | work 41% | swap file 166 MiB written
+[11.10s sim] ROI +5.35 s | 1h52m wall | 6218.8M insts (0.86M insts/s) | 804 us sim per wall s | work 41% | swap file 167 MiB written
+[11.12s sim] ROI +5.37 s | 1h52m wall | 6232.8M insts (0.86M insts/s) | 741 us sim per wall s | work 41% | swap file 168 MiB written
+[11.13s sim] ROI +5.38 s | 1h52m wall | 6246.3M insts (0.87M insts/s) | 715 us sim per wall s | work 41% | swap file 170 MiB written
+[11.14s sim] ROI +5.39 s | 1h53m wall | 6256.2M insts (0.89M insts/s) | 965 us sim per wall s | work 41% | swap file 170 MiB written
+[11.15s sim] ROI +5.40 s | 1h53m wall | 6265.2M insts (0.89M insts/s) | 1.44 ms sim per wall s | work 42% | swap file 170 MiB written
+[11.17s sim] ROI +5.42 s | 1h53m wall | 6283.6M insts (0.90M insts/s) | 1.05 ms sim per wall s | work 42% | swap file 170 MiB written
+[11.19s sim] ROI +5.44 s | 1h53m wall | 6297.7M insts (0.90M insts/s) | 1.01 ms sim per wall s | work 42% | swap file 170 MiB written
+[11.20s sim] ROI +5.45 s | 1h54m wall | 6311.2M insts (0.88M insts/s) | 991 us sim per wall s | work 42% | swap file 170 MiB written
+[11.22s sim] ROI +5.47 s | 1h54m wall | 6324.5M insts (0.88M insts/s) | 987 us sim per wall s | work 42% | swap file 170 MiB written
+[11.23s sim] ROI +5.48 s | 1h54m wall | 6337.6M insts (0.90M insts/s) | 1.01 ms sim per wall s | work 43% | swap file 170 MiB written
+[11.25s sim] ROI +5.50 s | 1h55m wall | 6365.7M insts (1.05M insts/s) | 570 us sim per wall s | work 43% | swap file 171 MiB written
+[11.26s sim] ROI +5.51 s | 1h55m wall | 6382.5M insts (1.06M insts/s) | 540 us sim per wall s | work 43% | swap file 171 MiB written
+[11.27s sim] ROI +5.52 s | 1h55m wall | 6394.4M insts (0.83M insts/s) | 569 us sim per wall s | work 43% | swap file 172 MiB written
+[11.27s sim] ROI +5.52 s | 1h55m wall | 6405.4M insts (0.84M insts/s) | 651 us sim per wall s | work 43% | swap file 174 MiB written
+[11.28s sim] ROI +5.53 s | 1h55m wall | 6416.5M insts (0.86M insts/s) | 760 us sim per wall s | work 43% | swap file 174 MiB written
+[11.30s sim] ROI +5.55 s | 1h56m wall | 6423.7M insts (0.91M insts/s) | 1.44 ms sim per wall s | work 43% | swap file 174 MiB written
+[11.32s sim] ROI +5.57 s | 1h56m wall | 6440.9M insts (0.91M insts/s) | 1.14 ms sim per wall s | work 43% | swap file 174 MiB written
+[11.33s sim] ROI +5.58 s | 1h56m wall | 6455.9M insts (0.88M insts/s) | 1.01 ms sim per wall s | work 43% | swap file 174 MiB written
+[11.35s sim] ROI +5.60 s | 1h56m wall | 6469.4M insts (0.90M insts/s) | 1.00 ms sim per wall s | work 44% | swap file 174 MiB written
+[11.36s sim] ROI +5.61 s | 1h57m wall | 6482.9M insts (0.89M insts/s) | 997 us sim per wall s | work 44% | swap file 174 MiB written
+[11.38s sim] ROI +5.63 s | 1h57m wall | 6505.1M insts (1.06M insts/s) | 716 us sim per wall s | work 44% | swap file 174 MiB written
+[11.39s sim] ROI +5.64 s | 1h57m wall | 6517.8M insts (0.98M insts/s) | 837 us sim per wall s | work 44% | swap file 174 MiB written
+[11.40s sim] ROI +5.65 s | 1h58m wall | 6533.3M insts (0.95M insts/s) | 772 us sim per wall s | work 44% | swap file 175 MiB written
+[11.41s sim] ROI +5.66 s | 1h58m wall | 6556.8M insts (1.11M insts/s) | 548 us sim per wall s | work 44% | swap file 175 MiB written
+[11.42s sim] ROI +5.67 s | 1h58m wall | 6567.9M insts (0.86M insts/s) | 636 us sim per wall s | work 44% | swap file 176 MiB written
+[11.43s sim] ROI +5.68 s | 1h58m wall | 6578.8M insts (0.85M insts/s) | 746 us sim per wall s | work 44% | swap file 177 MiB written
+[11.44s sim] ROI +5.69 s | 1h59m wall | 6593.3M insts (0.82M insts/s) | 634 us sim per wall s | work 44% | swap file 178 MiB written
+[11.45s sim] ROI +5.70 s | 1h59m wall | 6601.9M insts (0.87M insts/s) | 965 us sim per wall s | work 44% | swap file 179 MiB written
+[11.47s sim] ROI +5.72 s | 1h59m wall | 6610.1M insts (0.89M insts/s) | 1.59 ms sim per wall s | work 44% | swap file 179 MiB written
+[11.49s sim] ROI +5.74 s | 1h59m wall | 6629.7M insts (0.89M insts/s) | 1.07 ms sim per wall s | work 45% | swap file 179 MiB written
+[11.51s sim] ROI +5.76 s | 2h00m wall | 6643.9M insts (0.90M insts/s) | 1.01 ms sim per wall s | work 45% | swap file 179 MiB written
+[11.52s sim] ROI +5.77 s | 2h00m wall | 6657.5M insts (0.89M insts/s) | 998 us sim per wall s | work 45% | swap file 179 MiB written
+[11.54s sim] ROI +5.79 s | 2h00m wall | 6676.1M insts (1.01M insts/s) | 814 us sim per wall s | work 45% | swap file 179 MiB written
+[11.55s sim] ROI +5.80 s | 2h00m wall | 6689.7M insts (0.97M insts/s) | 872 us sim per wall s | work 45% | swap file 179 MiB written
+[11.56s sim] ROI +5.81 s | 2h01m wall | 6701.2M insts (0.90M insts/s) | 1.02 ms sim per wall s | work 45% | swap file 179 MiB written
+[11.58s sim] ROI +5.83 s | 2h01m wall | 6728.5M insts (1.02M insts/s) | 571 us sim per wall s | work 46% | swap file 180 MiB written
+[11.59s sim] ROI +5.84 s | 2h01m wall | 6743.8M insts (0.97M insts/s) | 541 us sim per wall s | work 46% | swap file 180 MiB written
+[11.59s sim] ROI +5.84 s | 2h01m wall | 6754.6M insts (0.85M insts/s) | 633 us sim per wall s | work 46% | swap file 181 MiB written
+[11.60s sim] ROI +5.85 s | 2h02m wall | 6765.8M insts (0.82M insts/s) | 700 us sim per wall s | work 46% | swap file 183 MiB written
+[11.61s sim] ROI +5.86 s | 2h02m wall | 6774.7M insts (0.87M insts/s) | 1.02 ms sim per wall s | work 46% | swap file 183 MiB written
+[11.63s sim] ROI +5.88 s | 2h02m wall | 6783.6M insts (0.89M insts/s) | 1.54 ms sim per wall s | work 46% | swap file 183 MiB written
+[11.65s sim] ROI +5.90 s | 2h02m wall | 6803.4M insts (0.90M insts/s) | 1.05 ms sim per wall s | work 46% | swap file 183 MiB written
+[11.67s sim] ROI +5.92 s | 2h03m wall | 6817.5M insts (0.89M insts/s) | 995 us sim per wall s | work 46% | swap file 183 MiB written
+[11.68s sim] ROI +5.93 s | 2h03m wall | 6830.6M insts (0.90M insts/s) | 1.02 ms sim per wall s | work 46% | swap file 183 MiB written
+[11.70s sim] ROI +5.95 s | 2h03m wall | 6845.2M insts (0.93M insts/s) | 967 us sim per wall s | work 47% | swap file 183 MiB written
+[11.71s sim] ROI +5.96 s | 2h03m wall | 6857.4M insts (0.87M insts/s) | 1.04 ms sim per wall s | work 47% | swap file 183 MiB written
+[11.73s sim] ROI +5.98 s | 2h04m wall | 6882.5M insts (1.01M insts/s) | 626 us sim per wall s | work 47% | swap file 184 MiB written
+[11.74s sim] ROI +5.99 s | 2h04m wall | 6901.2M insts (1.08M insts/s) | 543 us sim per wall s | work 47% | swap file 184 MiB written
+[11.75s sim] ROI +6.00 s | 2h04m wall | 6910.8M insts (0.83M insts/s) | 703 us sim per wall s | work 47% | swap file 185 MiB written
+[11.76s sim] ROI +6.01 s | 2h05m wall | 6923.0M insts (0.83M insts/s) | 712 us sim per wall s | work 47% | swap file 186 MiB written
+[11.77s sim] ROI +6.02 s | 2h05m wall | 6935.7M insts (0.84M insts/s) | 711 us sim per wall s | work 47% | swap file 187 MiB written
+[11.78s sim] ROI +6.03 s | 2h05m wall | 6942.5M insts (0.90M insts/s) | 1.41 ms sim per wall s | work 47% | swap file 187 MiB written
+[11.80s sim] ROI +6.05 s | 2h05m wall | 6957.5M insts (0.89M insts/s) | 1.25 ms sim per wall s | work 47% | swap file 187 MiB written
+[11.82s sim] ROI +6.07 s | 2h06m wall | 6973.8M insts (0.90M insts/s) | 1.05 ms sim per wall s | work 48% | swap file 187 MiB written
+[11.83s sim] ROI +6.08 s | 2h06m wall | 6987.7M insts (0.87M insts/s) | 982 us sim per wall s | work 48% | swap file 187 MiB written
+[11.85s sim] ROI +6.10 s | 2h06m wall | 7000.9M insts (0.89M insts/s) | 999 us sim per wall s | work 48% | swap file 187 MiB written
+[11.86s sim] ROI +6.11 s | 2h06m wall | 7014.0M insts (0.89M insts/s) | 1.01 ms sim per wall s | work 48% | swap file 187 MiB written
+[11.88s sim] ROI +6.13 s | 2h07m wall | 7029.6M insts (0.86M insts/s) | 832 us sim per wall s | work 48% | swap file 188 MiB written
+[11.89s sim] ROI +6.14 s | 2h07m wall | 7043.8M insts (0.84M insts/s) | 745 us sim per wall s | work 48% | swap file 189 MiB written
+[11.90s sim] ROI +6.15 s | 2h07m wall | 7058.4M insts (0.86M insts/s) | 652 us sim per wall s | work 48% | swap file 191 MiB written
+[11.91s sim] ROI +6.16 s | 2h07m wall | 7067.2M insts (0.84M insts/s) | 935 us sim per wall s | work 48% | swap file 191 MiB written
+[11.93s sim] ROI +6.18 s | 2h07m wall | 7076.4M insts (0.89M insts/s) | 1.36 ms sim per wall s | work 49% | swap file 191 MiB written
+[11.95s sim] ROI +6.20 s | 2h08m wall | 7093.7M insts (0.91M insts/s) | 1.08 ms sim per wall s | work 49% | swap file 191 MiB written
+[11.96s sim] ROI +6.21 s | 2h08m wall | 7108.2M insts (0.89M insts/s) | 992 us sim per wall s | work 49% | swap file 191 MiB written
+[11.98s sim] ROI +6.23 s | 2h08m wall | 7125.2M insts (0.87M insts/s) | 762 us sim per wall s | work 49% | swap file 193 MiB written
+[11.99s sim] ROI +6.24 s | 2h09m wall | 7138.2M insts (0.83M insts/s) | 727 us sim per wall s | work 49% | swap file 194 MiB written
+[12.00s sim] ROI +6.25 s | 2h09m wall | 7150.0M insts (0.83M insts/s) | 772 us sim per wall s | work 49% | swap file 195 MiB written
+[12.01s sim] ROI +6.26 s | 2h09m wall | 7157.5M insts (0.90M insts/s) | 1.39 ms sim per wall s | work 49% | swap file 195 MiB written
+[12.03s sim] ROI +6.28 s | 2h09m wall | 7172.5M insts (0.88M insts/s) | 1.22 ms sim per wall s | work 50% | swap file 195 MiB written
+[12.05s sim] ROI +6.30 s | 2h10m wall | 7188.7M insts (0.90M insts/s) | 1.01 ms sim per wall s | work 50% | swap file 195 MiB written
+[12.07s sim] ROI +6.32 s | 2h10m wall | 7202.3M insts (0.92M insts/s) | 1.03 ms sim per wall s | work 50% | swap file 195 MiB written
+[12.08s sim] ROI +6.33 s | 2h10m wall | 7215.8M insts (0.91M insts/s) | 1.04 ms sim per wall s | work 50% | swap file 195 MiB written
+[12.10s sim] ROI +6.35 s | 2h10m wall | 7231.7M insts (0.94M insts/s) | 922 us sim per wall s | work 50% | swap file 195 MiB written
+[12.11s sim] ROI +6.36 s | 2h11m wall | 7244.4M insts (0.90M insts/s) | 974 us sim per wall s | work 51% | swap file 195 MiB written
+[12.13s sim] ROI +6.38 s | 2h11m wall | 7272.1M insts (1.07M insts/s) | 565 us sim per wall s | work 51% | swap file 196 MiB written
+[12.13s sim] ROI +6.38 s | 2h11m wall | 7283.1M insts (0.89M insts/s) | 681 us sim per wall s | work 51% | swap file 196 MiB written
+[12.14s sim] ROI +6.39 s | 2h12m wall | 7296.1M insts (0.83M insts/s) | 650 us sim per wall s | work 51% | swap file 198 MiB written
+[12.15s sim] ROI +6.40 s | 2h12m wall | 7307.2M insts (0.85M insts/s) | 748 us sim per wall s | work 51% | swap file 199 MiB written
+[12.17s sim] ROI +6.42 s | 2h12m wall | 7319.1M insts (0.88M insts/s) | 823 us sim per wall s | work 51% | swap file 200 MiB written
+[12.18s sim] ROI +6.43 s | 2h12m wall | 7326.2M insts (0.89M insts/s) | 1.56 ms sim per wall s | work 51% | swap file 200 MiB written
+[12.20s sim] ROI +6.45 s | 2h12m wall | 7345.2M insts (0.90M insts/s) | 1.11 ms sim per wall s | work 51% | swap file 200 MiB written
+[12.22s sim] ROI +6.47 s | 2h13m wall | 7360.7M insts (0.88M insts/s) | 941 us sim per wall s | work 51% | swap file 200 MiB written
+[12.23s sim] ROI +6.48 s | 2h13m wall | 7374.2M insts (0.91M insts/s) | 953 us sim per wall s | work 52% | swap file 200 MiB written
+[12.25s sim] ROI +6.50 s | 2h13m wall | 7389.4M insts (0.96M insts/s) | 909 us sim per wall s | work 52% | swap file 200 MiB written
+[12.26s sim] ROI +6.51 s | 2h14m wall | 7402.2M insts (0.88M insts/s) | 935 us sim per wall s | work 52% | swap file 200 MiB written
+[12.27s sim] ROI +6.52 s | 2h14m wall | 7417.1M insts (0.87M insts/s) | 816 us sim per wall s | work 52% | swap file 200 MiB written
+[12.29s sim] ROI +6.54 s | 2h14m wall | 7429.7M insts (0.87M insts/s) | 851 us sim per wall s | work 52% | swap file 201 MiB written
+[12.30s sim] ROI +6.55 s | 2h14m wall | 7442.7M insts (0.87M insts/s) | 853 us sim per wall s | work 52% | swap file 202 MiB written
+[12.31s sim] ROI +6.56 s | 2h15m wall | 7454.5M insts (0.86M insts/s) | 930 us sim per wall s | work 52% | swap file 203 MiB written
+[12.33s sim] ROI +6.58 s | 2h15m wall | 7465.3M insts (0.91M insts/s) | 1.17 ms sim per wall s | work 52% | swap file 203 MiB written
+[12.34s sim] ROI +6.59 s | 2h15m wall | 7481.6M insts (0.88M insts/s) | 949 us sim per wall s | work 53% | swap file 203 MiB written
+[12.36s sim] ROI +6.61 s | 2h15m wall | 7495.9M insts (0.88M insts/s) | 878 us sim per wall s | work 53% | swap file 204 MiB written
+[12.37s sim] ROI +6.62 s | 2h16m wall | 7511.3M insts (0.84M insts/s) | 717 us sim per wall s | work 53% | swap file 205 MiB written
+[12.38s sim] ROI +6.63 s | 2h16m wall | 7524.9M insts (0.87M insts/s) | 691 us sim per wall s | work 53% | swap file 206 MiB written
+[12.39s sim] ROI +6.64 s | 2h16m wall | 7536.9M insts (0.91M insts/s) | 789 us sim per wall s | work 53% | swap file 207 MiB written
+[12.40s sim] ROI +6.65 s | 2h16m wall | 7546.9M insts (0.92M insts/s) | 1.08 ms sim per wall s | work 53% | swap file 207 MiB written
+[12.42s sim] ROI +6.67 s | 2h16m wall | 7557.2M insts (0.92M insts/s) | 1.45 ms sim per wall s | work 53% | swap file 207 MiB written
+[12.44s sim] ROI +6.69 s | 2h17m wall | 7576.9M insts (0.92M insts/s) | 1.01 ms sim per wall s | work 54% | swap file 207 MiB written
+[12.46s sim] ROI +6.71 s | 2h17m wall | 7591.1M insts (0.92M insts/s) | 978 us sim per wall s | work 54% | swap file 207 MiB written
+[12.47s sim] ROI +6.72 s | 2h17m wall | 7604.7M insts (0.88M insts/s) | 948 us sim per wall s | work 54% | swap file 207 MiB written
+[12.49s sim] ROI +6.74 s | 2h18m wall | 7618.2M insts (0.92M insts/s) | 973 us sim per wall s | work 54% | swap file 207 MiB written
+[12.50s sim] ROI +6.75 s | 2h18m wall | 7633.1M insts (0.93M insts/s) | 912 us sim per wall s | work 54% | swap file 207 MiB written
+[12.51s sim] ROI +6.76 s | 2h18m wall | 7650.5M insts (0.86M insts/s) | 676 us sim per wall s | work 54% | swap file 209 MiB written
+[12.52s sim] ROI +6.77 s | 2h18m wall | 7662.7M insts (0.84M insts/s) | 702 us sim per wall s | work 54% | swap file 210 MiB written
+[12.53s sim] ROI +6.78 s | 2h19m wall | 7675.6M insts (0.84M insts/s) | 686 us sim per wall s | work 55% | swap file 211 MiB written
+[12.55s sim] ROI +6.79 s | 2h19m wall | 7684.7M insts (0.85M insts/s) | 957 us sim per wall s | work 55% | swap file 212 MiB written
+[12.56s sim] ROI +6.81 s | 2h19m wall | 7694.5M insts (0.91M insts/s) | 1.33 ms sim per wall s | work 55% | swap file 212 MiB written
+[12.58s sim] ROI +6.83 s | 2h19m wall | 7711.5M insts (0.90M insts/s) | 1.06 ms sim per wall s | work 55% | swap file 212 MiB written
+[12.60s sim] ROI +6.84 s | 2h20m wall | 7725.7M insts (0.93M insts/s) | 1.04 ms sim per wall s | work 55% | swap file 212 MiB written
+[12.61s sim] ROI +6.86 s | 2h20m wall | 7739.4M insts (0.93M insts/s) | 1.06 ms sim per wall s | work 55% | swap file 212 MiB written
+[12.63s sim] ROI +6.88 s | 2h20m wall | 7753.5M insts (0.93M insts/s) | 1.05 ms sim per wall s | work 56% | swap file 212 MiB written
+[12.64s sim] ROI +6.89 s | 2h20m wall | 7768.2M insts (0.89M insts/s) | 960 us sim per wall s | work 56% | swap file 212 MiB written
+[12.66s sim] ROI +6.91 s | 2h21m wall | 7783.5M insts (0.87M insts/s) | 814 us sim per wall s | work 56% | swap file 213 MiB written
+[12.67s sim] ROI +6.92 s | 2h21m wall | 7796.9M insts (0.86M insts/s) | 786 us sim per wall s | work 56% | swap file 214 MiB written
+[12.68s sim] ROI +6.93 s | 2h21m wall | 7811.7M insts (0.86M insts/s) | 692 us sim per wall s | work 56% | swap file 215 MiB written
+[12.69s sim] ROI +6.94 s | 2h21m wall | 7817.4M insts (0.91M insts/s) | 1.65 ms sim per wall s | work 56% | swap file 215 MiB written
+[12.72s sim] ROI +6.97 s | 2h22m wall | 7844.1M insts (0.98M insts/s) | 909 us sim per wall s | work 56% | swap file 215 MiB written
+[12.73s sim] ROI +6.98 s | 2h22m wall | 7861.3M insts (1.00M insts/s) | 787 us sim per wall s | work 56% | swap file 215 MiB written
+[12.74s sim] ROI +6.99 s | 2h22m wall | 7872.8M insts (0.93M insts/s) | 956 us sim per wall s | work 57% | swap file 215 MiB written
+[12.76s sim] ROI +7.01 s | 2h23m wall | 7888.9M insts (0.87M insts/s) | 771 us sim per wall s | work 57% | swap file 217 MiB written
+[12.77s sim] ROI +7.02 s | 2h23m wall | 7901.3M insts (0.90M insts/s) | 839 us sim per wall s | work 57% | swap file 218 MiB written
+[12.78s sim] ROI +7.03 s | 2h23m wall | 7915.3M insts (0.88M insts/s) | 786 us sim per wall s | work 57% | swap file 219 MiB written
+[12.79s sim] ROI +7.04 s | 2h23m wall | 7924.5M insts (0.92M insts/s) | 1.18 ms sim per wall s | work 57% | swap file 219 MiB written
+[12.81s sim] ROI +7.06 s | 2h23m wall | 7939.5M insts (0.93M insts/s) | 1.10 ms sim per wall s | work 57% | swap file 219 MiB written
+[12.83s sim] ROI +7.08 s | 2h24m wall | 7955.0M insts (0.94M insts/s) | 995 us sim per wall s | work 57% | swap file 219 MiB written
+[12.84s sim] ROI +7.09 s | 2h24m wall | 7969.0M insts (0.93M insts/s) | 995 us sim per wall s | work 58% | swap file 219 MiB written
+[12.86s sim] ROI +7.11 s | 2h24m wall | 7982.9M insts (0.94M insts/s) | 1.01 ms sim per wall s | work 58% | swap file 219 MiB written
+[12.87s sim] ROI +7.12 s | 2h25m wall | 7997.1M insts (0.94M insts/s) | 1.00 ms sim per wall s | work 58% | swap file 219 MiB written
+[12.89s sim] ROI +7.14 s | 2h25m wall | 8016.3M insts (0.98M insts/s) | 760 us sim per wall s | work 58% | swap file 220 MiB written
+[12.90s sim] ROI +7.15 s | 2h25m wall | 8038.8M insts (1.09M insts/s) | 552 us sim per wall s | work 58% | swap file 221 MiB written
+[12.91s sim] ROI +7.16 s | 2h25m wall | 8052.8M insts (1.01M insts/s) | 602 us sim per wall s | work 58% | swap file 221 MiB written
+[12.91s sim] ROI +7.16 s | 2h26m wall | 8066.4M insts (0.91M insts/s) | 601 us sim per wall s | work 58% | swap file 222 MiB written
+[12.92s sim] ROI +7.17 s | 2h26m wall | 8079.2M insts (0.86M insts/s) | 608 us sim per wall s | work 58% | swap file 223 MiB written
+[12.93s sim] ROI +7.18 s | 2h26m wall | 8085.3M insts (0.87M insts/s) | 1.30 ms sim per wall s | work 58% | swap file 224 MiB written
+[12.95s sim] ROI +7.20 s | 2h26m wall | 8099.1M insts (0.91M insts/s) | 1.28 ms sim per wall s | work 58% | swap file 224 MiB written
+[12.97s sim] ROI +7.22 s | 2h27m wall | 8115.8M insts (0.91M insts/s) | 1.05 ms sim per wall s | work 59% | swap file 224 MiB written
+[12.99s sim] ROI +7.24 s | 2h27m wall | 8130.0M insts (0.91M insts/s) | 1.02 ms sim per wall s | work 59% | swap file 224 MiB written
+[13.00s sim] ROI +7.25 s | 2h27m wall | 8143.5M insts (0.91M insts/s) | 1.02 ms sim per wall s | work 59% | swap file 224 MiB written
+[13.02s sim] ROI +7.27 s | 2h27m wall | 8157.0M insts (0.90M insts/s) | 1.01 ms sim per wall s | work 59% | swap file 224 MiB written
+[13.03s sim] ROI +7.28 s | 2h28m wall | 8172.9M insts (0.86M insts/s) | 829 us sim per wall s | work 59% | swap file 224 MiB written
+[13.05s sim] ROI +7.29 s | 2h28m wall | 8197.3M insts (1.09M insts/s) | 558 us sim per wall s | work 59% | swap file 225 MiB written
+[13.05s sim] ROI +7.30 s | 2h28m wall | 8213.7M insts (1.03M insts/s) | 525 us sim per wall s | work 59% | swap file 225 MiB written
+[13.06s sim] ROI +7.31 s | 2h29m wall | 8229.0M insts (1.09M insts/s) | 559 us sim per wall s | work 59% | swap file 226 MiB written
+[13.07s sim] ROI +7.32 s | 2h29m wall | 8245.7M insts (1.10M insts/s) | 552 us sim per wall s | work 59% | swap file 226 MiB written
+[13.08s sim] ROI +7.33 s | 2h29m wall | 8256.7M insts (0.94M insts/s) | 710 us sim per wall s | work 60% | swap file 227 MiB written
+[13.09s sim] ROI +7.34 s | 2h29m wall | 8270.3M insts (0.85M insts/s) | 661 us sim per wall s | work 60% | swap file 228 MiB written
+[13.10s sim] ROI +7.35 s | 2h29m wall | 8277.3M insts (0.91M insts/s) | 1.28 ms sim per wall s | work 60% | swap file 228 MiB written
+[13.12s sim] ROI +7.37 s | 2h30m wall | 8291.6M insts (0.92M insts/s) | 1.23 ms sim per wall s | work 60% | swap file 228 MiB written
+[13.14s sim] ROI +7.39 s | 2h30m wall | 8308.0M insts (0.89M insts/s) | 1.01 ms sim per wall s | work 60% | swap file 228 MiB written
+[13.15s sim] ROI +7.40 s | 2h30m wall | 8321.5M insts (0.92M insts/s) | 1.03 ms sim per wall s | work 60% | swap file 228 MiB written
+[13.17s sim] ROI +7.42 s | 2h30m wall | 8335.3M insts (0.93M insts/s) | 1.04 ms sim per wall s | work 60% | swap file 228 MiB written
+[13.18s sim] ROI +7.43 s | 2h31m wall | 8349.2M insts (0.88M insts/s) | 987 us sim per wall s | work 61% | swap file 228 MiB written
+[13.20s sim] ROI +7.45 s | 2h31m wall | 8363.9M insts (0.90M insts/s) | 906 us sim per wall s | work 61% | swap file 228 MiB written
+[13.21s sim] ROI +7.46 s | 2h31m wall | 8380.2M insts (0.84M insts/s) | 696 us sim per wall s | work 61% | swap file 230 MiB written
+[13.22s sim] ROI +7.47 s | 2h32m wall | 8393.2M insts (0.85M insts/s) | 683 us sim per wall s | work 61% | swap file 231 MiB written
+[13.23s sim] ROI +7.48 s | 2h32m wall | 8403.2M insts (0.88M insts/s) | 897 us sim per wall s | work 61% | swap file 232 MiB written
+[13.25s sim] ROI +7.49 s | 2h32m wall | 8412.1M insts (0.92M insts/s) | 1.40 ms sim per wall s | work 61% | swap file 232 MiB written
+[13.27s sim] ROI +7.52 s | 2h32m wall | 8429.7M insts (0.92M insts/s) | 1.09 ms sim per wall s | work 61% | swap file 232 MiB written
+[13.28s sim] ROI +7.53 s | 2h32m wall | 8444.5M insts (0.92M insts/s) | 1.02 ms sim per wall s | work 62% | swap file 232 MiB written
+[13.30s sim] ROI +7.55 s | 2h33m wall | 8458.1M insts (0.92M insts/s) | 1.04 ms sim per wall s | work 62% | swap file 232 MiB written
+[13.31s sim] ROI +7.56 s | 2h33m wall | 8471.8M insts (0.91M insts/s) | 1.04 ms sim per wall s | work 62% | swap file 232 MiB written
+[13.33s sim] ROI +7.58 s | 2h33m wall | 8485.9M insts (0.92M insts/s) | 1.02 ms sim per wall s | work 62% | swap file 232 MiB written
+[13.34s sim] ROI +7.59 s | 2h34m wall | 8513.4M insts (1.05M insts/s) | 583 us sim per wall s | work 62% | swap file 233 MiB written
+[13.35s sim] ROI +7.60 s | 2h34m wall | 8527.2M insts (0.92M insts/s) | 584 us sim per wall s | work 62% | swap file 234 MiB written
+[13.36s sim] ROI +7.61 s | 2h34m wall | 8538.1M insts (0.82M insts/s) | 657 us sim per wall s | work 62% | swap file 235 MiB written
+[13.37s sim] ROI +7.62 s | 2h34m wall | 8549.4M insts (0.83M insts/s) | 727 us sim per wall s | work 62% | swap file 236 MiB written
+[13.38s sim] ROI +7.63 s | 2h35m wall | 8558.9M insts (0.88M insts/s) | 1.01 ms sim per wall s | work 62% | swap file 237 MiB written
+[13.40s sim] ROI +7.65 s | 2h35m wall | 8569.1M insts (0.92M insts/s) | 1.38 ms sim per wall s | work 63% | swap file 237 MiB written
+[13.42s sim] ROI +7.67 s | 2h35m wall | 8588.1M insts (0.93M insts/s) | 1.01 ms sim per wall s | work 63% | swap file 237 MiB written
+[13.43s sim] ROI +7.68 s | 2h35m wall | 8602.3M insts (0.93M insts/s) | 990 us sim per wall s | work 63% | swap file 237 MiB written
+[13.45s sim] ROI +7.70 s | 2h36m wall | 8616.0M insts (0.93M insts/s) | 1.01 ms sim per wall s | work 63% | swap file 237 MiB written
+[13.46s sim] ROI +7.71 s | 2h36m wall | 8630.2M insts (0.91M insts/s) | 969 us sim per wall s | work 63% | swap file 237 MiB written
+[13.48s sim] ROI +7.73 s | 2h36m wall | 8644.3M insts (0.90M insts/s) | 920 us sim per wall s | work 64% | swap file 237 MiB written
+[13.49s sim] ROI +7.74 s | 2h37m wall | 8670.8M insts (1.06M insts/s) | 555 us sim per wall s | work 64% | swap file 238 MiB written
+[13.50s sim] ROI +7.75 s | 2h37m wall | 8685.8M insts (1.04M insts/s) | 577 us sim per wall s | work 64% | swap file 238 MiB written
+[13.51s sim] ROI +7.76 s | 2h37m wall | 8696.8M insts (0.83M insts/s) | 656 us sim per wall s | work 64% | swap file 239 MiB written
+[13.52s sim] ROI +7.77 s | 2h37m wall | 8708.8M insts (0.81M insts/s) | 668 us sim per wall s | work 64% | swap file 240 MiB written
+[13.53s sim] ROI +7.78 s | 2h37m wall | 8718.8M insts (0.82M insts/s) | 824 us sim per wall s | work 64% | swap file 241 MiB written
+[13.54s sim] ROI +7.79 s | 2h38m wall | 8726.3M insts (0.85M insts/s) | 1.40 ms sim per wall s | work 64% | swap file 241 MiB written
+[13.56s sim] ROI +7.81 s | 2h38m wall | 8742.5M insts (0.89M insts/s) | 1.15 ms sim per wall s | work 64% | swap file 241 MiB written
+[13.58s sim] ROI +7.83 s | 2h38m wall | 8757.6M insts (0.92M insts/s) | 1.05 ms sim per wall s | work 64% | swap file 241 MiB written
+[13.60s sim] ROI +7.85 s | 2h38m wall | 8771.8M insts (0.91M insts/s) | 1.01 ms sim per wall s | work 65% | swap file 241 MiB written
+[13.61s sim] ROI +7.86 s | 2h39m wall | 8785.3M insts (0.92M insts/s) | 1.03 ms sim per wall s | work 65% | swap file 241 MiB written
+[13.63s sim] ROI +7.88 s | 2h39m wall | 8798.9M insts (0.93M insts/s) | 1.05 ms sim per wall s | work 65% | swap file 241 MiB written
+[13.64s sim] ROI +7.89 s | 2h39m wall | 8815.7M insts (0.87M insts/s) | 814 us sim per wall s | work 65% | swap file 242 MiB written
+[13.65s sim] ROI +7.90 s | 2h40m wall | 8831.0M insts (0.88M insts/s) | 701 us sim per wall s | work 65% | swap file 243 MiB written
+[13.66s sim] ROI +7.91 s | 2h40m wall | 8843.1M insts (0.87M insts/s) | 760 us sim per wall s | work 65% | swap file 244 MiB written
+[13.68s sim] ROI +7.93 s | 2h40m wall | 8853.1M insts (0.92M insts/s) | 1.05 ms sim per wall s | work 65% | swap file 245 MiB written
+[13.69s sim] ROI +7.94 s | 2h40m wall | 8864.6M insts (0.92M insts/s) | 1.26 ms sim per wall s | work 65% | swap file 245 MiB written
+[13.71s sim] ROI +7.96 s | 2h40m wall | 8880.9M insts (0.92M insts/s) | 1.07 ms sim per wall s | work 66% | swap file 245 MiB written
+[13.73s sim] ROI +7.98 s | 2h41m wall | 8898.3M insts (0.97M insts/s) | 897 us sim per wall s | work 66% | swap file 245 MiB written
+[13.74s sim] ROI +7.99 s | 2h41m wall | 8915.2M insts (0.87M insts/s) | 691 us sim per wall s | work 66% | swap file 247 MiB written
+[13.75s sim] ROI +8.00 s | 2h41m wall | 8927.4M insts (0.81M insts/s) | 690 us sim per wall s | work 66% | swap file 248 MiB written
+[13.76s sim] ROI +8.01 s | 2h42m wall | 8938.7M insts (0.87M insts/s) | 793 us sim per wall s | work 66% | swap file 249 MiB written
+[13.77s sim] ROI +8.02 s | 2h42m wall | 8948.3M insts (0.91M insts/s) | 1.13 ms sim per wall s | work 66% | swap file 249 MiB written
+[13.79s sim] ROI +8.04 s | 2h42m wall | 8959.8M insts (0.91M insts/s) | 1.34 ms sim per wall s | work 66% | swap file 249 MiB written
+[13.81s sim] ROI +8.06 s | 2h42m wall | 8976.8M insts (0.91M insts/s) | 1.08 ms sim per wall s | work 67% | swap file 249 MiB written
+[13.83s sim] ROI +8.08 s | 2h42m wall | 8991.0M insts (0.89M insts/s) | 1.01 ms sim per wall s | work 67% | swap file 249 MiB written
+[13.84s sim] ROI +8.09 s | 2h43m wall | 9004.5M insts (0.91M insts/s) | 1.02 ms sim per wall s | work 67% | swap file 249 MiB written
+[13.86s sim] ROI +8.11 s | 2h43m wall | 9019.4M insts (0.96M insts/s) | 986 us sim per wall s | work 67% | swap file 249 MiB written
+[13.87s sim] ROI +8.12 s | 2h43m wall | 9042.9M insts (1.10M insts/s) | 693 us sim per wall s | work 67% | swap file 249 MiB written
+[13.88s sim] ROI +8.13 s | 2h44m wall | 9053.4M insts (0.89M insts/s) | 879 us sim per wall s | work 67% | swap file 249 MiB written
+[13.89s sim] ROI +8.14 s | 2h44m wall | 9079.2M insts (1.13M insts/s) | 575 us sim per wall s | work 67% | swap file 249 MiB written
+[13.90s sim] ROI +8.15 s | 2h44m wall | 9089.7M insts (0.89M insts/s) | 735 us sim per wall s | work 67% | swap file 250 MiB written
+[13.91s sim] ROI +8.16 s | 2h44m wall | 9105.8M insts (0.93M insts/s) | 639 us sim per wall s | work 67% | swap file 251 MiB written
+[13.92s sim] ROI +8.17 s | 2h45m wall | 9114.3M insts (0.87M insts/s) | 978 us sim per wall s | work 67% | swap file 252 MiB written
+[13.94s sim] ROI +8.19 s | 2h45m wall | 9134.7M insts (0.89M insts/s) | 639 us sim per wall s | work 67% | swap file 253 MiB written
+[13.95s sim] ROI +8.20 s | 2h45m wall | 9141.6M insts (0.93M insts/s) | 1.29 ms sim per wall s | work 68% | swap file 253 MiB written
+[13.97s sim] ROI +8.22 s | 2h45m wall | 9161.2M insts (0.96M insts/s) | 943 us sim per wall s | work 68% | swap file 253 MiB written
+[13.98s sim] ROI +8.23 s | 2h46m wall | 9173.3M insts (0.89M insts/s) | 1.04 ms sim per wall s | work 68% | swap file 253 MiB written
+[14.00s sim] ROI +8.25 s | 2h46m wall | 9187.2M insts (0.88M insts/s) | 990 us sim per wall s | work 68% | swap file 253 MiB written
+[14.01s sim] ROI +8.26 s | 2h46m wall | 9200.4M insts (0.90M insts/s) | 1.01 ms sim per wall s | work 68% | swap file 253 MiB written
+[14.03s sim] ROI +8.28 s | 2h46m wall | 9213.9M insts (0.92M insts/s) | 1.03 ms sim per wall s | work 68% | swap file 253 MiB written
+[14.04s sim] ROI +8.29 s | 2h47m wall | 9227.5M insts (0.92M insts/s) | 1.04 ms sim per wall s | work 69% | swap file 253 MiB written
+[14.06s sim] ROI +8.31 s | 2h47m wall | 9255.9M insts (1.04M insts/s) | 574 us sim per wall s | work 69% | swap file 254 MiB written
+[14.07s sim] ROI +8.32 s | 2h47m wall | 9267.7M insts (0.84M insts/s) | 609 us sim per wall s | work 69% | swap file 255 MiB written
+[14.08s sim] ROI +8.33 s | 2h48m wall | 9278.8M insts (0.84M insts/s) | 696 us sim per wall s | work 69% | swap file 256 MiB written
+[14.09s sim] ROI +8.34 s | 2h48m wall | 9291.9M insts (0.85M insts/s) | 677 us sim per wall s | work 69% | swap file 257 MiB written
+[14.10s sim] ROI +8.35 s | 2h48m wall | 9298.4M insts (0.90M insts/s) | 1.41 ms sim per wall s | work 69% | swap file 257 MiB written
+[14.12s sim] ROI +8.37 s | 2h48m wall | 9313.4M insts (0.89M insts/s) | 1.25 ms sim per wall s | work 69% | swap file 257 MiB written
+[14.14s sim] ROI +8.39 s | 2h49m wall | 9329.7M insts (0.90M insts/s) | 1.03 ms sim per wall s | work 69% | swap file 257 MiB written
+[14.15s sim] ROI +8.40 s | 2h49m wall | 9343.4M insts (0.89M insts/s) | 1.01 ms sim per wall s | work 70% | swap file 257 MiB written
+[14.17s sim] ROI +8.42 s | 2h49m wall | 9360.8M insts (0.98M insts/s) | 855 us sim per wall s | work 70% | swap file 257 MiB written
+[14.18s sim] ROI +8.43 s | 2h49m wall | 9374.1M insts (0.95M insts/s) | 920 us sim per wall s | work 70% | swap file 257 MiB written
+[14.19s sim] ROI +8.44 s | 2h50m wall | 9387.1M insts (0.90M insts/s) | 952 us sim per wall s | work 70% | swap file 258 MiB written
+[14.21s sim] ROI +8.46 s | 2h50m wall | 9403.4M insts (0.84M insts/s) | 735 us sim per wall s | work 70% | swap file 259 MiB written
+[14.22s sim] ROI +8.47 s | 2h50m wall | 9417.0M insts (0.85M insts/s) | 686 us sim per wall s | work 70% | swap file 260 MiB written
+[14.23s sim] ROI +8.48 s | 2h50m wall | 9427.6M insts (0.85M insts/s) | 823 us sim per wall s | work 70% | swap file 261 MiB written
+[14.24s sim] ROI +8.49 s | 2h51m wall | 9437.4M insts (0.88M insts/s) | 1.11 ms sim per wall s | work 70% | swap file 261 MiB written
+[14.26s sim] ROI +8.51 s | 2h51m wall | 9450.3M insts (0.89M insts/s) | 1.14 ms sim per wall s | work 71% | swap file 261 MiB written
+[14.28s sim] ROI +8.53 s | 2h51m wall | 9465.2M insts (0.91M insts/s) | 1.05 ms sim per wall s | work 71% | swap file 261 MiB written
+[14.29s sim] ROI +8.54 s | 2h51m wall | 9480.2M insts (0.89M insts/s) | 940 us sim per wall s | work 71% | swap file 261 MiB written
+[14.31s sim] ROI +8.56 s | 2h52m wall | 9497.9M insts (1.01M insts/s) | 802 us sim per wall s | work 71% | swap file 261 MiB written
+[14.32s sim] ROI +8.57 s | 2h52m wall | 9508.5M insts (0.90M insts/s) | 1.02 ms sim per wall s | work 71% | swap file 261 MiB written
+[14.33s sim] ROI +8.58 s | 2h52m wall | 9527.1M insts (0.98M insts/s) | 802 us sim per wall s | work 71% | swap file 261 MiB written
+[14.35s sim] ROI +8.59 s | 2h52m wall | 9540.9M insts (0.85M insts/s) | 739 us sim per wall s | work 71% | swap file 262 MiB written
+[14.36s sim] ROI +8.61 s | 2h53m wall | 9553.8M insts (0.81M insts/s) | 698 us sim per wall s | work 72% | swap file 263 MiB written
+[14.37s sim] ROI +8.62 s | 2h53m wall | 9565.4M insts (0.84M insts/s) | 758 us sim per wall s | work 72% | swap file 264 MiB written
+[14.38s sim] ROI +8.63 s | 2h53m wall | 9579.6M insts (0.85M insts/s) | 681 us sim per wall s | work 72% | swap file 265 MiB written
+[14.39s sim] ROI +8.64 s | 2h53m wall | 9586.7M insts (0.93M insts/s) | 1.33 ms sim per wall s | work 72% | swap file 265 MiB written
+[14.41s sim] ROI +8.66 s | 2h54m wall | 9603.3M insts (0.89M insts/s) | 1.08 ms sim per wall s | work 72% | swap file 265 MiB written
+[14.42s sim] ROI +8.67 s | 2h54m wall | 9617.5M insts (0.87M insts/s) | 983 us sim per wall s | work 72% | swap file 265 MiB written
+[14.44s sim] ROI +8.69 s | 2h54m wall | 9632.1M insts (0.85M insts/s) | 862 us sim per wall s | work 72% | swap file 266 MiB written
+[14.45s sim] ROI +8.70 s | 2h54m wall | 9646.5M insts (0.81M insts/s) | 732 us sim per wall s | work 72% | swap file 267 MiB written
+[14.46s sim] ROI +8.71 s | 2h55m wall | 9659.5M insts (0.83M insts/s) | 698 us sim per wall s | work 72% | swap file 269 MiB written
+[14.47s sim] ROI +8.72 s | 2h55m wall | 9669.8M insts (0.84M insts/s) | 855 us sim per wall s | work 73% | swap file 269 MiB written
+[14.49s sim] ROI +8.74 s | 2h55m wall | 9676.7M insts (0.90M insts/s) | 1.69 ms sim per wall s | work 73% | swap file 269 MiB written
+[14.51s sim] ROI +8.76 s | 2h55m wall | 9697.7M insts (0.92M insts/s) | 1.10 ms sim per wall s | work 73% | swap file 269 MiB written
+[14.53s sim] ROI +8.78 s | 2h56m wall | 9712.5M insts (0.92M insts/s) | 1.03 ms sim per wall s | work 73% | swap file 269 MiB written
+[14.54s sim] ROI +8.79 s | 2h56m wall | 9726.1M insts (0.90M insts/s) | 1.02 ms sim per wall s | work 73% | swap file 269 MiB written
+[14.56s sim] ROI +8.81 s | 2h56m wall | 9739.8M insts (0.91M insts/s) | 1.02 ms sim per wall s | work 74% | swap file 269 MiB written
+[14.57s sim] ROI +8.82 s | 2h56m wall | 9753.5M insts (0.89M insts/s) | 996 us sim per wall s | work 74% | swap file 269 MiB written
+[14.59s sim] ROI +8.84 s | 2h57m wall | 9769.8M insts (0.84M insts/s) | 769 us sim per wall s | work 74% | swap file 270 MiB written
+[14.60s sim] ROI +8.85 s | 2h57m wall | 9782.4M insts (0.85M insts/s) | 773 us sim per wall s | work 74% | swap file 272 MiB written
+[14.61s sim] ROI +8.86 s | 2h57m wall | 9796.0M insts (0.83M insts/s) | 705 us sim per wall s | work 74% | swap file 273 MiB written
+[14.62s sim] ROI +8.87 s | 2h57m wall | 9804.8M insts (0.84M insts/s) | 1.00 ms sim per wall s | work 74% | swap file 273 MiB written
+[14.64s sim] ROI +8.89 s | 2h58m wall | 9813.9M insts (0.88M insts/s) | 1.46 ms sim per wall s | work 74% | swap file 273 MiB written
+[14.66s sim] ROI +8.91 s | 2h58m wall | 9832.6M insts (0.90M insts/s) | 1.05 ms sim per wall s | work 75% | swap file 273 MiB written
+[14.68s sim] ROI +8.92 s | 2h58m wall | 9846.3M insts (0.88M insts/s) | 1.01 ms sim per wall s | work 75% | swap file 273 MiB written
+[14.69s sim] ROI +8.94 s | 2h59m wall | 9864.6M insts (0.83M insts/s) | 689 us sim per wall s | work 75% | swap file 275 MiB written
+[14.70s sim] ROI +8.95 s | 2h59m wall | 9879.5M insts (0.85M insts/s) | 589 us sim per wall s | work 75% | swap file 276 MiB written
+[14.71s sim] ROI +8.96 s | 2h59m wall | 9891.0M insts (0.88M insts/s) | 671 us sim per wall s | work 75% | swap file 277 MiB written
+[14.72s sim] ROI +8.97 s | 2h59m wall | 9897.5M insts (0.90M insts/s) | 1.40 ms sim per wall s | work 75% | swap file 277 MiB written
+[14.74s sim] ROI +8.99 s | 3h00m wall | 9914.2M insts (0.92M insts/s) | 1.15 ms sim per wall s | work 75% | swap file 277 MiB written
+[14.76s sim] ROI +9.01 s | 3h00m wall | 9929.4M insts (0.92M insts/s) | 1.04 ms sim per wall s | work 75% | swap file 277 MiB written
+[14.77s sim] ROI +9.02 s | 3h00m wall | 9944.1M insts (0.83M insts/s) | 888 us sim per wall s | work 76% | swap file 277 MiB written
+[14.79s sim] ROI +9.04 s | 3h00m wall | 9959.8M insts (0.83M insts/s) | 698 us sim per wall s | work 76% | swap file 279 MiB written
+[14.80s sim] ROI +9.05 s | 3h01m wall | 9972.3M insts (0.86M insts/s) | 724 us sim per wall s | work 76% | swap file 280 MiB written
+[14.81s sim] ROI +9.06 s | 3h01m wall | 9983.4M insts (0.86M insts/s) | 842 us sim per wall s | work 76% | swap file 281 MiB written
+[14.82s sim] ROI +9.07 s | 3h01m wall | 9994.4M insts (0.90M insts/s) | 1.03 ms sim per wall s | work 76% | swap file 281 MiB written
+[14.84s sim] ROI +9.09 s | 3h01m wall | 10005.4M insts (0.92M insts/s) | 1.30 ms sim per wall s | work 76% | swap file 281 MiB written
+[14.86s sim] ROI +9.11 s | 3h02m wall | 10021.8M insts (0.93M insts/s) | 1.10 ms sim per wall s | work 76% | swap file 281 MiB written
+[14.87s sim] ROI +9.12 s | 3h02m wall | 10036.9M insts (0.94M insts/s) | 1.03 ms sim per wall s | work 76% | swap file 281 MiB written
+[14.89s sim] ROI +9.14 s | 3h02m wall | 10050.9M insts (0.94M insts/s) | 1.04 ms sim per wall s | work 77% | swap file 281 MiB written
+[14.90s sim] ROI +9.15 s | 3h02m wall | 10064.5M insts (0.93M insts/s) | 1.07 ms sim per wall s | work 77% | swap file 281 MiB written
+[14.92s sim] ROI +9.17 s | 3h03m wall | 10078.8M insts (0.93M insts/s) | 1.05 ms sim per wall s | work 77% | swap file 281 MiB written
+[14.94s sim] ROI +9.18 s | 3h03m wall | 10096.8M insts (0.88M insts/s) | 767 us sim per wall s | work 77% | swap file 283 MiB written
+[14.95s sim] ROI +9.20 s | 3h03m wall | 10110.0M insts (0.88M insts/s) | 765 us sim per wall s | work 77% | swap file 284 MiB written
+[14.96s sim] ROI +9.21 s | 3h03m wall | 10124.0M insts (0.87M insts/s) | 716 us sim per wall s | work 77% | swap file 285 MiB written
+[14.97s sim] ROI +9.22 s | 3h04m wall | 10131.9M insts (0.70M insts/s) | 942 us sim per wall s | work 77% | swap file 285 MiB written
+[14.98s sim] ROI +9.23 s | 3h04m wall | 10143.0M insts (0.92M insts/s) | 1.16 ms sim per wall s | work 77% | swap file 285 MiB written
+[15.00s sim] ROI +9.25 s | 3h04m wall | 10157.5M insts (0.92M insts/s) | 1.12 ms sim per wall s | work 78% | swap file 285 MiB written
+[15.02s sim] ROI +9.27 s | 3h04m wall | 10172.3M insts (0.94M insts/s) | 1.06 ms sim per wall s | work 78% | swap file 285 MiB written
+[15.03s sim] ROI +9.28 s | 3h05m wall | 10186.5M insts (0.94M insts/s) | 1.05 ms sim per wall s | work 78% | swap file 285 MiB written
+[15.05s sim] ROI +9.30 s | 3h05m wall | 10200.6M insts (0.94M insts/s) | 1.05 ms sim per wall s | work 78% | swap file 285 MiB written
+[15.06s sim] ROI +9.31 s | 3h05m wall | 10214.3M insts (0.94M insts/s) | 1.07 ms sim per wall s | work 78% | swap file 285 MiB written
+[15.08s sim] ROI +9.33 s | 3h06m wall | 10235.2M insts (0.88M insts/s) | 678 us sim per wall s | work 79% | swap file 287 MiB written
+[15.09s sim] ROI +9.34 s | 3h06m wall | 10246.6M insts (0.89M insts/s) | 787 us sim per wall s | work 79% | swap file 288 MiB written
+[15.10s sim] ROI +9.35 s | 3h06m wall | 10260.9M insts (0.88M insts/s) | 726 us sim per wall s | work 79% | swap file 289 MiB written
+[15.11s sim] ROI +9.36 s | 3h06m wall | 10271.9M insts (0.91M insts/s) | 897 us sim per wall s | work 79% | swap file 290 MiB written
+[15.13s sim] ROI +9.38 s | 3h06m wall | 10280.4M insts (0.93M insts/s) | 1.48 ms sim per wall s | work 79% | swap file 290 MiB written
+[15.15s sim] ROI +9.40 s | 3h07m wall | 10300.7M insts (0.94M insts/s) | 1.02 ms sim per wall s | work 79% | swap file 290 MiB written
+[15.16s sim] ROI +9.41 s | 3h07m wall | 10319.1M insts (1.00M insts/s) | 829 us sim per wall s | work 79% | swap file 290 MiB written
+[15.18s sim] ROI +9.43 s | 3h07m wall | 10344.4M insts (1.14M insts/s) | 560 us sim per wall s | work 79% | swap file 290 MiB written
+[15.19s sim] ROI +9.43 s | 3h08m wall | 10357.3M insts (0.93M insts/s) | 611 us sim per wall s | work 79% | swap file 291 MiB written
+[15.19s sim] ROI +9.44 s | 3h08m wall | 10369.3M insts (0.87M insts/s) | 665 us sim per wall s | work 80% | swap file 293 MiB written
+[15.20s sim] ROI +9.45 s | 3h08m wall | 10381.8M insts (0.88M insts/s) | 703 us sim per wall s | work 80% | swap file 294 MiB written
+[15.22s sim] ROI +9.46 s | 3h08m wall | 10392.1M insts (0.90M insts/s) | 922 us sim per wall s | work 80% | swap file 295 MiB written
+[15.23s sim] ROI +9.48 s | 3h08m wall | 10400.9M insts (0.93M insts/s) | 1.46 ms sim per wall s | work 80% | swap file 295 MiB written
+[15.25s sim] ROI +9.50 s | 3h09m wall | 10419.1M insts (0.94M insts/s) | 1.13 ms sim per wall s | work 80% | swap file 295 MiB written
+[15.27s sim] ROI +9.52 s | 3h09m wall | 10433.9M insts (0.94M insts/s) | 1.07 ms sim per wall s | work 80% | swap file 295 MiB written
+[15.28s sim] ROI +9.53 s | 3h09m wall | 10448.3M insts (0.94M insts/s) | 1.05 ms sim per wall s | work 80% | swap file 295 MiB written
+[15.30s sim] ROI +9.55 s | 3h10m wall | 10461.9M insts (0.93M insts/s) | 1.07 ms sim per wall s | work 81% | swap file 295 MiB written
+[15.32s sim] ROI +9.56 s | 3h10m wall | 10478.0M insts (0.91M insts/s) | 908 us sim per wall s | work 81% | swap file 295 MiB written
+[15.33s sim] ROI +9.58 s | 3h10m wall | 10493.1M insts (0.90M insts/s) | 808 us sim per wall s | work 81% | swap file 296 MiB written
+[15.34s sim] ROI +9.59 s | 3h10m wall | 10506.5M insts (0.88M insts/s) | 797 us sim per wall s | work 81% | swap file 297 MiB written
+[15.35s sim] ROI +9.60 s | 3h11m wall | 10519.2M insts (0.88M insts/s) | 830 us sim per wall s | work 81% | swap file 299 MiB written
+[15.37s sim] ROI +9.62 s | 3h11m wall | 10526.5M insts (0.95M insts/s) | 1.63 ms sim per wall s | work 81% | swap file 299 MiB written
+[15.39s sim] ROI +9.64 s | 3h11m wall | 10546.6M insts (0.94M insts/s) | 1.14 ms sim per wall s | work 81% | swap file 299 MiB written
+[15.41s sim] ROI +9.66 s | 3h11m wall | 10561.7M insts (0.94M insts/s) | 1.06 ms sim per wall s | work 82% | swap file 299 MiB written
+[15.42s sim] ROI +9.67 s | 3h12m wall | 10575.9M insts (0.94M insts/s) | 1.05 ms sim per wall s | work 82% | swap file 299 MiB written
+[15.44s sim] ROI +9.69 s | 3h12m wall | 10589.6M insts (0.93M insts/s) | 1.07 ms sim per wall s | work 82% | swap file 299 MiB written
+[15.45s sim] ROI +9.70 s | 3h12m wall | 10603.8M insts (0.94M insts/s) | 1.06 ms sim per wall s | work 82% | swap file 299 MiB written
+[15.47s sim] ROI +9.72 s | 3h12m wall | 10621.2M insts (0.89M insts/s) | 819 us sim per wall s | work 82% | swap file 300 MiB written
+[15.48s sim] ROI +9.73 s | 3h13m wall | 10633.6M insts (0.88M insts/s) | 867 us sim per wall s | work 82% | swap file 301 MiB written
+[15.50s sim] ROI +9.75 s | 3h13m wall | 10650.2M insts (0.89M insts/s) | 696 us sim per wall s | work 82% | swap file 302 MiB written
+[15.51s sim] ROI +9.76 s | 3h13m wall | 10659.7M insts (0.92M insts/s) | 1.01 ms sim per wall s | work 83% | swap file 303 MiB written
+[15.52s sim] ROI +9.77 s | 3h13m wall | 10669.9M insts (0.93M insts/s) | 1.38 ms sim per wall s | work 83% | swap file 303 MiB written
+[15.54s sim] ROI +9.79 s | 3h14m wall | 10687.5M insts (0.90M insts/s) | 1.05 ms sim per wall s | work 83% | swap file 303 MiB written
+[15.56s sim] ROI +9.81 s | 3h14m wall | 10701.4M insts (0.87M insts/s) | 986 us sim per wall s | work 83% | swap file 303 MiB written
+[15.57s sim] ROI +9.82 s | 3h14m wall | 10714.7M insts (0.93M insts/s) | 1.03 ms sim per wall s | work 83% | swap file 303 MiB written
+[15.59s sim] ROI +9.84 s | 3h14m wall | 10728.3M insts (0.90M insts/s) | 1.03 ms sim per wall s | work 83% | swap file 303 MiB written
+[15.60s sim] ROI +9.85 s | 3h15m wall | 10741.9M insts (0.93M insts/s) | 1.04 ms sim per wall s | work 84% | swap file 303 MiB written
+[15.62s sim] ROI +9.87 s | 3h15m wall | 10771.1M insts (1.01M insts/s) | 539 us sim per wall s | work 84% | swap file 304 MiB written
+[15.63s sim] ROI +9.88 s | 3h15m wall | 10787.2M insts (1.04M insts/s) | 524 us sim per wall s | work 84% | swap file 304 MiB written
+[15.64s sim] ROI +9.88 s | 3h16m wall | 10802.7M insts (1.07M insts/s) | 543 us sim per wall s | work 84% | swap file 305 MiB written
+[15.64s sim] ROI +9.89 s | 3h16m wall | 10818.8M insts (1.08M insts/s) | 544 us sim per wall s | work 84% | swap file 305 MiB written
+[15.65s sim] ROI +9.90 s | 3h16m wall | 10831.3M insts (0.93M insts/s) | 610 us sim per wall s | work 84% | swap file 306 MiB written
+[15.66s sim] ROI +9.91 s | 3h16m wall | 10842.4M insts (0.86M insts/s) | 708 us sim per wall s | work 84% | swap file 307 MiB written
+[15.67s sim] ROI +9.92 s | 3h16m wall | 10849.8M insts (0.92M insts/s) | 1.33 ms sim per wall s | work 84% | swap file 307 MiB written
+[15.69s sim] ROI +9.94 s | 3h17m wall | 10867.4M insts (0.91M insts/s) | 1.03 ms sim per wall s | work 84% | swap file 307 MiB written
+[15.71s sim] ROI +9.96 s | 3h17m wall | 10881.0M insts (0.92M insts/s) | 1.05 ms sim per wall s | work 84% | swap file 307 MiB written
+[15.72s sim] ROI +9.97 s | 3h17m wall | 10895.0M insts (0.74M insts/s) | 832 us sim per wall s | work 85% | swap file 307 MiB written
+[15.73s sim] ROI +9.98 s | 3h18m wall | 10909.5M insts (0.81M insts/s) | 703 us sim per wall s | work 85% | swap file 308 MiB written
+[15.75s sim] ROI +9.99 s | 3h18m wall | 10921.5M insts (0.84M insts/s) | 737 us sim per wall s | work 85% | swap file 309 MiB written
+[15.76s sim] ROI +10.01 s | 3h18m wall | 10933.1M insts (0.88M insts/s) | 843 us sim per wall s | work 85% | swap file 310 MiB written
+[15.77s sim] ROI +10.02 s | 3h18m wall | 10945.3M insts (0.87M insts/s) | 896 us sim per wall s | work 85% | swap file 311 MiB written
+[15.78s sim] ROI +10.03 s | 3h18m wall | 10952.8M insts (0.91M insts/s) | 1.62 ms sim per wall s | work 85% | swap file 311 MiB written
+[15.81s sim] ROI +10.06 s | 3h19m wall | 10973.1M insts (0.91M insts/s) | 1.09 ms sim per wall s | work 85% | swap file 311 MiB written
+[15.82s sim] ROI +10.07 s | 3h19m wall | 10987.4M insts (0.87M insts/s) | 1.01 ms sim per wall s | work 85% | swap file 311 MiB written
+[15.84s sim] ROI +10.09 s | 3h19m wall | 11000.8M insts (0.86M insts/s) | 966 us sim per wall s | work 86% | swap file 311 MiB written
+[15.85s sim] ROI +10.10 s | 3h20m wall | 11013.8M insts (0.88M insts/s) | 984 us sim per wall s | work 86% | swap file 311 MiB written
+[15.87s sim] ROI +10.12 s | 3h20m wall | 11026.7M insts (0.90M insts/s) | 1.02 ms sim per wall s | work 86% | swap file 311 MiB written
+[15.88s sim] ROI +10.13 s | 3h20m wall | 11051.8M insts (1.03M insts/s) | 632 us sim per wall s | work 86% | swap file 312 MiB written
+[15.89s sim] ROI +10.14 s | 3h21m wall | 11070.1M insts (1.03M insts/s) | 533 us sim per wall s | work 86% | swap file 312 MiB written
+[15.90s sim] ROI +10.15 s | 3h21m wall | 11086.4M insts (1.10M insts/s) | 537 us sim per wall s | work 86% | swap file 312 MiB written
+[15.91s sim] ROI +10.16 s | 3h21m wall | 11102.7M insts (1.09M insts/s) | 537 us sim per wall s | work 86% | swap file 312 MiB written
+[15.92s sim] ROI +10.17 s | 3h21m wall | 11114.1M insts (0.85M insts/s) | 604 us sim per wall s | work 86% | swap file 313 MiB written
+[15.93s sim] ROI +10.18 s | 3h22m wall | 11125.0M insts (0.84M insts/s) | 696 us sim per wall s | work 86% | swap file 314 MiB written
+[15.94s sim] ROI +10.19 s | 3h22m wall | 11137.1M insts (0.86M insts/s) | 737 us sim per wall s | work 86% | swap file 315 MiB written
+[15.95s sim] ROI +10.20 s | 3h22m wall | 11144.6M insts (0.93M insts/s) | 1.38 ms sim per wall s | work 86% | swap file 315 MiB written
+[15.97s sim] ROI +10.22 s | 3h22m wall | 11160.3M insts (0.93M insts/s) | 1.22 ms sim per wall s | work 86% | swap file 315 MiB written
+[15.99s sim] ROI +10.24 s | 3h22m wall | 11176.6M insts (0.93M insts/s) | 1.05 ms sim per wall s | work 87% | swap file 315 MiB written
+[16.00s sim] ROI +10.25 s | 3h23m wall | 11190.7M insts (0.94M insts/s) | 1.05 ms sim per wall s | work 87% | swap file 315 MiB written
+[16.02s sim] ROI +10.27 s | 3h23m wall | 11204.6M insts (0.94M insts/s) | 1.06 ms sim per wall s | work 87% | swap file 315 MiB written
+[16.03s sim] ROI +10.28 s | 3h23m wall | 11218.6M insts (0.93M insts/s) | 1.05 ms sim per wall s | work 87% | swap file 315 MiB written
+[16.05s sim] ROI +10.30 s | 3h24m wall | 11238.6M insts (0.99M insts/s) | 782 us sim per wall s | work 87% | swap file 316 MiB written
+[16.06s sim] ROI +10.31 s | 3h24m wall | 11262.6M insts (1.14M insts/s) | 560 us sim per wall s | work 87% | swap file 316 MiB written
+[16.07s sim] ROI +10.32 s | 3h24m wall | 11275.7M insts (1.00M insts/s) | 639 us sim per wall s | work 87% | swap file 316 MiB written
+[16.08s sim] ROI +10.33 s | 3h24m wall | 11286.4M insts (0.86M insts/s) | 772 us sim per wall s | work 87% | swap file 317 MiB written
+[16.09s sim] ROI +10.34 s | 3h25m wall | 11299.4M insts (0.89M insts/s) | 787 us sim per wall s | work 88% | swap file 318 MiB written
+[16.10s sim] ROI +10.35 s | 3h25m wall | 11311.7M insts (0.89M insts/s) | 852 us sim per wall s | work 88% | swap file 320 MiB written
+[16.12s sim] ROI +10.36 s | 3h25m wall | 11319.3M insts (0.93M insts/s) | 1.56 ms sim per wall s | work 88% | swap file 320 MiB written
+[16.14s sim] ROI +10.39 s | 3h25m wall | 11336.3M insts (0.93M insts/s) | 1.29 ms sim per wall s | work 88% | swap file 320 MiB written
+[16.16s sim] ROI +10.41 s | 3h26m wall | 11352.7M insts (0.91M insts/s) | 1.07 ms sim per wall s | work 88% | swap file 320 MiB written
+[16.17s sim] ROI +10.42 s | 3h26m wall | 11367.0M insts (0.93M insts/s) | 1.05 ms sim per wall s | work 88% | swap file 320 MiB written
+[16.19s sim] ROI +10.44 s | 3h26m wall | 11381.1M insts (0.94M insts/s) | 1.04 ms sim per wall s | work 89% | swap file 320 MiB written
+[16.21s sim] ROI +10.45 s | 3h26m wall | 11395.0M insts (0.93M insts/s) | 1.05 ms sim per wall s | work 89% | swap file 320 MiB written
+[16.22s sim] ROI +10.47 s | 3h27m wall | 11411.9M insts (0.90M insts/s) | 833 us sim per wall s | work 89% | swap file 320 MiB written
+[16.23s sim] ROI +10.48 s | 3h27m wall | 11428.3M insts (0.87M insts/s) | 664 us sim per wall s | work 89% | swap file 322 MiB written
+[16.24s sim] ROI +10.49 s | 3h27m wall | 11440.5M insts (0.88M insts/s) | 719 us sim per wall s | work 89% | swap file 323 MiB written
+[16.25s sim] ROI +10.50 s | 3h27m wall | 11449.3M insts (0.89M insts/s) | 1.10 ms sim per wall s | work 89% | swap file 324 MiB written
+[16.27s sim] ROI +10.52 s | 3h28m wall | 11460.7M insts (0.93M insts/s) | 1.34 ms sim per wall s | work 89% | swap file 324 MiB written
+[16.29s sim] ROI +10.54 s | 3h28m wall | 11478.2M insts (0.94M insts/s) | 1.08 ms sim per wall s | work 90% | swap file 324 MiB written
+[16.31s sim] ROI +10.56 s | 3h28m wall | 11492.5M insts (0.94M insts/s) | 1.06 ms sim per wall s | work 90% | swap file 324 MiB written
+[16.32s sim] ROI +10.57 s | 3h28m wall | 11506.7M insts (0.94M insts/s) | 1.05 ms sim per wall s | work 90% | swap file 324 MiB written
+[16.34s sim] ROI +10.59 s | 3h29m wall | 11520.9M insts (0.94M insts/s) | 1.05 ms sim per wall s | work 90% | swap file 324 MiB written
+[16.35s sim] ROI +10.60 s | 3h29m wall | 11536.0M insts (0.90M insts/s) | 934 us sim per wall s | work 90% | swap file 324 MiB written
+[16.37s sim] ROI +10.62 s | 3h29m wall | 11552.7M insts (0.89M insts/s) | 743 us sim per wall s | work 90% | swap file 326 MiB written
+[16.38s sim] ROI +10.63 s | 3h29m wall | 11565.9M insts (0.87M insts/s) | 737 us sim per wall s | work 90% | swap file 327 MiB written
+[16.39s sim] ROI +10.64 s | 3h30m wall | 11576.1M insts (0.89M insts/s) | 966 us sim per wall s | work 91% | swap file 328 MiB written
+[16.41s sim] ROI +10.65 s | 3h30m wall | 11584.9M insts (0.93M insts/s) | 1.53 ms sim per wall s | work 91% | swap file 328 MiB written
+[16.43s sim] ROI +10.68 s | 3h30m wall | 11604.1M insts (0.93M insts/s) | 1.12 ms sim per wall s | work 91% | swap file 328 MiB written
+[16.45s sim] ROI +10.69 s | 3h30m wall | 11618.9M insts (0.94M insts/s) | 1.06 ms sim per wall s | work 91% | swap file 328 MiB written
+[16.46s sim] ROI +10.71 s | 3h31m wall | 11633.1M insts (0.93M insts/s) | 1.04 ms sim per wall s | work 91% | swap file 328 MiB written
+[16.48s sim] ROI +10.73 s | 3h31m wall | 11647.2M insts (0.94M insts/s) | 1.05 ms sim per wall s | work 92% | swap file 328 MiB written
+[16.49s sim] ROI +10.74 s | 3h31m wall | 11661.3M insts (0.94M insts/s) | 1.05 ms sim per wall s | work 92% | swap file 328 MiB written
+[16.51s sim] ROI +10.76 s | 3h31m wall | 11683.3M insts (1.07M insts/s) | 764 us sim per wall s | work 92% | swap file 328 MiB written
+[16.52s sim] ROI +10.77 s | 3h32m wall | 11698.4M insts (1.06M insts/s) | 805 us sim per wall s | work 92% | swap file 328 MiB written
+[16.53s sim] ROI +10.78 s | 3h32m wall | 11710.5M insts (0.92M insts/s) | 915 us sim per wall s | work 92% | swap file 328 MiB written
+[16.55s sim] ROI +10.79 s | 3h32m wall | 11731.8M insts (0.94M insts/s) | 603 us sim per wall s | work 92% | swap file 330 MiB written
+[16.55s sim] ROI +10.80 s | 3h33m wall | 11747.3M insts (0.94M insts/s) | 549 us sim per wall s | work 92% | swap file 331 MiB written
+[16.56s sim] ROI +10.81 s | 3h33m wall | 11761.4M insts (0.99M insts/s) | 576 us sim per wall s | work 92% | swap file 332 MiB written
+[16.57s sim] ROI +10.82 s | 3h33m wall | 11777.5M insts (1.15M insts/s) | 616 us sim per wall s | work 92% | swap file 332 MiB written
+[16.58s sim] ROI +10.83 s | 3h33m wall | 11794.0M insts (1.15M insts/s) | 640 us sim per wall s | work 92% | swap file 332 MiB written
+[16.59s sim] ROI +10.84 s | 3h34m wall | 11811.1M insts (1.15M insts/s) | 647 us sim per wall s | work 92% | swap file 332 MiB written
+[16.60s sim] ROI +10.85 s | 3h34m wall | 11828.8M insts (1.15M insts/s) | 630 us sim per wall s | work 92% | swap file 332 MiB written
+[16.61s sim] ROI +10.86 s | 3h34m wall | 11846.1M insts (1.14M insts/s) | 621 us sim per wall s | work 92% | swap file 332 MiB written
+[16.62s sim] ROI +10.87 s | 3h34m wall | 11863.0M insts (1.14M insts/s) | 628 us sim per wall s | work 92% | swap file 332 MiB written
+[16.63s sim] ROI +10.88 s | 3h35m wall | 11880.2M insts (1.14M insts/s) | 630 us sim per wall s | work 92% | swap file 332 MiB written
+[16.64s sim] ROI +10.89 s | 3h35m wall | 11897.6M insts (1.14M insts/s) | 619 us sim per wall s | work 92% | swap file 332 MiB written
+[16.65s sim] ROI +10.90 s | 3h35m wall | 11914.9M insts (1.15M insts/s) | 613 us sim per wall s | work 92% | swap file 332 MiB written
+[16.66s sim] ROI +10.91 s | 3h35m wall | 11931.5M insts (1.13M insts/s) | 627 us sim per wall s | work 92% | swap file 332 MiB written
+[16.67s sim] ROI +10.91 s | 3h36m wall | 11948.1M insts (1.13M insts/s) | 643 us sim per wall s | work 92% | swap file 332 MiB written
+[16.67s sim] ROI +10.92 s | 3h36m wall | 11965.1M insts (0.99M insts/s) | 559 us sim per wall s | work 92% | swap file 333 MiB written
+[16.68s sim] ROI +10.93 s | 3h36m wall | 11979.5M insts (0.99M insts/s) | 581 us sim per wall s | work 92% | swap file 334 MiB written
+[16.69s sim] ROI +10.94 s | 3h36m wall | 11994.7M insts (0.98M insts/s) | 564 us sim per wall s | work 92% | swap file 335 MiB written
+[16.70s sim] ROI +10.95 s | 3h37m wall | 12009.5M insts (0.98M insts/s) | 558 us sim per wall s | work 92% | swap file 336 MiB written
+[16.71s sim] ROI +10.96 s | 3h37m wall | 12023.2M insts (1.08M insts/s) | 658 us sim per wall s | work 92% | swap file 336 MiB written
+[16.72s sim] ROI +10.97 s | 3h37m wall | 12039.9M insts (1.14M insts/s) | 677 us sim per wall s | work 92% | swap file 336 MiB written
+[16.73s sim] ROI +10.98 s | 3h37m wall | 12057.2M insts (1.14M insts/s) | 668 us sim per wall s | work 92% | swap file 336 MiB written
+[16.74s sim] ROI +10.99 s | 3h38m wall | 12075.5M insts (1.15M insts/s) | 627 us sim per wall s | work 92% | swap file 336 MiB written
+[16.75s sim] ROI +11.00 s | 3h38m wall | 12092.6M insts (1.15M insts/s) | 632 us sim per wall s | work 92% | swap file 336 MiB written
+[16.76s sim] ROI +11.01 s | 3h38m wall | 12110.3M insts (1.14M insts/s) | 613 us sim per wall s | work 92% | swap file 336 MiB written
+[16.77s sim] ROI +11.02 s | 3h38m wall | 12127.3M insts (1.09M insts/s) | 586 us sim per wall s | work 92% | swap file 336 MiB written
+[16.78s sim] ROI +11.02 s | 3h39m wall | 12143.8M insts (1.09M insts/s) | 584 us sim per wall s | work 92% | swap file 336 MiB written
+[16.78s sim] ROI +11.03 s | 3h39m wall | 12160.0M insts (1.12M insts/s) | 604 us sim per wall s | work 92% | swap file 336 MiB written
+[16.79s sim] ROI +11.04 s | 3h39m wall | 12177.0M insts (1.14M insts/s) | 607 us sim per wall s | work 92% | swap file 336 MiB written
+[16.80s sim] ROI +11.05 s | 3h39m wall | 12193.6M insts (1.13M insts/s) | 620 us sim per wall s | work 92% | swap file 336 MiB written
+[16.81s sim] ROI +11.06 s | 3h40m wall | 12211.0M insts (1.10M insts/s) | 589 us sim per wall s | work 92% | swap file 336 MiB written
+[16.82s sim] ROI +11.07 s | 3h40m wall | 12227.3M insts (1.10M insts/s) | 595 us sim per wall s | work 92% | swap file 336 MiB written
+[16.83s sim] ROI +11.08 s | 3h40m wall | 12243.9M insts (1.14M insts/s) | 614 us sim per wall s | work 92% | swap file 336 MiB written
+[16.84s sim] ROI +11.09 s | 3h40m wall | 12260.9M insts (1.13M insts/s) | 609 us sim per wall s | work 92% | swap file 336 MiB written
+[16.85s sim] ROI +11.10 s | 3h41m wall | 12277.9M insts (1.11M insts/s) | 592 us sim per wall s | work 92% | swap file 336 MiB written
+[16.86s sim] ROI +11.11 s | 3h41m wall | 12294.4M insts (1.12M insts/s) | 603 us sim per wall s | work 92% | swap file 336 MiB written
+[16.87s sim] ROI +11.12 s | 3h41m wall | 12311.2M insts (1.13M insts/s) | 609 us sim per wall s | work 92% | swap file 336 MiB written
+[16.88s sim] ROI +11.12 s | 3h41m wall | 12328.0M insts (1.13M insts/s) | 612 us sim per wall s | work 92% | swap file 336 MiB written
+[16.88s sim] ROI +11.13 s | 3h42m wall | 12344.8M insts (1.13M insts/s) | 620 us sim per wall s | work 92% | swap file 336 MiB written
+[16.89s sim] ROI +11.14 s | 3h42m wall | 12362.2M insts (1.13M insts/s) | 601 us sim per wall s | work 92% | swap file 336 MiB written
+[16.90s sim] ROI +11.15 s | 3h42m wall | 12378.5M insts (1.11M insts/s) | 614 us sim per wall s | work 92% | swap file 336 MiB written
+[16.91s sim] ROI +11.16 s | 3h42m wall | 12395.5M insts (1.12M insts/s) | 607 us sim per wall s | work 92% | swap file 336 MiB written
+[16.92s sim] ROI +11.17 s | 3h43m wall | 12412.4M insts (1.12M insts/s) | 606 us sim per wall s | work 92% | swap file 336 MiB written
+[16.93s sim] ROI +11.18 s | 3h43m wall | 12428.5M insts (1.07M insts/s) | 606 us sim per wall s | work 92% | swap file 336 MiB written
+[16.94s sim] ROI +11.19 s | 3h43m wall | 12446.5M insts (1.11M insts/s) | 559 us sim per wall s | work 92% | swap file 337 MiB written
+[16.95s sim] ROI +11.20 s | 3h43m wall | 12463.5M insts (1.14M insts/s) | 564 us sim per wall s | work 92% | swap file 337 MiB written
+[16.96s sim] ROI +11.21 s | 3h44m wall | 12479.5M insts (1.02M insts/s) | 537 us sim per wall s | work 92% | swap file 338 MiB written
+[16.96s sim] ROI +11.21 s | 3h44m wall | 12493.6M insts (0.98M insts/s) | 561 us sim per wall s | work 92% | swap file 338 MiB written
+[16.97s sim] ROI +11.22 s | 3h44m wall | 12508.9M insts (1.00M insts/s) | 549 us sim per wall s | work 92% | swap file 339 MiB written
+[16.98s sim] ROI +11.23 s | 3h44m wall | 12521.9M insts (0.95M insts/s) | 599 us sim per wall s | work 92% | swap file 340 MiB written
+[16.99s sim] ROI +11.24 s | 3h45m wall | 12537.6M insts (1.10M insts/s) | 632 us sim per wall s | work 92% | swap file 341 MiB written
+[17.00s sim] ROI +11.25 s | 3h45m wall | 12553.1M insts (1.13M insts/s) | 689 us sim per wall s | work 92% | swap file 341 MiB written
+[17.01s sim] ROI +11.26 s | 3h45m wall | 12569.9M insts (1.13M insts/s) | 699 us sim per wall s | work 92% | swap file 341 MiB written
+[17.02s sim] ROI +11.27 s | 3h45m wall | 12588.3M insts (1.13M insts/s) | 646 us sim per wall s | work 92% | swap file 341 MiB written
+[17.03s sim] ROI +11.28 s | 3h46m wall | 12606.3M insts (1.15M insts/s) | 618 us sim per wall s | work 92% | swap file 341 MiB written
+[17.04s sim] ROI +11.29 s | 3h46m wall | 12623.6M insts (1.14M insts/s) | 612 us sim per wall s | work 92% | swap file 341 MiB written
+[17.05s sim] ROI +11.30 s | 3h46m wall | 12640.6M insts (1.14M insts/s) | 612 us sim per wall s | work 92% | swap file 341 MiB written
+[17.06s sim] ROI +11.31 s | 3h46m wall | 12657.5M insts (1.13M insts/s) | 616 us sim per wall s | work 92% | swap file 341 MiB written
+[17.07s sim] ROI +11.32 s | 3h47m wall | 12674.9M insts (1.14M insts/s) | 606 us sim per wall s | work 92% | swap file 341 MiB written
+[17.08s sim] ROI +11.32 s | 3h47m wall | 12691.8M insts (1.13M insts/s) | 605 us sim per wall s | work 92% | swap file 341 MiB written
+[17.08s sim] ROI +11.33 s | 3h47m wall | 12708.4M insts (1.15M insts/s) | 625 us sim per wall s | work 92% | swap file 341 MiB written
+[17.09s sim] ROI +11.34 s | 3h47m wall | 12725.9M insts (1.13M insts/s) | 608 us sim per wall s | work 92% | swap file 341 MiB written
+[17.10s sim] ROI +11.35 s | 3h48m wall | 12742.7M insts (1.09M insts/s) | 589 us sim per wall s | work 92% | swap file 341 MiB written
+[17.11s sim] ROI +11.36 s | 3h48m wall | 12759.1M insts (1.10M insts/s) | 595 us sim per wall s | work 92% | swap file 341 MiB written
+[17.12s sim] ROI +11.37 s | 3h48m wall | 12775.3M insts (1.11M insts/s) | 609 us sim per wall s | work 92% | swap file 341 MiB written
+[17.13s sim] ROI +11.38 s | 3h48m wall | 12792.1M insts (1.14M insts/s) | 625 us sim per wall s | work 92% | swap file 341 MiB written
+[17.14s sim] ROI +11.39 s | 3h49m wall | 12809.6M insts (1.12M insts/s) | 601 us sim per wall s | work 92% | swap file 341 MiB written
+[17.15s sim] ROI +11.40 s | 3h49m wall | 12826.1M insts (1.10M insts/s) | 602 us sim per wall s | work 92% | swap file 341 MiB written
+[17.16s sim] ROI +11.41 s | 3h49m wall | 12842.5M insts (1.13M insts/s) | 620 us sim per wall s | work 92% | swap file 341 MiB written
+[17.17s sim] ROI +11.42 s | 3h49m wall | 12859.8M insts (1.11M insts/s) | 596 us sim per wall s | work 92% | swap file 341 MiB written
+[17.18s sim] ROI +11.42 s | 3h50m wall | 12876.4M insts (1.09M insts/s) | 587 us sim per wall s | work 92% | swap file 341 MiB written
+[17.18s sim] ROI +11.43 s | 3h50m wall | 12892.7M insts (1.10M insts/s) | 590 us sim per wall s | work 92% | swap file 341 MiB written
+[17.19s sim] ROI +11.44 s | 3h50m wall | 12908.6M insts (1.02M insts/s) | 568 us sim per wall s | work 92% | swap file 341 MiB written
+[17.20s sim] ROI +11.45 s | 3h50m wall | 12924.4M insts (1.00M insts/s) | 539 us sim per wall s | work 92% | swap file 342 MiB written
+[17.21s sim] ROI +11.46 s | 3h51m wall | 12939.7M insts (0.93M insts/s) | 496 us sim per wall s | work 92% | swap file 343 MiB written
+[17.22s sim] ROI +11.47 s | 3h51m wall | 12953.8M insts (0.95M insts/s) | 502 us sim per wall s | work 92% | swap file 344 MiB written
+[17.22s sim] ROI +11.47 s | 3h51m wall | 12967.3M insts (0.92M insts/s) | 514 us sim per wall s | work 92% | swap file 345 MiB written
+[17.23s sim] ROI +11.48 s | 3h51m wall | 12979.2M insts (1.07M insts/s) | 694 us sim per wall s | work 92% | swap file 345 MiB written
+[17.24s sim] ROI +11.49 s | 3h52m wall | 12994.8M insts (1.13M insts/s) | 755 us sim per wall s | work 92% | swap file 345 MiB written
+[17.25s sim] ROI +11.50 s | 3h52m wall | 13015.2M insts (1.13M insts/s) | 631 us sim per wall s | work 92% | swap file 345 MiB written
+[17.26s sim] ROI +11.51 s | 3h52m wall | 13032.4M insts (1.14M insts/s) | 623 us sim per wall s | work 92% | swap file 345 MiB written
+[17.27s sim] ROI +11.52 s | 3h52m wall | 13049.6M insts (1.13M insts/s) | 613 us sim per wall s | work 92% | swap file 345 MiB written
+[17.28s sim] ROI +11.53 s | 3h53m wall | 13066.8M insts (1.14M insts/s) | 610 us sim per wall s | work 92% | swap file 345 MiB written
+[17.29s sim] ROI +11.54 s | 3h53m wall | 13083.5M insts (1.14M insts/s) | 621 us sim per wall s | work 92% | swap file 345 MiB written
+[17.30s sim] ROI +11.55 s | 3h53m wall | 13100.7M insts (1.08M insts/s) | 584 us sim per wall s | work 92% | swap file 345 MiB written
+[17.31s sim] ROI +11.56 s | 3h53m wall | 13116.7M insts (1.09M insts/s) | 595 us sim per wall s | work 92% | swap file 345 MiB written
+[17.32s sim] ROI +11.57 s | 3h54m wall | 13133.1M insts (1.11M insts/s) | 606 us sim per wall s | work 92% | swap file 345 MiB written
+[17.33s sim] ROI +11.58 s | 3h54m wall | 13150.1M insts (1.15M insts/s) | 615 us sim per wall s | work 92% | swap file 345 MiB written
+[17.34s sim] ROI +11.59 s | 3h54m wall | 13165.8M insts (0.96M insts/s) | 568 us sim per wall s | work 92% | swap file 346 MiB written
+[17.35s sim] ROI +11.59 s | 3h54m wall | 13180.2M insts (0.90M insts/s) | 531 us sim per wall s | work 92% | swap file 347 MiB written
+[17.35s sim] ROI +11.60 s | 3h55m wall | 13193.4M insts (0.92M insts/s) | 560 us sim per wall s | work 92% | swap file 348 MiB written
+[17.36s sim] ROI +11.61 s | 3h55m wall | 13207.0M insts (0.96M insts/s) | 591 us sim per wall s | work 92% | swap file 349 MiB written
+[17.37s sim] ROI +11.62 s | 3h55m wall | 13220.0M insts (1.08M insts/s) | 735 us sim per wall s | work 92% | swap file 349 MiB written
+[17.38s sim] ROI +11.63 s | 3h55m wall | 13237.6M insts (1.09M insts/s) | 685 us sim per wall s | work 92% | swap file 349 MiB written
+[17.39s sim] ROI +11.64 s | 3h56m wall | 13256.1M insts (1.10M insts/s) | 611 us sim per wall s | work 92% | swap file 349 MiB written
+[17.40s sim] ROI +11.65 s | 3h56m wall | 13272.7M insts (1.10M insts/s) | 607 us sim per wall s | work 92% | swap file 349 MiB written
+[17.41s sim] ROI +11.66 s | 3h56m wall | 13289.1M insts (1.10M insts/s) | 613 us sim per wall s | work 92% | swap file 349 MiB written
+[17.42s sim] ROI +11.67 s | 3h56m wall | 13305.9M insts (1.10M insts/s) | 602 us sim per wall s | work 92% | swap file 349 MiB written
+[17.43s sim] ROI +11.68 s | 3h57m wall | 13322.8M insts (1.12M insts/s) | 602 us sim per wall s | work 92% | swap file 349 MiB written
+[17.44s sim] ROI +11.69 s | 3h57m wall | 13339.5M insts (1.13M insts/s) | 610 us sim per wall s | work 92% | swap file 349 MiB written
+[17.45s sim] ROI +11.70 s | 3h57m wall | 13356.2M insts (1.10M insts/s) | 600 us sim per wall s | work 92% | swap file 349 MiB written
+[17.46s sim] ROI +11.70 s | 3h57m wall | 13372.6M insts (1.09M insts/s) | 600 us sim per wall s | work 92% | swap file 349 MiB written
+[17.46s sim] ROI +11.71 s | 3h58m wall | 13389.1M insts (1.10M insts/s) | 597 us sim per wall s | work 92% | swap file 349 MiB written
+[17.47s sim] ROI +11.72 s | 3h58m wall | 13405.8M insts (1.12M insts/s) | 603 us sim per wall s | work 92% | swap file 349 MiB written
+[17.48s sim] ROI +11.73 s | 3h58m wall | 13422.5M insts (1.10M insts/s) | 594 us sim per wall s | work 92% | swap file 349 MiB written
+[17.49s sim] ROI +11.74 s | 3h58m wall | 13439.1M insts (1.08M insts/s) | 581 us sim per wall s | work 92% | swap file 349 MiB written
+[17.50s sim] ROI +11.75 s | 3h59m wall | 13455.0M insts (1.09M insts/s) | 600 us sim per wall s | work 92% | swap file 349 MiB written
+[17.51s sim] ROI +11.76 s | 3h59m wall | 13471.5M insts (1.12M insts/s) | 612 us sim per wall s | work 92% | swap file 349 MiB written
+[17.52s sim] ROI +11.77 s | 3h59m wall | 13488.2M insts (1.08M insts/s) | 593 us sim per wall s | work 92% | swap file 349 MiB written
+[17.53s sim] ROI +11.78 s | 3h59m wall | 13504.4M insts (1.12M insts/s) | 614 us sim per wall s | work 92% | swap file 349 MiB written
+[17.54s sim] ROI +11.79 s | 4h00m wall | 13520.2M insts (0.98M insts/s) | 571 us sim per wall s | work 92% | swap file 350 MiB written
+[17.54s sim] ROI +11.79 s | 4h00m wall | 13535.2M insts (0.96M insts/s) | 550 us sim per wall s | work 92% | swap file 351 MiB written
+[17.55s sim] ROI +11.80 s | 4h00m wall | 13549.7M insts (0.98M insts/s) | 561 us sim per wall s | work 92% | swap file 352 MiB written
+[17.56s sim] ROI +11.81 s | 4h00m wall | 13562.8M insts (0.92M insts/s) | 594 us sim per wall s | work 92% | swap file 353 MiB written
+[17.57s sim] ROI +11.82 s | 4h01m wall | 13579.0M insts (1.07M insts/s) | 587 us sim per wall s | work 92% | swap file 353 MiB written
+[17.58s sim] ROI +11.83 s | 4h01m wall | 13593.0M insts (1.08M insts/s) | 682 us sim per wall s | work 92% | swap file 353 MiB written
+[17.59s sim] ROI +11.84 s | 4h01m wall | 13610.4M insts (1.11M insts/s) | 650 us sim per wall s | work 92% | swap file 353 MiB written
+[17.60s sim] ROI +11.85 s | 4h01m wall | 13628.1M insts (1.08M insts/s) | 592 us sim per wall s | work 92% | swap file 353 MiB written
+[17.61s sim] ROI +11.86 s | 4h02m wall | 13644.4M insts (1.12M insts/s) | 608 us sim per wall s | work 92% | swap file 353 MiB written
+[17.62s sim] ROI +11.87 s | 4h02m wall | 13661.3M insts (1.12M insts/s) | 607 us sim per wall s | work 92% | swap file 353 MiB written
+[17.63s sim] ROI +11.88 s | 4h02m wall | 13677.8M insts (1.07M insts/s) | 592 us sim per wall s | work 92% | swap file 353 MiB written
+[17.64s sim] ROI +11.88 s | 4h02m wall | 13694.2M insts (1.12M insts/s) | 603 us sim per wall s | work 92% | swap file 353 MiB written
+[17.64s sim] ROI +11.89 s | 4h03m wall | 13711.0M insts (1.11M insts/s) | 597 us sim per wall s | work 92% | swap file 353 MiB written
+[17.65s sim] ROI +11.90 s | 4h03m wall | 13727.4M insts (1.12M insts/s) | 607 us sim per wall s | work 92% | swap file 353 MiB written
+[17.66s sim] ROI +11.91 s | 4h03m wall | 13744.2M insts (1.12M insts/s) | 608 us sim per wall s | work 92% | swap file 353 MiB written
+[17.67s sim] ROI +11.92 s | 4h03m wall | 13760.6M insts (1.09M insts/s) | 608 us sim per wall s | work 92% | swap file 353 MiB written
+[17.68s sim] ROI +11.93 s | 4h04m wall | 13777.3M insts (1.09M insts/s) | 593 us sim per wall s | work 92% | swap file 353 MiB written
+[17.69s sim] ROI +11.94 s | 4h04m wall | 13794.0M insts (1.11M insts/s) | 592 us sim per wall s | work 92% | swap file 353 MiB written
+[17.70s sim] ROI +11.95 s | 4h04m wall | 13810.3M insts (1.13M insts/s) | 618 us sim per wall s | work 92% | swap file 353 MiB written
+[17.71s sim] ROI +11.96 s | 4h04m wall | 13827.2M insts (1.11M insts/s) | 604 us sim per wall s | work 92% | swap file 353 MiB written
+[17.72s sim] ROI +11.97 s | 4h05m wall | 13844.0M insts (1.11M insts/s) | 603 us sim per wall s | work 92% | swap file 353 MiB written
+[17.73s sim] ROI +11.98 s | 4h05m wall | 13860.8M insts (1.00M insts/s) | 539 us sim per wall s | work 92% | swap file 354 MiB written
+[17.73s sim] ROI +11.98 s | 4h05m wall | 13874.4M insts (0.92M insts/s) | 547 us sim per wall s | work 92% | swap file 355 MiB written
+[17.74s sim] ROI +11.99 s | 4h05m wall | 13888.2M insts (0.92M insts/s) | 544 us sim per wall s | work 92% | swap file 356 MiB written
+[17.75s sim] ROI +12.00 s | 4h06m wall | 13901.2M insts (0.91M insts/s) | 569 us sim per wall s | work 92% | swap file 357 MiB written
+[17.76s sim] ROI +12.01 s | 4h06m wall | 13914.4M insts (1.00M insts/s) | 645 us sim per wall s | work 92% | swap file 358 MiB written
+[17.77s sim] ROI +12.02 s | 4h06m wall | 13929.0M insts (1.12M insts/s) | 746 us sim per wall s | work 92% | swap file 358 MiB written
+[17.78s sim] ROI +12.03 s | 4h06m wall | 13947.2M insts (1.10M insts/s) | 679 us sim per wall s | work 92% | swap file 358 MiB written
+[17.79s sim] ROI +12.04 s | 4h07m wall | 13964.4M insts (1.11M insts/s) | 658 us sim per wall s | work 92% | swap file 358 MiB written
+[17.80s sim] ROI +12.05 s | 4h07m wall | 13981.1M insts (1.10M insts/s) | 650 us sim per wall s | work 92% | swap file 358 MiB written
+[17.81s sim] ROI +12.06 s | 4h07m wall | 13998.4M insts (1.10M insts/s) | 622 us sim per wall s | work 92% | swap file 358 MiB written
+[17.82s sim] ROI +12.07 s | 4h07m wall | 14015.4M insts (1.11M insts/s) | 607 us sim per wall s | work 92% | swap file 358 MiB written
+[17.83s sim] ROI +12.08 s | 4h08m wall | 14032.7M insts (1.11M insts/s) | 586 us sim per wall s | work 93% | swap file 358 MiB written
+[17.84s sim] ROI +12.09 s | 4h08m wall | 14048.4M insts (1.01M insts/s) | 566 us sim per wall s | work 93% | swap file 358 MiB written
+[17.85s sim] ROI +12.09 s | 4h08m wall | 14063.2M insts (0.94M insts/s) | 538 us sim per wall s | work 93% | swap file 359 MiB written
+[17.85s sim] ROI +12.10 s | 4h08m wall | 14076.3M insts (0.87M insts/s) | 537 us sim per wall s | work 93% | swap file 360 MiB written
+[17.86s sim] ROI +12.11 s | 4h09m wall | 14089.5M insts (0.93M insts/s) | 565 us sim per wall s | work 93% | swap file 361 MiB written
+[17.87s sim] ROI +12.12 s | 4h09m wall | 14102.5M insts (0.93M insts/s) | 609 us sim per wall s | work 93% | swap file 362 MiB written
+[17.88s sim] ROI +12.13 s | 4h09m wall | 14116.7M insts (1.08M insts/s) | 696 us sim per wall s | work 93% | swap file 362 MiB written
+[17.89s sim] ROI +12.14 s | 4h09m wall | 14134.4M insts (1.09M insts/s) | 644 us sim per wall s | work 93% | swap file 362 MiB written
+[17.90s sim] ROI +12.15 s | 4h10m wall | 14150.5M insts (1.10M insts/s) | 659 us sim per wall s | work 93% | swap file 362 MiB written
+[17.91s sim] ROI +12.16 s | 4h10m wall | 14168.8M insts (1.12M insts/s) | 607 us sim per wall s | work 93% | swap file 362 MiB written
+[17.92s sim] ROI +12.17 s | 4h10m wall | 14185.2M insts (1.12M insts/s) | 623 us sim per wall s | work 93% | swap file 362 MiB written
+[17.93s sim] ROI +12.18 s | 4h10m wall | 14201.6M insts (1.10M insts/s) | 623 us sim per wall s | work 93% | swap file 362 MiB written
+[17.94s sim] ROI +12.19 s | 4h11m wall | 14218.7M insts (1.13M insts/s) | 620 us sim per wall s | work 93% | swap file 362 MiB written
+[17.95s sim] ROI +12.20 s | 4h11m wall | 14235.9M insts (1.11M insts/s) | 599 us sim per wall s | work 93% | swap file 362 MiB written
+[17.95s sim] ROI +12.20 s | 4h11m wall | 14252.1M insts (1.12M insts/s) | 621 us sim per wall s | work 93% | swap file 362 MiB written
+[17.96s sim] ROI +12.21 s | 4h11m wall | 14269.1M insts (1.12M insts/s) | 610 us sim per wall s | work 93% | swap file 362 MiB written
+[17.97s sim] ROI +12.22 s | 4h12m wall | 14285.9M insts (1.12M insts/s) | 614 us sim per wall s | work 93% | swap file 362 MiB written
+[17.98s sim] ROI +12.23 s | 4h12m wall | 14302.7M insts (1.12M insts/s) | 612 us sim per wall s | work 93% | swap file 362 MiB written
+[17.99s sim] ROI +12.24 s | 4h12m wall | 14319.3M insts (1.11M insts/s) | 614 us sim per wall s | work 93% | swap file 362 MiB written
+[18.00s sim] ROI +12.25 s | 4h12m wall | 14336.4M insts (1.13M insts/s) | 610 us sim per wall s | work 93% | swap file 362 MiB written
+[18.01s sim] ROI +12.26 s | 4h13m wall | 14353.3M insts (1.12M insts/s) | 609 us sim per wall s | work 93% | swap file 362 MiB written
+[18.02s sim] ROI +12.27 s | 4h13m wall | 14367.8M insts (1.08M insts/s) | 676 us sim per wall s | work 93% | swap file 362 MiB written
+[18.03s sim] ROI +12.28 s | 4h13m wall | 14386.3M insts (1.11M insts/s) | 608 us sim per wall s | work 93% | swap file 362 MiB written
+[18.04s sim] ROI +12.29 s | 4h13m wall | 14403.4M insts (1.11M insts/s) | 594 us sim per wall s | work 93% | swap file 362 MiB written
+[18.05s sim] ROI +12.30 s | 4h14m wall | 14419.7M insts (1.10M insts/s) | 600 us sim per wall s | work 93% | swap file 362 MiB written
+[18.06s sim] ROI +12.31 s | 4h14m wall | 14436.2M insts (1.12M insts/s) | 615 us sim per wall s | work 93% | swap file 362 MiB written
+[18.07s sim] ROI +12.32 s | 4h14m wall | 14452.8M insts (1.09M insts/s) | 604 us sim per wall s | work 93% | swap file 362 MiB written
+[18.07s sim] ROI +12.32 s | 4h14m wall | 14469.1M insts (1.08M insts/s) | 598 us sim per wall s | work 93% | swap file 362 MiB written
+[18.08s sim] ROI +12.33 s | 4h15m wall | 14484.1M insts (0.93M insts/s) | 555 us sim per wall s | work 93% | swap file 363 MiB written
+[18.09s sim] ROI +12.34 s | 4h15m wall | 14496.8M insts (0.89M insts/s) | 584 us sim per wall s | work 93% | swap file 364 MiB written
+[18.10s sim] ROI +12.35 s | 4h15m wall | 14510.9M insts (0.92M insts/s) | 573 us sim per wall s | work 93% | swap file 365 MiB written
+[18.11s sim] ROI +12.36 s | 4h15m wall | 14523.5M insts (0.95M insts/s) | 643 us sim per wall s | work 93% | swap file 366 MiB written
+[18.12s sim] ROI +12.37 s | 4h16m wall | 14538.2M insts (1.13M insts/s) | 743 us sim per wall s | work 93% | swap file 366 MiB written
+[18.13s sim] ROI +12.38 s | 4h16m wall | 14553.0M insts (1.12M insts/s) | 838 us sim per wall s | work 93% | swap file 366 MiB written
+[18.14s sim] ROI +12.39 s | 4h16m wall | 14576.0M insts (1.13M insts/s) | 618 us sim per wall s | work 93% | swap file 366 MiB written
+[18.15s sim] ROI +12.40 s | 4h16m wall | 14592.6M insts (1.13M insts/s) | 633 us sim per wall s | work 93% | swap file 366 MiB written
+[18.16s sim] ROI +12.41 s | 4h17m wall | 14609.6M insts (1.12M insts/s) | 629 us sim per wall s | work 93% | swap file 366 MiB written
+[18.17s sim] ROI +12.42 s | 4h17m wall | 14626.9M insts (1.14M insts/s) | 619 us sim per wall s | work 93% | swap file 366 MiB written
+[18.18s sim] ROI +12.43 s | 4h17m wall | 14643.9M insts (1.11M insts/s) | 606 us sim per wall s | work 93% | swap file 366 MiB written
+[18.19s sim] ROI +12.44 s | 4h17m wall | 14660.4M insts (1.02M insts/s) | 566 us sim per wall s | work 93% | swap file 367 MiB written
+[18.20s sim] ROI +12.45 s | 4h18m wall | 14677.7M insts (1.13M insts/s) | 553 us sim per wall s | work 93% | swap file 367 MiB written
+[18.21s sim] ROI +12.46 s | 4h18m wall | 14690.9M insts (0.99M insts/s) | 618 us sim per wall s | work 93% | swap file 368 MiB written
+[18.22s sim] ROI +12.46 s | 4h18m wall | 14705.9M insts (0.96M insts/s) | 592 us sim per wall s | work 93% | swap file 369 MiB written
+[18.22s sim] ROI +12.47 s | 4h18m wall | 14720.6M insts (0.94M insts/s) | 571 us sim per wall s | work 93% | swap file 370 MiB written
+[18.23s sim] ROI +12.48 s | 4h19m wall | 14734.4M insts (0.99M insts/s) | 612 us sim per wall s | work 93% | swap file 371 MiB written
+[18.24s sim] ROI +12.49 s | 4h19m wall | 14748.1M insts (1.12M insts/s) | 750 us sim per wall s | work 93% | swap file 371 MiB written
+[18.25s sim] ROI +12.50 s | 4h19m wall | 14764.6M insts (1.13M insts/s) | 769 us sim per wall s | work 93% | swap file 371 MiB written
+[18.26s sim] ROI +12.51 s | 4h19m wall | 14783.7M insts (1.13M insts/s) | 683 us sim per wall s | work 93% | swap file 371 MiB written
+[18.28s sim] ROI +12.52 s | 4h20m wall | 14801.5M insts (1.12M insts/s) | 646 us sim per wall s | work 93% | swap file 371 MiB written
+[18.28s sim] ROI +12.53 s | 4h20m wall | 14819.3M insts (1.14M insts/s) | 618 us sim per wall s | work 93% | swap file 371 MiB written
+[18.29s sim] ROI +12.54 s | 4h20m wall | 14836.1M insts (1.13M insts/s) | 620 us sim per wall s | work 93% | swap file 371 MiB written
+[18.30s sim] ROI +12.55 s | 4h20m wall | 14852.6M insts (1.12M insts/s) | 632 us sim per wall s | work 93% | swap file 371 MiB written
+[18.31s sim] ROI +12.56 s | 4h21m wall | 14870.1M insts (1.12M insts/s) | 606 us sim per wall s | work 93% | swap file 371 MiB written
+[18.32s sim] ROI +12.57 s | 4h21m wall | 14886.6M insts (1.13M insts/s) | 624 us sim per wall s | work 93% | swap file 371 MiB written
+[18.33s sim] ROI +12.58 s | 4h21m wall | 14903.7M insts (1.11M insts/s) | 608 us sim per wall s | work 93% | swap file 371 MiB written
+[18.34s sim] ROI +12.59 s | 4h21m wall | 14920.1M insts (1.12M insts/s) | 620 us sim per wall s | work 93% | swap file 371 MiB written
+[18.35s sim] ROI +12.60 s | 4h22m wall | 14937.3M insts (1.13M insts/s) | 615 us sim per wall s | work 93% | swap file 371 MiB written
+[18.36s sim] ROI +12.61 s | 4h22m wall | 14953.7M insts (1.09M insts/s) | 613 us sim per wall s | work 93% | swap file 371 MiB written
+[18.37s sim] ROI +12.62 s | 4h22m wall | 14971.3M insts (1.08M insts/s) | 565 us sim per wall s | work 93% | swap file 371 MiB written
+[18.38s sim] ROI +12.63 s | 4h22m wall | 14988.3M insts (1.11M insts/s) | 551 us sim per wall s | work 93% | swap file 372 MiB written
+Stopping D: ROI exceeded 15B instructions; partial ROI stats dumped
+EXIT cause=ROI exceeded 15B instructions tick=18383327685253 (18.38s sim)
+FS_RESULT {"guest": {"demotion_enabled": "false", "hmat_present": false, "kernel": "6.8.0-52-generic", "mem_total_kib": 469524, "memory_tiers": {"4": "0"}, "nodes": {"0": {"cpus": "0", "mem_kib": 469524}}, "numa_balancing": "0", "numactl": "none", "swap_total_kib": 2097148, "tiering": "default"}, "partial_roi_insts": 15001978549, "partial_roi_ticks": 12632648727978, "roi_completed": false, "roi_stop_reason": "ROI exceeded 15B instructions", "workload": "hashjoin"}
+Added to /home/poran/tiered-memory/results/gem5_fs.csv

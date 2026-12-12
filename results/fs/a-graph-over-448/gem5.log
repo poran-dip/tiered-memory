@@ -1,0 +1,288 @@
+Global frequency set at 1000000000000 ticks per second
+warn: board.workload.acpi_description_table_pointer.rsdt adopting orphan SimObject param 'entries'
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (16384 Mbytes) does not match the address range assigned (512 Mbytes)
+src/sim/kernel_workload.cc:46: info: kernel located at: /home/poran/.cache/gem5/x86-linux-kernel-6.8.0-52-generic-1.0.0
+      0: board.pc.south_bridge.cmos.rtc: Real-time clock set to Sun Jan  1 00:00:00 2012
+board.pc.com_1.device: Listening for connections on port 3457
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/cpu/kvm/base.cc:113: info: Using KVM CPU without perf. The stats related to the number of cycles and instructions executed by the KVM CPU will not be updated. The stats should not be used for performance evaluation.
+src/dev/intel_8254_timer.cc:128: warn: Reading current count from inactive timer.
+board.remote_gdb: Listening for connections on port 7001
+src/cpu/kvm/base.cc:169: info: KVM: Coalesced MMIO disabled by config.
+src/cpu/kvm/base.cc:591: hack: Pretending totalOps is equivalent to totalInsts()
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.1.0.1
+gem5 compiled Oct 28 2026 07:13:05
+gem5 started Nov  3 2026 17:06:27
+gem5 executing on DESKTOP-E8B39II, pid 34122
+command line: /home/poran/tiered-memory/third_party/gem5/build/X86/gem5.opt -d /home/poran/tiered-memory/results/fs/a-graph-over-448 /home/poran/tiered-memory/configs/a_baseline.py --workload graph --kvm-no-perf --overwrite -- -s 448 -i 1
+
+Booting; guest console: /home/poran/tiered-memory/results/fs/a-graph-over-448/board.pc.com_1.device
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x3a) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0xe1) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x12) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x11) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d01) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d00) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000000) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000001) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000020) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000021) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000022) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000023) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000100) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000101) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000102) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000103) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000104) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000105) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000003) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000002) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000010) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000080) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000b0) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000073) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000106) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000107) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000108) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000118) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000ff) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f1) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f2) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f3) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f4) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f5) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d02) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d03) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d04) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d06) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d07) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x3b) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x6e0) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x10a) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x345) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x1a0) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4d0) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x9e) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x34) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0xce) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x140) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x1fc) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x8b) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x480) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48d) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48e) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48f) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x490) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x485) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x486) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x488) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48a) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48b) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48c) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x491) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0xc0010015) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d05) unsupported by gem5. Skipping.
+src/dev/x86/pc.cc:117: warn: Don't know what interrupt to clear for console.
+src/arch/x86/interrupts.cc:530: hack: Assuming logical destinations are 1 << id.
+[2.67s sim] kernel booted
+[3.02s sim] guest logged in, starting the run script
+src/sim/power_state.cc:105: warn: PowerState: Already in the requested power state, request ignored
+switching cpus
+[27.27s sim] ROI begin: switched to the ROI CPU, stats reset
+[27.27s sim] ROI +1.00 ms | 1s wall | 0.4M insts (0.25M insts/s) | 609 us sim per wall s
+[27.28s sim] ROI +10.14 ms | 6s wall | 1.9M insts (0.32M insts/s) | 1.97 ms sim per wall s
+[27.31s sim] ROI +39.65 ms | 17s wall | 5.9M insts (0.35M insts/s) | 2.54 ms sim per wall s
+[27.35s sim] ROI +77.72 ms | 31s wall | 10.6M insts (0.34M insts/s) | 2.76 ms sim per wall s
+[27.39s sim] ROI +119.14 ms | 46s wall | 15.5M insts (0.34M insts/s) | 2.88 ms sim per wall s
+[27.44s sim] ROI +162.31 ms | 1m01s wall | 20.6M insts (0.32M insts/s) | 2.79 ms sim per wall s | work 1%
+[27.48s sim] ROI +204.12 ms | 1m16s wall | 25.3M insts (0.33M insts/s) | 2.89 ms sim per wall s | work 1%
+[27.52s sim] ROI +247.54 ms | 1m29s wall | 30.2M insts (0.35M insts/s) | 3.11 ms sim per wall s | work 1%
+[27.57s sim] ROI +294.26 ms | 1m44s wall | 35.3M insts (0.35M insts/s) | 3.15 ms sim per wall s | work 1%
+[27.62s sim] ROI +341.49 ms | 1m59s wall | 40.5M insts (0.35M insts/s) | 3.16 ms sim per wall s | work 2%
+[27.66s sim] ROI +388.82 ms | 2m14s wall | 45.7M insts (0.35M insts/s) | 3.16 ms sim per wall s | work 2%
+[27.71s sim] ROI +436.26 ms | 2m29s wall | 50.8M insts (0.35M insts/s) | 3.19 ms sim per wall s | work 2%
+[27.76s sim] ROI +484.15 ms | 2m44s wall | 56.0M insts (0.35M insts/s) | 3.21 ms sim per wall s | work 3%
+[27.81s sim] ROI +532.32 ms | 3m05s wall | 64.8M insts (0.41M insts/s) | 2.25 ms sim per wall s | work 3%
+[27.84s sim] ROI +566.12 ms | 3m16s wall | 68.5M insts (0.34M insts/s) | 3.20 ms sim per wall s | work 3%
+[27.89s sim] ROI +614.16 ms | 3m31s wall | 73.6M insts (0.35M insts/s) | 3.23 ms sim per wall s | work 3%
+[27.94s sim] ROI +662.63 ms | 3m46s wall | 78.8M insts (0.35M insts/s) | 3.23 ms sim per wall s | work 4%
+[27.98s sim] ROI +711.02 ms | 4m01s wall | 84.0M insts (0.34M insts/s) | 3.22 ms sim per wall s | work 4%
+[28.03s sim] ROI +759.30 ms | 4m16s wall | 89.1M insts (0.35M insts/s) | 3.23 ms sim per wall s | work 4%
+[28.08s sim] ROI +807.82 ms | 4m31s wall | 94.3M insts (0.35M insts/s) | 3.25 ms sim per wall s | work 5%
+[28.13s sim] ROI +856.63 ms | 4m46s wall | 99.5M insts (0.35M insts/s) | 3.27 ms sim per wall s | work 5%
+[28.18s sim] ROI +905.73 ms | 5m01s wall | 104.7M insts (0.35M insts/s) | 3.28 ms sim per wall s | work 5%
+[28.23s sim] ROI +954.97 ms | 5m16s wall | 109.9M insts (0.35M insts/s) | 3.30 ms sim per wall s | work 6%
+[28.28s sim] ROI +1.00 s | 5m31s wall | 115.1M insts (0.34M insts/s) | 3.26 ms sim per wall s | work 6%
+[28.33s sim] ROI +1.05 s | 5m45s wall | 120.3M insts (0.35M insts/s) | 3.32 ms sim per wall s | work 6%
+[28.38s sim] ROI +1.10 s | 6m00s wall | 125.5M insts (0.35M insts/s) | 3.32 ms sim per wall s | work 7%
+[28.43s sim] ROI +1.15 s | 6m15s wall | 130.8M insts (0.35M insts/s) | 3.30 ms sim per wall s | work 7%
+[28.48s sim] ROI +1.20 s | 6m30s wall | 136.0M insts (0.35M insts/s) | 3.30 ms sim per wall s | work 7%
+[28.53s sim] ROI +1.25 s | 6m46s wall | 141.2M insts (0.35M insts/s) | 3.29 ms sim per wall s | work 8%
+[28.57s sim] ROI +1.30 s | 7m01s wall | 146.4M insts (0.35M insts/s) | 3.30 ms sim per wall s | work 8%
+[28.62s sim] ROI +1.35 s | 7m16s wall | 151.6M insts (0.35M insts/s) | 3.29 ms sim per wall s | work 8%
+[28.67s sim] ROI +1.40 s | 7m30s wall | 156.8M insts (0.35M insts/s) | 3.32 ms sim per wall s | work 9%
+[28.72s sim] ROI +1.45 s | 7m45s wall | 162.0M insts (0.35M insts/s) | 3.31 ms sim per wall s | work 9%
+[28.77s sim] ROI +1.50 s | 8m01s wall | 167.2M insts (0.35M insts/s) | 3.30 ms sim per wall s | work 9%
+[28.82s sim] ROI +1.55 s | 8m15s wall | 172.4M insts (0.35M insts/s) | 3.30 ms sim per wall s | work 10%
+[28.87s sim] ROI +1.60 s | 8m35s wall | 180.6M insts (0.43M insts/s) | 2.59 ms sim per wall s | work 10%
+[28.91s sim] ROI +1.64 s | 8m46s wall | 184.7M insts (0.35M insts/s) | 3.37 ms sim per wall s | work 10%
+[28.96s sim] ROI +1.69 s | 9m01s wall | 190.0M insts (0.35M insts/s) | 3.33 ms sim per wall s | work 11%
+[29.01s sim] ROI +1.74 s | 9m16s wall | 195.2M insts (0.35M insts/s) | 3.34 ms sim per wall s | work 11%
+[29.06s sim] ROI +1.79 s | 9m31s wall | 200.5M insts (0.35M insts/s) | 3.34 ms sim per wall s | work 11%
+[29.11s sim] ROI +1.84 s | 9m46s wall | 205.7M insts (0.35M insts/s) | 3.33 ms sim per wall s | work 12%
+[29.16s sim] ROI +1.89 s | 10m01s wall | 210.9M insts (0.35M insts/s) | 3.32 ms sim per wall s | work 12%
+[29.21s sim] ROI +1.94 s | 10m16s wall | 216.1M insts (0.35M insts/s) | 3.34 ms sim per wall s | work 12%
+[29.26s sim] ROI +1.99 s | 10m31s wall | 221.4M insts (0.35M insts/s) | 3.36 ms sim per wall s | work 13%
+[29.31s sim] ROI +2.04 s | 10m46s wall | 226.6M insts (0.35M insts/s) | 3.36 ms sim per wall s | work 13%
+[29.36s sim] ROI +2.09 s | 11m01s wall | 231.9M insts (0.35M insts/s) | 3.35 ms sim per wall s | work 13%
+[29.41s sim] ROI +2.14 s | 11m16s wall | 237.1M insts (0.35M insts/s) | 3.32 ms sim per wall s | work 14%
+[29.46s sim] ROI +2.19 s | 11m31s wall | 242.3M insts (0.35M insts/s) | 3.35 ms sim per wall s | work 14%
+[29.51s sim] ROI +2.24 s | 11m47s wall | 247.5M insts (0.32M insts/s) | 3.12 ms sim per wall s | work 14%
+[29.56s sim] ROI +2.29 s | 12m03s wall | 252.4M insts (0.32M insts/s) | 3.06 ms sim per wall s | work 15%
+[29.61s sim] ROI +2.33 s | 12m18s wall | 257.2M insts (0.32M insts/s) | 3.03 ms sim per wall s | work 15%
+[29.65s sim] ROI +2.38 s | 12m32s wall | 261.9M insts (0.34M insts/s) | 3.25 ms sim per wall s | work 15%
+[29.70s sim] ROI +2.43 s | 12m46s wall | 267.0M insts (0.35M insts/s) | 3.34 ms sim per wall s | work 16%
+[29.75s sim] ROI +2.48 s | 13m01s wall | 272.2M insts (0.35M insts/s) | 3.34 ms sim per wall s | work 16%
+[29.80s sim] ROI +2.53 s | 13m16s wall | 277.4M insts (0.35M insts/s) | 3.33 ms sim per wall s | work 16%
+[29.85s sim] ROI +2.58 s | 13m32s wall | 282.5M insts (0.33M insts/s) | 3.19 ms sim per wall s | work 17%
+[29.90s sim] ROI +2.62 s | 13m47s wall | 287.5M insts (0.33M insts/s) | 3.14 ms sim per wall s | work 17%
+[29.94s sim] ROI +2.67 s | 14m02s wall | 292.4M insts (0.33M insts/s) | 3.17 ms sim per wall s | work 17%
+[29.99s sim] ROI +2.72 s | 14m17s wall | 297.3M insts (0.33M insts/s) | 3.19 ms sim per wall s | work 17%
+[30.04s sim] ROI +2.77 s | 14m32s wall | 302.3M insts (0.33M insts/s) | 3.22 ms sim per wall s | work 18%
+[30.09s sim] ROI +2.81 s | 14m47s wall | 307.3M insts (0.34M insts/s) | 3.29 ms sim per wall s | work 18%
+[30.14s sim] ROI +2.86 s | 15m02s wall | 312.4M insts (0.33M insts/s) | 3.19 ms sim per wall s | work 18%
+[30.19s sim] ROI +2.91 s | 15m17s wall | 317.4M insts (0.34M insts/s) | 3.29 ms sim per wall s | work 19%
+[30.23s sim] ROI +2.96 s | 15m32s wall | 322.5M insts (0.33M insts/s) | 3.19 ms sim per wall s | work 19%
+[30.28s sim] ROI +3.01 s | 15m47s wall | 327.5M insts (0.34M insts/s) | 3.26 ms sim per wall s | work 19%
+[30.33s sim] ROI +3.06 s | 16m01s wall | 332.6M insts (0.35M insts/s) | 3.34 ms sim per wall s | work 20%
+[30.38s sim] ROI +3.11 s | 16m16s wall | 337.7M insts (0.34M insts/s) | 3.33 ms sim per wall s | work 20%
+[30.43s sim] ROI +3.16 s | 16m32s wall | 342.9M insts (0.34M insts/s) | 3.27 ms sim per wall s | work 20%
+[30.48s sim] ROI +3.21 s | 16m47s wall | 348.0M insts (0.34M insts/s) | 3.29 ms sim per wall s | work 21%
+[30.53s sim] ROI +3.26 s | 17m02s wall | 353.1M insts (0.34M insts/s) | 3.30 ms sim per wall s | work 21%
+[30.58s sim] ROI +3.31 s | 17m17s wall | 358.2M insts (0.33M insts/s) | 3.18 ms sim per wall s | work 21%
+[30.63s sim] ROI +3.35 s | 17m32s wall | 363.2M insts (0.32M insts/s) | 3.12 ms sim per wall s | work 22%
+[30.67s sim] ROI +3.40 s | 17m47s wall | 368.0M insts (0.34M insts/s) | 3.31 ms sim per wall s | work 22%
+[30.72s sim] ROI +3.45 s | 18m02s wall | 373.1M insts (0.34M insts/s) | 3.32 ms sim per wall s | work 22%
+[30.77s sim] ROI +3.50 s | 18m16s wall | 378.3M insts (0.34M insts/s) | 3.33 ms sim per wall s | work 23%
+[30.82s sim] ROI +3.55 s | 18m31s wall | 383.4M insts (0.34M insts/s) | 3.33 ms sim per wall s | work 23%
+[30.87s sim] ROI +3.60 s | 18m47s wall | 388.6M insts (0.34M insts/s) | 3.30 ms sim per wall s | work 23%
+[30.92s sim] ROI +3.65 s | 19m02s wall | 393.7M insts (0.34M insts/s) | 3.31 ms sim per wall s | work 24%
+[30.97s sim] ROI +3.70 s | 19m17s wall | 398.8M insts (0.34M insts/s) | 3.31 ms sim per wall s | work 24%
+[31.02s sim] ROI +3.75 s | 19m32s wall | 403.9M insts (0.33M insts/s) | 3.20 ms sim per wall s | work 24%
+[31.07s sim] ROI +3.80 s | 19m47s wall | 408.9M insts (0.33M insts/s) | 3.24 ms sim per wall s | work 25%
+[31.12s sim] ROI +3.85 s | 20m02s wall | 413.9M insts (0.34M insts/s) | 3.26 ms sim per wall s | work 25%
+[31.17s sim] ROI +3.89 s | 20m16s wall | 418.9M insts (0.34M insts/s) | 3.34 ms sim per wall s | work 25%
+[31.22s sim] ROI +3.94 s | 20m31s wall | 424.1M insts (0.35M insts/s) | 3.35 ms sim per wall s | work 26%
+[31.27s sim] ROI +3.99 s | 20m46s wall | 429.3M insts (0.35M insts/s) | 3.36 ms sim per wall s | work 26%
+[31.32s sim] ROI +4.04 s | 21m01s wall | 434.5M insts (0.35M insts/s) | 3.35 ms sim per wall s | work 26%
+[31.37s sim] ROI +4.10 s | 21m17s wall | 439.6M insts (0.34M insts/s) | 3.33 ms sim per wall s | work 27%
+[31.42s sim] ROI +4.15 s | 21m32s wall | 444.8M insts (0.34M insts/s) | 3.32 ms sim per wall s | work 27%
+[31.47s sim] ROI +4.19 s | 21m46s wall | 449.9M insts (0.34M insts/s) | 3.33 ms sim per wall s | work 27%
+[31.52s sim] ROI +4.24 s | 22m02s wall | 455.1M insts (0.34M insts/s) | 3.32 ms sim per wall s | work 28%
+[31.57s sim] ROI +4.29 s | 22m17s wall | 460.2M insts (0.34M insts/s) | 3.30 ms sim per wall s | work 28%
+[31.62s sim] ROI +4.34 s | 22m32s wall | 465.3M insts (0.34M insts/s) | 3.29 ms sim per wall s | work 28%
+[31.67s sim] ROI +4.39 s | 22m47s wall | 470.4M insts (0.34M insts/s) | 3.28 ms sim per wall s | work 29%
+[31.72s sim] ROI +4.44 s | 23m02s wall | 475.4M insts (0.34M insts/s) | 3.29 ms sim per wall s | work 29%
+[31.77s sim] ROI +4.49 s | 23m17s wall | 480.5M insts (0.34M insts/s) | 3.28 ms sim per wall s | work 29%
+[31.82s sim] ROI +4.54 s | 23m32s wall | 485.5M insts (0.34M insts/s) | 3.30 ms sim per wall s | work 30%
+[31.86s sim] ROI +4.59 s | 23m47s wall | 490.6M insts (0.34M insts/s) | 3.28 ms sim per wall s | work 30%
+[31.91s sim] ROI +4.64 s | 24m02s wall | 495.7M insts (0.34M insts/s) | 3.30 ms sim per wall s | work 30%
+[31.96s sim] ROI +4.69 s | 24m17s wall | 500.7M insts (0.34M insts/s) | 3.28 ms sim per wall s | work 31%
+[32.01s sim] ROI +4.74 s | 24m32s wall | 505.8M insts (0.34M insts/s) | 3.29 ms sim per wall s | work 31%
+[32.06s sim] ROI +4.79 s | 24m47s wall | 510.8M insts (0.34M insts/s) | 3.30 ms sim per wall s | work 31%
+[32.11s sim] ROI +4.84 s | 25m03s wall | 516.9M insts (0.38M insts/s) | 3.08 ms sim per wall s | work 32%
+[32.16s sim] ROI +4.88 s | 25m16s wall | 521.6M insts (0.34M insts/s) | 3.36 ms sim per wall s | work 32%
+[32.21s sim] ROI +4.93 s | 25m32s wall | 526.8M insts (0.34M insts/s) | 3.34 ms sim per wall s | work 32%
+[32.26s sim] ROI +4.98 s | 25m47s wall | 531.9M insts (0.34M insts/s) | 3.30 ms sim per wall s | work 32%
+[32.31s sim] ROI +5.03 s | 26m02s wall | 537.0M insts (0.34M insts/s) | 3.32 ms sim per wall s | work 33%
+[32.36s sim] ROI +5.08 s | 26m17s wall | 542.1M insts (0.34M insts/s) | 3.31 ms sim per wall s | work 33%
+[32.41s sim] ROI +5.13 s | 26m32s wall | 547.1M insts (0.34M insts/s) | 3.31 ms sim per wall s | work 33%
+[32.46s sim] ROI +5.18 s | 26m47s wall | 552.2M insts (0.34M insts/s) | 3.31 ms sim per wall s | work 34%
+[32.51s sim] ROI +5.23 s | 27m02s wall | 557.3M insts (0.34M insts/s) | 3.31 ms sim per wall s | work 34%
+[32.56s sim] ROI +5.28 s | 27m17s wall | 562.3M insts (0.34M insts/s) | 3.31 ms sim per wall s | work 34%
+[32.61s sim] ROI +5.33 s | 27m32s wall | 567.4M insts (0.34M insts/s) | 3.30 ms sim per wall s | work 35%
+[32.66s sim] ROI +5.38 s | 27m47s wall | 572.5M insts (0.34M insts/s) | 3.29 ms sim per wall s | work 35%
+[32.70s sim] ROI +5.43 s | 28m02s wall | 577.5M insts (0.33M insts/s) | 3.28 ms sim per wall s | work 35%
+[32.75s sim] ROI +5.48 s | 28m17s wall | 582.5M insts (0.33M insts/s) | 3.28 ms sim per wall s | work 36%
+[32.80s sim] ROI +5.53 s | 28m32s wall | 587.5M insts (0.34M insts/s) | 3.30 ms sim per wall s | work 36%
+[32.85s sim] ROI +5.58 s | 28m47s wall | 592.6M insts (0.33M insts/s) | 3.29 ms sim per wall s | work 36%
+[32.90s sim] ROI +5.63 s | 29m02s wall | 597.6M insts (0.34M insts/s) | 3.30 ms sim per wall s | work 37%
+[32.95s sim] ROI +5.68 s | 29m17s wall | 602.6M insts (0.33M insts/s) | 3.28 ms sim per wall s | work 37%
+[33.00s sim] ROI +5.73 s | 29m32s wall | 607.6M insts (0.34M insts/s) | 3.30 ms sim per wall s | work 37%
+[33.05s sim] ROI +5.78 s | 29m47s wall | 612.7M insts (0.33M insts/s) | 3.30 ms sim per wall s | work 38%
+[33.10s sim] ROI +5.83 s | 30m02s wall | 617.7M insts (0.33M insts/s) | 3.29 ms sim per wall s | work 38%
+[33.15s sim] ROI +5.87 s | 30m17s wall | 622.7M insts (0.33M insts/s) | 3.29 ms sim per wall s | work 38%
+[33.20s sim] ROI +5.92 s | 30m32s wall | 627.7M insts (0.33M insts/s) | 3.28 ms sim per wall s | work 39%
+[33.25s sim] ROI +5.97 s | 30m47s wall | 632.7M insts (0.33M insts/s) | 3.27 ms sim per wall s | work 39%
+[33.30s sim] ROI +6.02 s | 31m02s wall | 637.6M insts (0.33M insts/s) | 3.26 ms sim per wall s | work 39%
+[33.35s sim] ROI +6.07 s | 31m17s wall | 642.6M insts (0.33M insts/s) | 3.26 ms sim per wall s | work 39%
+[33.39s sim] ROI +6.12 s | 31m32s wall | 647.5M insts (0.33M insts/s) | 3.26 ms sim per wall s | work 40%
+[33.44s sim] ROI +6.17 s | 31m47s wall | 652.5M insts (0.33M insts/s) | 3.26 ms sim per wall s | work 40%
+[33.49s sim] ROI +6.22 s | 32m02s wall | 657.4M insts (0.33M insts/s) | 3.27 ms sim per wall s | work 40%
+[33.54s sim] ROI +6.27 s | 32m17s wall | 662.4M insts (0.33M insts/s) | 3.27 ms sim per wall s | work 41%
+[33.59s sim] ROI +6.32 s | 32m32s wall | 667.3M insts (0.33M insts/s) | 3.30 ms sim per wall s | work 41%
+[33.64s sim] ROI +6.37 s | 32m47s wall | 672.3M insts (0.33M insts/s) | 3.30 ms sim per wall s | work 41%
+[33.69s sim] ROI +6.42 s | 33m02s wall | 677.3M insts (0.33M insts/s) | 3.27 ms sim per wall s | work 42%
+[33.74s sim] ROI +6.46 s | 33m17s wall | 682.2M insts (0.32M insts/s) | 3.21 ms sim per wall s | work 42%
+[33.79s sim] ROI +6.51 s | 33m32s wall | 687.0M insts (0.33M insts/s) | 3.27 ms sim per wall s | work 42%
+[33.84s sim] ROI +6.56 s | 33m47s wall | 691.9M insts (0.33M insts/s) | 3.29 ms sim per wall s | work 42%
+[33.88s sim] ROI +6.61 s | 34m02s wall | 696.9M insts (0.33M insts/s) | 3.30 ms sim per wall s | work 43%
+[33.93s sim] ROI +6.66 s | 34m17s wall | 701.8M insts (0.33M insts/s) | 3.30 ms sim per wall s | work 43%
+[33.98s sim] ROI +6.71 s | 34m32s wall | 706.7M insts (0.33M insts/s) | 3.33 ms sim per wall s | work 43%
+[34.03s sim] ROI +6.76 s | 34m47s wall | 711.7M insts (0.33M insts/s) | 3.33 ms sim per wall s | work 44%
+[34.08s sim] ROI +6.81 s | 35m01s wall | 716.7M insts (0.34M insts/s) | 3.38 ms sim per wall s | work 44%
+[34.13s sim] ROI +6.86 s | 35m16s wall | 721.7M insts (0.34M insts/s) | 3.40 ms sim per wall s | work 44%
+[34.19s sim] ROI +6.91 s | 35m31s wall | 726.8M insts (0.34M insts/s) | 3.43 ms sim per wall s | work 45%
+[34.24s sim] ROI +6.96 s | 35m46s wall | 731.9M insts (0.34M insts/s) | 3.49 ms sim per wall s | work 45%
+[34.29s sim] ROI +7.02 s | 36m01s wall | 737.1M insts (0.34M insts/s) | 3.46 ms sim per wall s | work 45%
+[34.34s sim] ROI +7.07 s | 36m16s wall | 742.2M insts (0.35M insts/s) | 3.51 ms sim per wall s | work 45%
+[34.39s sim] ROI +7.12 s | 36m31s wall | 747.4M insts (0.35M insts/s) | 3.53 ms sim per wall s | work 46%
+[34.45s sim] ROI +7.17 s | 36m46s wall | 752.6M insts (0.35M insts/s) | 3.55 ms sim per wall s | work 46%
+[34.50s sim] ROI +7.23 s | 37m01s wall | 757.9M insts (0.35M insts/s) | 3.57 ms sim per wall s | work 46%
+[34.55s sim] ROI +7.28 s | 37m16s wall | 763.2M insts (0.35M insts/s) | 3.58 ms sim per wall s | work 47%
+[34.61s sim] ROI +7.33 s | 37m30s wall | 768.5M insts (0.36M insts/s) | 3.60 ms sim per wall s | work 47%
+[34.66s sim] ROI +7.39 s | 37m46s wall | 773.8M insts (0.36M insts/s) | 3.59 ms sim per wall s | work 47%
+[34.72s sim] ROI +7.44 s | 38m01s wall | 779.2M insts (0.36M insts/s) | 3.58 ms sim per wall s | work 47%
+[34.77s sim] ROI +7.50 s | 38m15s wall | 784.5M insts (0.36M insts/s) | 3.59 ms sim per wall s | work 48%
+[34.82s sim] ROI +7.55 s | 38m30s wall | 789.9M insts (0.36M insts/s) | 3.61 ms sim per wall s | work 48%
+[34.88s sim] ROI +7.60 s | 38m45s wall | 795.3M insts (0.36M insts/s) | 3.61 ms sim per wall s | work 48%
+[34.93s sim] ROI +7.66 s | 39m00s wall | 800.7M insts (0.36M insts/s) | 3.62 ms sim per wall s | work 48%
+[34.99s sim] ROI +7.71 s | 39m15s wall | 806.1M insts (0.36M insts/s) | 3.62 ms sim per wall s | work 49%
+[35.04s sim] ROI +7.77 s | 39m30s wall | 811.6M insts (0.37M insts/s) | 3.65 ms sim per wall s | work 49%
+[35.09s sim] ROI +7.82 s | 39m45s wall | 817.1M insts (0.37M insts/s) | 3.68 ms sim per wall s | work 49%
+[35.15s sim] ROI +7.88 s | 40m00s wall | 822.7M insts (0.37M insts/s) | 3.69 ms sim per wall s | work 49%
+[35.20s sim] ROI +7.93 s | 40m15s wall | 828.3M insts (0.38M insts/s) | 3.71 ms sim per wall s | work 49%
+[35.26s sim] ROI +7.99 s | 40m30s wall | 833.9M insts (0.37M insts/s) | 3.73 ms sim per wall s | work 49%
+[35.32s sim] ROI +8.04 s | 40m44s wall | 839.0M insts (0.36M insts/s) | 3.86 ms sim per wall s | work 49%
+[35.37s sim] ROI +8.10 s | 42m13s wall | 900.4M insts (0.69M insts/s) | 655 us sim per wall s | work 49%
+[35.38s sim] ROI +8.11 s | 42m29s wall | 911.8M insts (0.71M insts/s) | 606 us sim per wall s | work 49%
+[35.39s sim] ROI +8.12 s | 42m43s wall | 921.5M insts (0.71M insts/s) | 667 us sim per wall s | work 49%
+[35.40s sim] ROI +8.13 s | 42m59s wall | 932.7M insts (0.70M insts/s) | 624 us sim per wall s | work 49%
+[35.41s sim] ROI +8.14 s | 43m14s wall | 943.2M insts (0.70M insts/s) | 627 us sim per wall s | work 49%
+[35.42s sim] ROI +8.15 s | 43m28s wall | 953.2M insts (0.70M insts/s) | 654 us sim per wall s | work 49%
+[35.43s sim] ROI +8.16 s | 43m42s wall | 962.4M insts (0.69M insts/s) | 728 us sim per wall s | work 49%
+[35.44s sim] ROI +8.17 s | 43m59s wall | 973.6M insts (0.65M insts/s) | 637 us sim per wall s | work 49%
+[35.45s sim] ROI +8.18 s | 44m14s wall | 983.4M insts (0.66M insts/s) | 645 us sim per wall s | work 49%
+[35.46s sim] ROI +8.19 s | 44m27s wall | 991.7M insts (0.63M insts/s) | 729 us sim per wall s | work 49%
+[35.47s sim] ROI +8.20 s | 44m43s wall | 1002.0M insts (0.64M insts/s) | 684 us sim per wall s | work 49%
+[35.48s sim] ROI +8.21 s | 44m59s wall | 1011.9M insts (0.63M insts/s) | 649 us sim per wall s | work 49%
+[35.49s sim] ROI +8.22 s | 45m13s wall | 1021.7M insts (0.67M insts/s) | 662 us sim per wall s | work 49%
+build/X86/arch/x86/generated/exec-ns.cc.inc:27: warn: instruction 'fwait' unimplemented
+[35.50s sim] ROI +8.23 s | 45m35s wall | 1038.8M insts (0.77M insts/s) | 450 us sim per wall s | work 49%
+[35.51s sim] ROI +8.24 s | 45m49s wall | 1051.0M insts (0.90M insts/s) | 500 us sim per wall s | work 49%
+[35.52s sim] ROI +8.24 s | 46m02s wall | 1062.5M insts (0.85M insts/s) | 555 us sim per wall s | work 49%
+[35.53s sim] ROI +8.25 s | 46m13s wall | 1070.8M insts (0.77M insts/s) | 768 us sim per wall s | work 49%
+[35.54s sim] ROI +8.26 s | 46m22s wall | 1075.4M insts (0.54M insts/s) | 1.37 ms sim per wall s | work 49%
+[35.56s sim] ROI +8.28 s | 46m46s wall | 1090.7M insts (0.63M insts/s) | 844 us sim per wall s | work 49%
+[35.57s sim] ROI +8.30 s | 47m10s wall | 1111.6M insts (0.86M insts/s) | 519 us sim per wall s | work 49%
+[35.58s sim] ROI +8.30 s | 47m26s wall | 1125.2M insts (0.87M insts/s) | 500 us sim per wall s | work 49%
+[35.59s sim] ROI +8.31 s | 47m40s wall | 1136.5M insts (0.83M insts/s) | 552 us sim per wall s | work 49%
+[35.59s sim] ROI +8.32 s | 47m54s wall | 1150.1M insts (0.92M insts/s) | 561 us sim per wall s | work 49%
+EXIT cause=m5_hypercall instruction encountered tick=35601768924337 (35.60s sim)
+WARNING: no RESULT line from the guest; check /home/poran/tiered-memory/results/fs/a-graph-over-448/board.pc.com_1.device
+FS_RESULT {"alloc_local_pages": 111375, "alloc_other_pages": 0, "cpu_util": 0.9973, "demote_pages": 0, "guest": {"demotion_enabled": "false", "kernel": "6.8.0-52-generic", "mem_total_kib": 469524, "memory_tiers": {"4": "0"}, "nodes": {"0": {"cpus": "0", "mem_kib": 469524}}, "numa_balancing": "0", "numactl": "none", "swap_total_kib": 0}, "majflt": 16, "migrate_fail": 13, "migrate_success": 1118, "minflt": 109244, "node0_alloc_hit": 111375, "node0_alloc_miss": 0, "numa_hint_faults": 0, "numa_pages_migrated": 0, "promote_candidates": 0, "promote_pages": 0, "returncode": -9, "roi_completed": false, "swap_in_pages": 0, "swap_out_pages": 0, "sys_majfault": 62, "sys_sec": 1.6, "user_sec": 29.973, "wall_sec_guest": 31.660187, "workload": "graph"}
+Added to /home/poran/tiered-memory/results/gem5_fs.csv
