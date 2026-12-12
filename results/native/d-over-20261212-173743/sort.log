@@ -1,0 +1,3 @@
+RESULT name=sort ws_mb=448 iters=1 roi_sec=12.757674 work=728347116 checksum=9914400402651846089
+total_wall_sec=20.85
+exit_status=0

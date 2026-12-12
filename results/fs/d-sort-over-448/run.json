@@ -12,24 +12,32 @@
   "1"
  ],
  "config": "D",
- "gem5_commit": "a64a128d4f27f4c2c900244ec7336bac3d198abe",
+ "exit_cause": "ROI exceeded 15B instructions",
+ "gem5_commit": "68e1deebddfb3186e61229ee9583255327acd846",
  "host": {
   "host_cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
   "host_kernel": "6.18.58.1-microsoft-standard-WSL2",
   "host_mem_mib": 11961,
   "host_wsl": true
  },
- "repo_commit": "af3be0fc841069fc7e3e3c02b5cd51b1d5a59425-dirty",
+ "repo_commit": "de73e24ae1a50cc399b77fd66b4157c864ce5f17-dirty",
+ "roi_stop_reason": "ROI exceeded 15B instructions",
  "settings": {
   "clk": "3GHz",
   "fast_size": "512MiB",
   "l2": "256KiB",
+  "max_wall_h": 15,
   "numactl": "none",
+  "roi_b_reference": "b_gen3x4-sort-over-448",
+  "roi_b_ticks": 5544071249130,
   "roi_cpu": "timing",
+  "roi_inst_limit": 15000000000,
+  "roi_time_limit_ticks": 27720356245650,
   "swap_delay": "80us",
   "swap_size": "2GiB"
  },
- "started": "2026-11-12T10:01:47+00:00",
+ "started": "2026-12-12T08:42:24+00:00",
+ "wall_sec": 15705.1,
  "workload": "sort",
  "workload_args": "-s 448 -i 1"
 }

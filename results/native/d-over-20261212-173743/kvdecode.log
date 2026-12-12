@@ -1,0 +1,3 @@
+RESULT name=kvdecode ws_mb=448 iters=2 roi_sec=4.842030 work=936019968 checksum=1079486831
+total_wall_sec=5.58
+exit_status=0
