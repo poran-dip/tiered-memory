@@ -1,0 +1,148 @@
+Global frequency set at 1000000000000 ticks per second
+warn: board.workload.acpi_description_table_pointer.rsdt adopting orphan SimObject param 'entries'
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (16384 Mbytes) does not match the address range assigned (512 Mbytes)
+src/sim/kernel_workload.cc:46: info: kernel located at: /home/poran/.cache/gem5/x86-linux-kernel-6.8.0-52-generic-1.0.0
+      0: board.pc.south_bridge.cmos.rtc: Real-time clock set to Sun Jan  1 00:00:00 2012
+board.pc.com_1.device: Listening for connections on port 3456
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/cpu/kvm/base.cc:113: info: Using KVM CPU without perf. The stats related to the number of cycles and instructions executed by the KVM CPU will not be updated. The stats should not be used for performance evaluation.
+src/dev/intel_8254_timer.cc:128: warn: Reading current count from inactive timer.
+board.remote_gdb: Listening for connections on port 7000
+src/cpu/kvm/base.cc:169: info: KVM: Coalesced MMIO disabled by config.
+src/cpu/kvm/base.cc:591: hack: Pretending totalOps is equivalent to totalInsts()
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.1.0.1
+gem5 compiled Oct 28 2026 07:13:05
+gem5 started Nov  3 2026 17:06:37
+gem5 executing on DESKTOP-E8B39II, pid 34214
+command line: /home/poran/tiered-memory/third_party/gem5/build/X86/gem5.opt -d /home/poran/tiered-memory/results/fs/a-hashjoin-over-448 /home/poran/tiered-memory/configs/a_baseline.py --workload hashjoin --kvm-no-perf --overwrite -- -s 448 -i 1
+
+Booting; guest console: /home/poran/tiered-memory/results/fs/a-hashjoin-over-448/board.pc.com_1.device
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x3a) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0xe1) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x12) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x11) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d01) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d00) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000000) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000001) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000020) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000021) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000022) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000023) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000100) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000101) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000102) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000103) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000104) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000105) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000003) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000002) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000010) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000080) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000b0) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000073) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000106) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000107) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000108) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x40000118) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000ff) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f1) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f2) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f3) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f4) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x400000f5) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d02) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d03) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d04) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d06) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d07) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x3b) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x6e0) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x10a) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x345) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x1a0) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4d0) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x9e) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x34) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0xce) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x140) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x1fc) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x8b) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x480) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48d) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48e) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48f) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x490) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x485) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x486) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x488) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48a) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48b) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x48c) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x491) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0xc0010015) unsupported by gem5. Skipping.
+src/arch/x86/kvm/x86_cpu.cc:1688: warn: kvm-x86: MSR (0x4b564d05) unsupported by gem5. Skipping.
+src/dev/x86/pc.cc:117: warn: Don't know what interrupt to clear for console.
+src/arch/x86/interrupts.cc:530: hack: Assuming logical destinations are 1 << id.
+[2.62s sim] kernel booted
+[2.95s sim] guest logged in, starting the run script
+src/sim/power_state.cc:105: warn: PowerState: Already in the requested power state, request ignored
+switching cpus
+[4.94s sim] ROI begin: switched to the ROI CPU, stats reset
+[4.94s sim] ROI +1.00 ms | 2s wall | 1.2M insts (0.59M insts/s) | 482 us sim per wall s
+[4.95s sim] ROI +8.23 ms | 19s wall | 11.0M insts (0.57M insts/s) | 420 us sim per wall s
+[4.96s sim] ROI +14.53 ms | 33s wall | 19.4M insts (0.59M insts/s) | 444 us sim per wall s
+[4.96s sim] ROI +21.19 ms | 48s wall | 28.3M insts (0.60M insts/s) | 448 us sim per wall s
+[4.97s sim] ROI +27.91 ms | 1m03s wall | 37.4M insts (0.60M insts/s) | 448 us sim per wall s
+[4.98s sim] ROI +34.63 ms | 1m19s wall | 46.4M insts (0.57M insts/s) | 428 us sim per wall s
+[4.98s sim] ROI +41.05 ms | 1m33s wall | 55.0M insts (0.60M insts/s) | 446 us sim per wall s
+[4.99s sim] ROI +47.74 ms | 1m47s wall | 63.9M insts (0.62M insts/s) | 465 us sim per wall s
+[5.00s sim] ROI +54.71 ms | 2m02s wall | 73.3M insts (0.62M insts/s) | 462 us sim per wall s
+[5.00s sim] ROI +61.64 ms | 2m18s wall | 82.6M insts (0.61M insts/s) | 457 us sim per wall s
+[5.01s sim] ROI +68.49 ms | 2m32s wall | 91.7M insts (0.62M insts/s) | 466 us sim per wall s
+[5.02s sim] ROI +75.47 ms | 2m47s wall | 101.0M insts (0.62M insts/s) | 466 us sim per wall s
+[5.03s sim] ROI +82.46 ms | 3m02s wall | 110.5M insts (0.65M insts/s) | 476 us sim per wall s
+[5.03s sim] ROI +89.60 ms | 3m17s wall | 120.2M insts (0.65M insts/s) | 477 us sim per wall s
+[5.04s sim] ROI +96.75 ms | 3m32s wall | 130.8M insts (0.68M insts/s) | 461 us sim per wall s
+[5.05s sim] ROI +103.66 ms | 3m47s wall | 140.7M insts (0.67M insts/s) | 469 us sim per wall s
+[5.05s sim] ROI +110.70 ms | 4m02s wall | 149.8M insts (0.62M insts/s) | 480 us sim per wall s
+[5.06s sim] ROI +117.90 ms | 4m17s wall | 159.8M insts (0.66M insts/s) | 478 us sim per wall s
+[5.07s sim] ROI +125.06 ms | 4m32s wall | 169.6M insts (0.65M insts/s) | 475 us sim per wall s
+[5.08s sim] ROI +132.19 ms | 4m48s wall | 179.8M insts (0.66M insts/s) | 459 us sim per wall s
+[5.08s sim] ROI +139.07 ms | 5m00s wall | 188.2M insts (0.65M insts/s) | 535 us sim per wall s
+[5.09s sim] ROI +147.10 ms | 5m17s wall | 199.8M insts (0.72M insts/s) | 497 us sim per wall s
+[5.10s sim] ROI +154.55 ms | 5m31s wall | 210.5M insts (0.72M insts/s) | 499 us sim per wall s
+[5.11s sim] ROI +162.04 ms | 5m43s wall | 218.3M insts (0.69M insts/s) | 665 us sim per wall s
+[5.12s sim] ROI +172.01 ms | 6m06s wall | 235.7M insts (0.74M insts/s) | 423 us sim per wall s
+[5.12s sim] ROI +178.37 ms | 6m21s wall | 246.7M insts (0.75M insts/s) | 430 us sim per wall s
+[5.13s sim] ROI +184.81 ms | 6m36s wall | 257.5M insts (0.73M insts/s) | 441 us sim per wall s
+[5.13s sim] ROI +191.42 ms | 6m51s wall | 268.9M insts (0.73M insts/s) | 424 us sim per wall s
+[5.14s sim] ROI +197.78 ms | 7m06s wall | 280.0M insts (0.73M insts/s) | 422 us sim per wall s
+[5.15s sim] ROI +204.12 ms | 7m21s wall | 291.0M insts (0.75M insts/s) | 428 us sim per wall s
+[5.15s sim] ROI +210.54 ms | 7m36s wall | 302.2M insts (0.74M insts/s) | 423 us sim per wall s
+[5.16s sim] ROI +216.88 ms | 7m51s wall | 313.3M insts (0.74M insts/s) | 421 us sim per wall s
+[5.17s sim] ROI +223.19 ms | 8m06s wall | 324.4M insts (0.73M insts/s) | 420 us sim per wall s
+[5.17s sim] ROI +229.50 ms | 8m21s wall | 335.4M insts (0.74M insts/s) | 420 us sim per wall s
+[5.18s sim] ROI +235.80 ms | 8m36s wall | 346.4M insts (0.75M insts/s) | 426 us sim per wall s
+[5.19s sim] ROI +242.19 ms | 8m51s wall | 357.6M insts (0.74M insts/s) | 422 us sim per wall s
+[5.19s sim] ROI +248.52 ms | 9m06s wall | 368.6M insts (0.74M insts/s) | 422 us sim per wall s
+[5.20s sim] ROI +254.85 ms | 9m21s wall | 379.3M insts (0.75M insts/s) | 442 us sim per wall s
+build/X86/arch/x86/generated/exec-ns.cc.inc:27: warn: instruction 'fwait' unimplemented
+[5.20s sim] ROI +261.49 ms | 9m34s wall | 391.4M insts (0.91M insts/s) | 500 us sim per wall s
+[5.21s sim] ROI +268.98 ms | 9m48s wall | 404.4M insts (0.94M insts/s) | 538 us sim per wall s
+[5.22s sim] ROI +277.06 ms | 10m02s wall | 416.8M insts (0.89M insts/s) | 580 us sim per wall s
+[5.23s sim] ROI +285.76 ms | 10m11s wall | 423.7M insts (0.75M insts/s) | 940 us sim per wall s
+[5.24s sim] ROI +299.86 ms | 10m22s wall | 430.3M insts (0.58M insts/s) | 1.25 ms sim per wall s
+[5.26s sim] ROI +318.68 ms | 10m46s wall | 447.0M insts (0.71M insts/s) | 802 us sim per wall s
+[5.27s sim] ROI +330.71 ms | 11m08s wall | 467.3M insts (0.92M insts/s) | 545 us sim per wall s
+[5.28s sim] ROI +338.88 ms | 11m22s wall | 479.9M insts (0.86M insts/s) | 560 us sim per wall s
+[5.29s sim] ROI +347.28 ms | 11m37s wall | 493.7M insts (0.93M insts/s) | 567 us sim per wall s
+[5.30s sim] ROI +355.78 ms | 11m52s wall | 507.1M insts (0.90M insts/s) | 571 us sim per wall s
+EXIT cause=m5_hypercall instruction encountered tick=5300212042774 (5.30s sim)
+WARNING: no RESULT line from the guest; check /home/poran/tiered-memory/results/fs/a-hashjoin-over-448/board.pc.com_1.device
+FS_RESULT {"alloc_local_pages": 111230, "alloc_other_pages": 0, "cpu_util": 0.9644, "demote_pages": 0, "guest": {"demotion_enabled": "false", "kernel": "6.8.0-52-generic", "mem_total_kib": 469524, "memory_tiers": {"4": "0"}, "nodes": {"0": {"cpus": "0", "mem_kib": 469524}}, "numa_balancing": "0", "numactl": "none", "swap_total_kib": 0}, "majflt": 12, "migrate_fail": 0, "migrate_success": 72, "minflt": 109171, "node0_alloc_hit": 111230, "node0_alloc_miss": 0, "numa_hint_faults": 0, "numa_pages_migrated": 0, "promote_candidates": 0, "promote_pages": 0, "returncode": -9, "roi_completed": false, "swap_in_pages": 0, "swap_out_pages": 0, "sys_majfault": 59, "sys_sec": 1.268, "user_sec": 0.193, "wall_sec_guest": 1.51477, "workload": "hashjoin"}
+Added to /home/poran/tiered-memory/results/gem5_fs.csv
