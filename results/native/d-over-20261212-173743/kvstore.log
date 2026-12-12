@@ -1,0 +1,3 @@
+RESULT name=kvstore ws_mb=512 iters=1 roi_sec=177.225099 work=6291456 checksum=18346500194873240778
+total_wall_sec=761.85
+exit_status=0

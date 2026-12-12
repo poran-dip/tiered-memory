@@ -1,0 +1,3 @@
+RESULT name=hotcold ws_mb=448 iters=4 roi_sec=99.537589 work=29360128 checksum=15580603274342432199
+total_wall_sec=108.75
+exit_status=0

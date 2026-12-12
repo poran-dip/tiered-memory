@@ -1,0 +1,3 @@
+RESULT name=hashjoin ws_mb=448 iters=1 roi_sec=2.135693 work=20971520 checksum=140738592422295
+total_wall_sec=3.54
+exit_status=0

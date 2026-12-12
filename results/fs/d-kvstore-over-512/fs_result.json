@@ -1,6 +1,7 @@
 {
  "guest": {
   "demotion_enabled": "false",
+  "hmat_present": false,
   "kernel": "6.8.0-52-generic",
   "mem_total_kib": 469524,
   "memory_tiers": {
@@ -14,7 +15,8 @@
   },
   "numa_balancing": "0",
   "numactl": "none",
-  "swap_total_kib": 2097148
+  "swap_total_kib": 2097148,
+  "tiering": "default"
  },
  "roi_completed": false,
  "workload": "kvstore"
