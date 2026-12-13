@@ -81,9 +81,13 @@ def test_committed_results_need_nothing_added():
 
 
 def test_censored_retry_replaces_previous_timeout_once(tmp_path):
-    fs, csv = setup(tmp_path, {"d-sort": UNFINISHED}, in_csv=["d-sort"])
+    fs, csv = setup(tmp_path, {"d-sort": UNFINISHED}, in_csv=[])
     path = fs / "d-sort" / FS_RESULT
     result = json.loads(path.read_text())
+    # The committed fixture is itself a capped run: make the earlier row a plain timeout first.
+    result.pop("roi_stop_reason", None)
+    path.write_text(json.dumps(result))
+    write_rows(csv, [csv_row(fs / "d-sort")])
     result.update(roi_stop_reason="ROI exceeded 15B instructions", partial_roi_insts=15_000_000_001)
     path.write_text(json.dumps(result))
     assert mfr.main(["--fs-dir", str(fs), "--csv", str(csv)]) == 0
