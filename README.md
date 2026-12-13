@@ -28,18 +28,19 @@ CXL is the inspiration, not the target. There is no custom page-placement algori
 
 **Hypothesis.** H₀: adding the slow tier gives no measurable application-level benefit. H₁: for some workloads, especially those with working sets larger than 8 GB, B beats A. The first goal is narrow: find whether even one meaningful workload/configuration exists where B beats A. If none does, the investigation stops there.
 
-## Status
+## Results
 
-| Phase | What                                                     | Status                     |
-| ----- | -------------------------------------------------------- | -------------------------- |
-| 0     | Workloads, measurement reporting, native RAM-limit sweep | Done                       |
-| 1     | gem5 full-system: Linux sees fast node 0 and slow node 1 | Next                       |
-| 2     | Validate that node 1 is measurably slower                |                            |
-| 3     | Workload experiments: A vs B, then C and D               |                            |
-| 4     | PCIe modeling: bandwidth, latency, transaction overhead  | Link model in, to validate |
-| 5     | Analysis: whether and when B beats A                     |                            |
+Measured in gem5 full-system at 1/16 scale: 512 MiB fast DRAM plus 2 GiB of slow DRAM behind a modeled PCIe link.
 
-The gem5 sweep (`configs/sweep.py`) runs in syscall-emulation (SE) mode with a single DRAM channel. SE mode has no OS, so NUMA placement, paging, swap and migration need full-system mode. Phase 1 adds it: `configs/a_baseline.py` boots the stock Ubuntu 24.04 kernel on X86 with config A's fast DRAM, and `configs/b_proposed.py` adds config B's slow DRAM as a second, CPU-less NUMA node, described to Linux by an ACPI SRAT table from the gem5 fork. The slow DRAM sits behind a PCIe link modeled in the same fork (`PCIeMemLink`: link rate, TLP overhead, latencies, tags and credits; see [`docs/pcie-link.md`](docs/pcie-link.md)).
+- **Capacity:** past fast memory, config A cannot run any of the eight over-capacity workloads; B runs all eight ([003](findings/003-fits-and-capacity.md)).
+- **Against all-fast DRAM:** B is 1.3–5.9× slower with a plain PCIe link, 1.1–2.8× with CXL-like latency ([004](findings/004-b-against-c-and-d.md)).
+- **Against swap:** B is 38× faster on `stream` and at least 5× on `kvdecode`; `hashjoin` is close to even, and `graph` is 2.7× faster on swap ([004](findings/004-b-against-c-and-d.md)).
+- **Link:** latency matters more than bandwidth ([005](findings/005-link-latency-bandwidth.md)).
+- **Linux:** the stock kernel uses node 1 as extra capacity and rarely moves hot pages back ([006](findings/006-linux-placement.md)).
+
+So H₀ is rejected in the capacity sense: there are workloads that only the two-tier system can run. No workload that fits in fast memory shows a reliable speedup.
+
+ROI time and instructions: [`docs/comparison.md`](docs/comparison.md). Every other metric: [`docs/metrics.md`](docs/metrics.md). What the results do not cover: [`docs/limitations.md`](docs/limitations.md).
 
 ## Repo layout
 
@@ -54,13 +55,14 @@ configs/link_check.py  checks the PCIe link model alone against tiered_memory/pc
 configs/c_ideal.py  config C: 2.5 GiB fast DRAM (B's total capacity)
 configs/d_swap.py   config D: config A + 2 GiB swap on a second simulated disk
 scripts/fs_runs.sh  runs the committed full-system set into results/fs/ (parallel with -j)
+scripts/make_comparison.py  builds docs/comparison.md, docs/metrics.md and the D estimates
 native/sweep_ram.py real machine: cgroup memory limit with swap, finds the slowdown knee
 native/bench.py     real machine: working-set size sweep
 tiered_memory/      measurement code shared by both sweeps
 tests/              pytest suite for tiered_memory/ and the sweeps
 scripts/setup.sh    fetches gem5 at a pinned commit, builds everything, prepares the FS disk
 scripts/make_disk.sh  copies the Ubuntu disk image, adds the workloads and numactl (needs sudo)
-docs/               measurements.md, pcie-link.md, literature-review.md
+docs/               comparison.md, metrics.md, limitations.md, measurements.md, pcie-link.md, literature-review.md
 results/            committed result CSVs (native_sweep.csv, gem5_sweep.csv, ...)
 findings/           what the results show, one numbered file per finding
 third_party/gem5    gem5 checkout (not committed, see Setup)
@@ -84,7 +86,7 @@ Each workload takes `-s <MiB>` (working set), `-i <iters>` and `-r <seed>`, and 
 
 `kvstore` also takes `-z <theta>` (Zipfian skew, default 0.99; `0` = uniform). `hotcold` takes `-h <MiB>` (hot window, default 1/8 of `-s`), `-c <percent>` (accesses to the cold rest, default 5) and `-p <phases>` (the hot window moves one window lower each phase, onto pages that start cold; default 1). It is not a brief class: it is the case memory tiering is designed for, so it shows whether the kernel's tiering works at all before the other workloads ask whether it helps them. The list of workloads, their units and default sizes lives in [`tiered_memory/workloads.py`](tiered_memory/workloads.py); every script reads it.
 
-Still to add, both needing full-system Linux (Phase 1): compilation (e.g. `gcc -O2` on a large translation unit) and a real CPU LLM run (e.g. llama.cpp with a small model).
+Not covered: compilation and a real CPU LLM run (see [`docs/limitations.md`](docs/limitations.md)).
 
 ## Measurements
 
@@ -139,7 +141,7 @@ third_party/gem5/build/X86/gem5.opt -d results/fs/a-chase-64 configs/a_baseline.
     --workload chase --kvm-no-perf -- -s 64 -i 1
 ```
 
-Runs whose `-d` directory is under `results/fs/` are the ones kept in git: each also adds a row to `results/gem5_fs.csv`, and `results/fs/.gitignore` keeps only the small files (`fs_result.json`, `roi_stats.json`, `guest_output.txt`, `run.json`). Use any other directory (e.g. `m5out/`) for scratch runs. `scripts/fs_runs.sh` runs the whole committed set, skipping runs that are already done:
+Runs whose `-d` directory is under `results/fs/` are the ones kept in git: each also adds a row to `results/gem5_fs.csv`, and `results/fs/.gitignore` keeps only the small files (`fs_result.json`, `roi_stats.json`, `guest_output.txt`, `run.json`, plus partial stats and logs for runs that did not finish). Use any other directory (e.g. `m5out/`) for scratch runs. `scripts/fs_runs.sh` runs the whole committed set, skipping runs that are already done:
 
 ```bash
 scripts/fs_runs.sh -n            # list what would run
@@ -217,9 +219,7 @@ sudo python3 native/sweep_ram.py --descend
 
 ## Known limitations
 
-- gem5 simulates a few million instructions per second, so working sets may need to be scaled down from the 8 GB / 32 GB target, holding ratios constant rather than absolute sizes.
-- Caches are kept small so that megabyte-scale working sets reach DRAM.
-- Results are relative performance on a modeled system, not predictions for any specific product.
+See [`docs/limitations.md`](docs/limitations.md). In short: simulation only, 1/16 scale, no memory tiering, one core, and results are relative to the modeled system, not predictions for a product.
 
 ## License
 
