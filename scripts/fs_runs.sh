@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Run the committed gem5 full-system runs (findings 002 onward) into results/fs/<run>/.
+# Run the gem5 full-system runs behind finding 002, and config B's node checks, into results/fs/<run>/.
+# The full results matrix is run by configs/run_all_working_sets.py (see the README).
 #
 #   scripts/fs_runs.sh                  # every run not yet done, one at a time
 #   scripts/fs_runs.sh -j 3             # up to 3 gem5 processes at once (one host core and
@@ -21,7 +22,7 @@
 # are config options for that run alone (e.g. config B's --link or --numactl) and what comes after
 # are the workload's. Lines starting with # are comments.
 #
-#   scripts/fs_runs.sh '^b-'           # config B: the A/C/D set plus the Phase 2 node checks
+#   scripts/fs_runs.sh '^b-'           # config B: the 448 MiB stream runs and the node checks
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -49,13 +50,9 @@ a-stream-448-back     a       stream    -s 448 -i 1 -d 1
 c-stream-448-back     c       stream    -s 448 -i 1 -d 1
 d-stream-448-back     d       stream    -s 448 -i 1 -d 1
 # Config B, default link (Gen4 x8, plain-PCIe latencies; see docs/pcie-link.md)
-b-chase-64            b       chase     -s 64 -i 1
-b-chase-256           b       chase     -s 256 -i 1
-b-stream-320          b       stream    -s 320 -i 1
-b-stream-384          b       stream    -s 384 -i 1
 b-stream-448          b       stream    -s 448 -i 1
 b-stream-448-back     b       stream    -s 448 -i 1 -d 1
-# Phase 2: the workload bound to one node. node0 vs node1 is the link + slow DRAM cost; nolink
+# Node checks: the workload bound to one node. node0 vs node1 is the link + slow DRAM cost; nolink
 # (DDR3 straight on the bus) splits it into DRAM timing and link
 b-chase-64-node0          b   chase     --numactl=--membind=0 -- -s 64 -i 1
 b-chase-64-node1          b   chase     --numactl=--membind=1 -- -s 64 -i 1

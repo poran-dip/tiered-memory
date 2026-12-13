@@ -11,8 +11,8 @@ stopped. Run from anywhere with the host Python (not gem5):
   python3 configs/run_all_working_sets.py --tiers fits  # only the sanity sizes
   python3 configs/run_all_working_sets.py --workloads stream chase -j 3
 
-Config B (b_proposed.py) runs only with --configs, e.g. --configs a b c d, until its two memory
-nodes have been checked. Its PCIe link is swept with --b-links / --b-latency (Phase 4/5):
+Config B (b_proposed.py) is not in the default set: add it with --configs, e.g. --configs a b c d.
+Its PCIe link is swept with --b-links / --b-latency:
 
   python3 configs/run_all_working_sets.py --configs b --b-links gen3x4 gen4x8 gen4x16 -j 3
   python3 configs/run_all_working_sets.py --configs b --b-links gen4x8 --b-latency pcie cxl

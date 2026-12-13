@@ -3,7 +3,7 @@
 Kept free of gem5 imports so pytest can check it. configs/b_proposed.py turns a LinkConfig into
 gem5's PCIeMemLink (src/mem/pcie_mem_link.cc in the gem5 fork); the formulas here mirror that
 model, so the expected unloaded latency and peak bandwidth of a run can be written next to its
-results and checked against what the run measured (configs/link_check.py, Phase 2).
+results and checked against what the run measured (configs/link_check.py).
 
 The model, per 64 B cache-line read:
 
@@ -168,7 +168,7 @@ def settings(cfg):
         "link_dev_ns": cfg.latency.dev,
         "link_tags": cfg.tags,
         "link_credits": cfg.credits,
-        # what the model should show on an idle link (Phase 2 checks against these)
+        # what the model should show on an idle link (the node checks compare against these)
         "link_expect_rd_ns": round(unloaded_read_ns(cfg), 1),
         "link_expect_rd_gbs": round(max_read_gbs(cfg), 2),
     }

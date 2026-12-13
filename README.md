@@ -54,7 +54,7 @@ configs/b_proposed.py  config B: config A + 2 GiB slow DRAM behind PCIe on CPU-l
 configs/link_check.py  checks the PCIe link model alone against tiered_memory/pcie.py (no OS)
 configs/c_ideal.py  config C: 2.5 GiB fast DRAM (B's total capacity)
 configs/d_swap.py   config D: config A + 2 GiB swap on a second simulated disk
-scripts/fs_runs.sh  runs the committed full-system set into results/fs/ (parallel with -j)
+scripts/fs_runs.sh  runs the finding 002 set and the node checks into results/fs/ (parallel with -j)
 scripts/make_comparison.py  builds docs/comparison.md, docs/metrics.md and the D estimates
 native/sweep_ram.py real machine: cgroup memory limit with swap, finds the slowdown knee
 native/bench.py     real machine: working-set size sweep
@@ -63,7 +63,7 @@ tests/              pytest suite for tiered_memory/ and the sweeps
 scripts/setup.sh    fetches gem5 at a pinned commit, builds everything, prepares the FS disk
 scripts/make_disk.sh  copies the Ubuntu disk image, adds the workloads and numactl (needs sudo)
 docs/               comparison.md, metrics.md, limitations.md, measurements.md, pcie-link.md, literature-review.md
-results/            committed result CSVs (native_sweep.csv, gem5_sweep.csv, ...)
+results/            committed results (gem5_fs.csv, fs/, native_sweep.csv, ...)
 findings/           what the results show, one numbered file per finding
 third_party/gem5    gem5 checkout (not committed, see Setup)
 ```
@@ -141,7 +141,7 @@ third_party/gem5/build/X86/gem5.opt -d results/fs/a-chase-64 configs/a_baseline.
     --workload chase --kvm-no-perf -- -s 64 -i 1
 ```
 
-Runs whose `-d` directory is under `results/fs/` are the ones kept in git: each also adds a row to `results/gem5_fs.csv`, and `results/fs/.gitignore` keeps only the small files (`fs_result.json`, `roi_stats.json`, `guest_output.txt`, `run.json`, plus partial stats and logs for runs that did not finish). Use any other directory (e.g. `m5out/`) for scratch runs. `scripts/fs_runs.sh` runs the whole committed set, skipping runs that are already done:
+Runs whose `-d` directory is under `results/fs/` are the ones kept in git: each also adds a row to `results/gem5_fs.csv`, and `results/fs/.gitignore` keeps only the small files (`fs_result.json`, `roi_stats.json`, `guest_output.txt`, `run.json`, plus partial stats and logs for runs that did not finish). Use any other directory (e.g. `m5out/`) for scratch runs. `scripts/fs_runs.sh` runs the set behind finding 002 and the node checks, not the whole results matrix (see below), skipping runs that are already done:
 
 ```bash
 scripts/fs_runs.sh -n            # list what would run
@@ -160,6 +160,15 @@ python3 configs/run_all_working_sets.py -n -j 3      # list the runs and the tim
 python3 configs/run_all_working_sets.py -j 3         # run them (finished runs are skipped)
 python3 configs/run_all_working_sets.py --tiers fits # only the sanity sizes
 ```
+
+The 102-cell matrix in [`docs/comparison.md`](docs/comparison.md) is the fits and over tiers under A, C, D and three B links:
+
+```bash
+python3 configs/run_all_working_sets.py --configs a b c d --tiers fits over --b-links gen3x4 gen4x8 -j 3
+python3 configs/run_all_working_sets.py --configs b --tiers fits over --b-links gen4x16 --b-latency cxl -j 3
+```
+
+Five cells are committed under earlier run names (`a-chase-64`, `c-chase-64`, `d-chase-64`, `d-stream-448`, `b-stream-448`), so these commands run them again under tier names. Add `-n` to list what would run.
 
 The terminal prints the milestones (kernel booted, run script started, ROI begin/end) and a final `FS_RESULT {...}` line. With KVM the boot takes a few seconds of simulated time. Outputs in the `-d` directory:
 
@@ -202,8 +211,8 @@ third_party/gem5/build/X86/gem5.opt -d m5out/b-chase-64 configs/b_proposed.py \
 - Check the link on its own first, in seconds and without an OS: `configs/link_check.py --mode latency`, then `--mode bandwidth --link gen3x4`. See [`docs/pcie-link.md`](docs/pcie-link.md#checking-it).
 - `--fast-size` / `--slow-size` (default 512MiB / 2GiB). Both are placed below the X86 I/O hole at 3 GiB.
 - The slow controller sits under `board.memory.slow` (`board.memory.slow.mem` behind the link), so its traffic is counted as remote (`slow_*` columns, `remote_access_frac`). The link adds `link_*` columns: wire bytes with protocol overhead, utilization, round-trip latency, credit stalls.
-- `scripts/fs_runs.sh '^b-'` runs B on the same set as A, C and D, plus the Phase 2 node checks. `configs/run_all_working_sets.py --configs b --b-links gen3x4 gen4x8 gen4x16 --b-latency pcie cxl` sweeps the link over every working-set tier.
-- `--numactl=OPTS` (any config) runs the workload under `numactl` with those options, e.g. `--numactl=--membind=1` to put all of it on node 1. It is for checking the nodes (Phase 1 and 2), not for experiment runs, where placement is Linux's job. The setting is recorded as the `numactl` column. Needs the disk image rebuilt (`scripts/setup.sh disk`), which installs `numactl`.
+- `scripts/fs_runs.sh '^b-'` runs B's 448 MiB `stream` runs and the node checks. `configs/run_all_working_sets.py --configs b --b-links gen3x4 gen4x8 gen4x16 --b-latency pcie cxl` sweeps the link over every working-set tier.
+- `--numactl=OPTS` (any config) runs the workload under `numactl` with those options, e.g. `--numactl=--membind=1` to put all of it on node 1. It is for checking the nodes, not for experiment runs, where placement is Linux's job. The setting is recorded as the `numactl` column. Needs the disk image rebuilt (`scripts/setup.sh disk`), which installs `numactl`.
 - `fs_result.json` and the CSV record the kernel's own placement mechanisms for every run: `guest_numa_balancing`, `guest_demotion_enabled` and `guest_memory_tiers` (tier id and its nodes). On the stock 6.8 kernel, expect node 1 in the same tier as node 0, so no demotion.
 
 Native RAM-limit sweep (needs sudo for the cgroup; run on an otherwise idle machine, since the Linux counters are system-wide):

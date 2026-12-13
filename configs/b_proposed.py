@@ -18,7 +18,7 @@ Shared setup is in configs/fsboard.py; see configs/a_baseline.py for outputs.
   third_party/gem5/build/X86/gem5.opt -d results/fs/b-chase-64 configs/b_proposed.py \\
       --workload chase --kvm-no-perf -- -s 64 -i 1
 
-Link variants (Phase 4/5 sweeps), e.g. a narrow Gen3 link, or CXL-class latencies:
+Link variants, e.g. a narrow Gen3 link, or CXL-class latencies:
 
   ... configs/b_proposed.py --link gen3x4 --workload stream --kvm-no-perf -- -s 64 -i 1
   ... configs/b_proposed.py --link gen5x16 --link-latency cxl --workload chase ...

@@ -81,7 +81,7 @@ two, but only just. Gen3 x4 is clearly link-bound, and Gen4 x16 and up are DRAM-
 
    Each prints `CHECK ok` or `CHECK FAIL` and exits non-zero on a failure (tolerance 10%).
 
-2. **Phase 2 in full system**: `scripts/fs_runs.sh '^b-chase-64-node|^b-stream-320-node'` binds
+2. **Node checks in full system**: `scripts/fs_runs.sh '^b-chase-64-node|^b-stream-320-node'` binds
    `chase` and `stream` to one node with `numactl`, with the link and with `--link none`:
    - `chase` `ns_per_work` (ns per hop): node1 minus node0 should be roughly `link_expect_rd_ns`
      plus the DDR3-vs-DDR4 gap. The `-nolink` run measures that gap on its own.
@@ -124,7 +124,8 @@ the slow controller. Rows from before the link and rows after stay comparable.
   PCIe switches and retimers (add their latency to `--phy-latency`), and Gen6 FLIT mode.
 - **HMAT.** No ACPI HMAT is generated, so the stock kernel puts node 1 in the same memory tier as
   node 0 (`guest_memory_tiers`). Demotion and promotion stay off. With no SLIT
-  either, the kernel's only sign that node 1 is far is its default distance of 20. Describing the link's latency and
-  bandwidth in an HMAT is the next step if Phase 3 should test the kernel's tiering path.
+  either, the kernel's only sign that node 1 is far is its default distance of 20. Testing the kernel's tiering path needs
+  the link's latency and bandwidth described in an HMAT. The gem5 fork has HMAT classes from commit
+  `68e1dee`, but config B does not use them and the commit pinned here does not include them.
 - **Atomic mode** (KVM boot, fast-forward) uses the idle latency without queueing, and the atomic
   CPU's backdoor skips the link. Neither is ever inside the ROI.
